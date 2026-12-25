@@ -1,0 +1,5 @@
+{
+ "name": "segfault",
+ "expected": "test_failure",
+ "log": "tests/test_native.py::test_parse Fatal Python error: Segmentation fault\nFAILED tests/test_native.py::test_parse"
+}

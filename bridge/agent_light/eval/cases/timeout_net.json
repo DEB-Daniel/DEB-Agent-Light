@@ -1,0 +1,5 @@
+{
+ "name": "timeout_net",
+ "expected": "flaky",
+ "log": "tests/test_api.py::test_fetch FAILED\nE   httpx.ConnectTimeout: timed out\nFAILED tests/test_api.py::test_fetch - httpx.ConnectTimeout"
+}

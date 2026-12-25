@@ -1,0 +1,5 @@
+{
+ "name": "pio",
+ "expected": "build_error",
+ "log": "src/main.cpp:42:5: error: 'WiFiMulti' was not declared in this scope\n*** [.pio/build/esp32c3/src/main.cpp.o] Error 1"
+}

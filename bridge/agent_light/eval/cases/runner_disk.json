@@ -1,0 +1,5 @@
+{
+ "name": "runner_disk",
+ "expected": "infra",
+ "log": "System.IO.IOException: No space left on device\nError: The runner has received a shutdown signal."
+}

@@ -1,0 +1,5 @@
+{
+ "name": "test_add",
+ "expected": "test_failure",
+ "log": "tests/test_math.py::test_add FAILED\nE       assert add(1, 2) == 3\nE       assert 4 == 3\nFAILED tests/test_math.py::test_add - assert 4 == 3"
+}

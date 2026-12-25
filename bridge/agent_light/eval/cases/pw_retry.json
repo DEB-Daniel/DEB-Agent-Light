@@ -1,0 +1,5 @@
+{
+ "name": "pw_retry",
+ "expected": "flaky",
+ "log": "  1 flaky\n    [chromium] › login.spec.ts:12:5 › login works\n  Retry #1 passed"
+}

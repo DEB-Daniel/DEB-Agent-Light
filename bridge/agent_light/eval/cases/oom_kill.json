@@ -1,0 +1,5 @@
+{
+ "name": "oom_kill",
+ "expected": "infra",
+ "log": "Killed\nError: Process completed with exit code 137."
+}

@@ -1,0 +1,47 @@
+/* Agent Light: Farben und Schrift. Einzige Quelle für alle Seiten.
+   Simulator, Flash-Seite und Projektseite tragen dieselben Werte in ihrem :root
+   (die Seiten sind bewusst eigenständige Dateien). Ein Test prüft, dass sie gleich bleiben:
+   bridge/tests/test_brand.py. Erklärung: docs/brand/BRAND.md */
+
+@font-face{font-family:"D-DIN";src:url("../site/fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"D-DIN";src:url("../site/fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+@font-face{font-family:"D-DIN Condensed";src:url("../site/fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+
+:root{
+  /* Bildschirm, dunkel (Standard) */
+  --bg:#141316;    /* Fläche */
+  --pan:#1d1b21;   /* erhöhte Fläche: Kästen, Konsole */
+  --line:#2b2832;  /* Haarlinien */
+  --ink:#f2f1f4;   /* Text */
+  --mut:#a29fae;   /* leiser Text */
+  --lila:#8B2BE2;  /* Agent: Licht, Knöpfe (weißer Text darauf) */
+  --l2:#b57cf2;    /* Agent als Text/Link auf Dunkel */
+  --aus:#46424e;   /* LED aus: Ringpunkte in Logo, Favicon und Seiten */
+
+  /* Bildschirm, hell (Druck, Flyer, helle Projektseite) */
+  --bg-hell:#ffffff;
+  --pan-hell:#f4f3f6;
+  --line-hell:#e2e0e6;
+  --ink-hell:#141316;
+  --mut-hell:#5f5b69;
+  --l2-hell:#8B2BE2;
+  --aus-hell:#d9d6de;
+
+  /* Licht der LED (bridge/agent_light/states.py) */
+  --licht-lila:#8B2BE2;
+  --licht-gruen:#00E676;
+  --licht-rot:#FF1E1E;
+  --licht-gelb:#FFB000;
+  --licht-orange:#FF7A00;
+  --licht-pink:#E0218A;
+  --licht-blau:#2F6FD6;
+
+  /* Druck (Bambu PLA Basic, Hex laut Bambu-Store) */
+  --druck-schwarz:#000000; /* Black 10101: Sockel, Boden, Kassetten */
+  --druck-weiss:#ffffff;   /* Jade White 10100: Diffusor, Einlagen */
+
+  /* Schrift */
+  --font-titel:"D-DIN Condensed","D-DIN","Arial Narrow",Arial,sans-serif;
+  --font-text:"D-DIN",Arial,sans-serif;
+  --font-code:ui-monospace,Menlo,Consolas,monospace;
+}

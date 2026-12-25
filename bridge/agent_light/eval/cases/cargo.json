@@ -1,0 +1,5 @@
+{
+ "name": "cargo",
+ "expected": "build_error",
+ "log": "error[E0425]: cannot find value `cnt` in this scope\n --> src/main.rs:5:20\nerror: could not compile `light` due to previous error"
+}

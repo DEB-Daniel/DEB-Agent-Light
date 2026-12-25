@@ -1,0 +1,5 @@
+{
+ "name": "syntax",
+ "expected": "build_error",
+ "log": "  File \"src/app.py\", line 12\n    def main(:\n             ^\nSyntaxError: invalid syntax\nError: Process completed with exit code 1."
+}

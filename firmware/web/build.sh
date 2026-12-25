@@ -1,0 +1,24 @@
+#!/usr/bin/env bash
+# Baut die Firmware für die Flash-Seite im Browser: alle Varianten + Manifeste nach $1.
+#   bash firmware/web/build.sh _site/flash
+set -euo pipefail
+OUT=$(realpath -m "${1:-_site/flash}")
+cd "$(dirname "$0")/.."
+VER=$(sed -n 's/^#define FW_VERSION "\(.*\)"/\1/p' src/main.cpp)
+mkdir -p "$OUT"
+for led in ring rgb; do
+  flags=""; [ "$led" = rgb ] && flags="-DLED_RGB"
+  for env in esp32c3 esp8266; do
+    pio run -e "$env" -t clean > /dev/null
+    PLATFORMIO_BUILD_FLAGS="$flags" pio run -e "$env"
+    d="$OUT/$led/$env"; mkdir -p "$d"
+    cp ".pio/build/$env/firmware.bin" "$d/"
+    if [ "$env" = esp32c3 ]; then
+      cp ".pio/build/$env/bootloader.bin" ".pio/build/$env/partitions.bin" "$d/"
+      cp "$(find ~/.platformio/packages/framework-arduinoespressif32 -name boot_app0.bin | head -1)" "$d/"
+    fi
+  done
+  python3 web/manifest.py "$led" "$VER" > "$OUT/manifest-$led.json"
+done
+cp web/index.html "$OUT/index.html"
+echo "Flash-Seite fertig: $OUT"

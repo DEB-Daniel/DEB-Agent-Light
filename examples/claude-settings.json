@@ -1,0 +1,259 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolUseFailure": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PostToolBatch": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "SubagentStart": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PermissionRequest": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "PermissionDenied": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "Elicitation": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "ElicitationResult": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "StopFailure": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "http",
+            "url": "http://localhost:8787/hooks/claude",
+            "timeout": 2,
+            "headers": {
+              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
+            },
+            "allowedEnvVars": [
+              "AGENT_LIGHT_TOKEN"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

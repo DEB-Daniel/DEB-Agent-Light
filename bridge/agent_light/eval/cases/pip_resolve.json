@@ -1,0 +1,5 @@
+{
+ "name": "pip_resolve",
+ "expected": "dependency",
+ "log": "ERROR: Could not find a version that satisfies the requirement numpy==9.9.9\nERROR: No matching distribution found for numpy==9.9.9"
+}

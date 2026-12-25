@@ -1,0 +1,5 @@
+{
+ "name": "jest",
+ "expected": "test_failure",
+ "log": "FAIL src/sum.test.js\n  ● sum › adds 1 + 2 to equal 3\n    Expected: 3\n    Received: 4\nTests: 1 failed, 5 passed, 6 total"
+}

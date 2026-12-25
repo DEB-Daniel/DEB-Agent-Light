@@ -1,0 +1,5 @@
+{
+ "name": "go_module",
+ "expected": "dependency",
+ "log": "main.go:4:2: no required module provides package github.com/acme/ledkit; to add it:\n\tgo get github.com/acme/ledkit"
+}

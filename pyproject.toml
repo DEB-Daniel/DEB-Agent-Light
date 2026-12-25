@@ -1,0 +1,46 @@
+# Einrichten: uv sync   (installiert Python, Bridge und alle Pakete in .venv)
+# Starten:    start.bat / start.sh   oder   uv run agent-light
+[project]
+name = "agent-light"
+version = "0.2.0"
+description = "Ein Licht neben dem Monitor, das zeigt, wann dein KI-Agent dich braucht"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "httpx>=0.27",
+    "pydantic>=2.6",
+    "mcp>=2.0",
+    "zeroconf>=0.130",
+]
+
+[project.scripts]
+agent-light = "agent_light.__main__:main"
+
+[dependency-groups]
+dev = ["pytest>=8", "ruff>=0.6"]
+notebooks = ["jupyterlab>=4", "nbclient>=0.10", "ipykernel>=6"]
+
+[tool.uv]
+default-groups = ["dev", "notebooks"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["bridge/agent_light"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+extend-exclude = ["notebooks"]
+src = ["bridge"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["bridge/tests"]

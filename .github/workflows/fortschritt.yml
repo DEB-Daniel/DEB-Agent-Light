@@ -1,0 +1,20 @@
+# Zählt bei jedem Push die grünen Haken in deinen Notebooks.
+# Wird nie rot: offene Aufgaben sind kein Fehler, sondern dein Fortschritt.
+name: Fortschritt
+on:
+  push:
+    paths: ["notebooks/**", "werkzeug/**"]
+  workflow_dispatch:
+jobs:
+  fortschritt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with: {enable-cache: true}
+      - run: uv sync --locked
+      - name: Notebooks ausführen und zählen
+        run: |
+          for stufe in notebooks/1-einfach notebooks/2-normal notebooks/3-schwer; do
+            uv run python werkzeug/fortschritt.py "$stufe" || true
+          done

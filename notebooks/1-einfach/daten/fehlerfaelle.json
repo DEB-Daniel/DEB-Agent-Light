@@ -1,0 +1,102 @@
+[
+ {
+  "name": "cargo",
+  "expected": "build_error",
+  "log": "error[E0425]: cannot find value `cnt` in this scope\n --> src/main.rs:5:20\nerror: could not compile `light` due to previous error"
+ },
+ {
+  "name": "docker_pull",
+  "expected": "infra",
+  "log": "Error response from daemon: Get \"https://registry-1.docker.io/v2/\": net/http: request canceled while waiting for connection\nError: Docker pull failed with exit code 1"
+ },
+ {
+  "name": "eslint",
+  "expected": "lint",
+  "log": "/home/runner/work/app/src/index.js\n  4:7  error  'x' is assigned a value but never used  no-unused-vars\n✖ 1 problem (1 error, 0 warnings)"
+ },
+ {
+  "name": "go_module",
+  "expected": "dependency",
+  "log": "main.go:4:2: no required module provides package github.com/acme/ledkit; to add it:\n\tgo get github.com/acme/ledkit"
+ },
+ {
+  "name": "go_test",
+  "expected": "test_failure",
+  "log": "--- FAIL: TestSum (0.00s)\n    sum_test.go:9: got 4, want 3\nFAIL\nFAIL\texample.com/sum\t0.002s"
+ },
+ {
+  "name": "import",
+  "expected": "dependency",
+  "log": "ModuleNotFoundError: No module named 'requests'\nError: Process completed with exit code 1."
+ },
+ {
+  "name": "jest",
+  "expected": "test_failure",
+  "log": "FAIL src/sum.test.js\n  ● sum › adds 1 + 2 to equal 3\n    Expected: 3\n    Received: 4\nTests: 1 failed, 5 passed, 6 total"
+ },
+ {
+  "name": "npm_eresolve",
+  "expected": "dependency",
+  "log": "npm ERR! code ERESOLVE\nnpm ERR! ERESOLVE unable to resolve dependency tree\nnpm ERR! peer react@\"^17\" from react-dom@17.0.2"
+ },
+ {
+  "name": "oom_kill",
+  "expected": "infra",
+  "log": "Killed\nError: Process completed with exit code 137."
+ },
+ {
+  "name": "pio",
+  "expected": "build_error",
+  "log": "src/main.cpp:42:5: error: 'WiFiMulti' was not declared in this scope\n*** [.pio/build/esp32c3/src/main.cpp.o] Error 1"
+ },
+ {
+  "name": "pip_resolve",
+  "expected": "dependency",
+  "log": "ERROR: Could not find a version that satisfies the requirement numpy==9.9.9\nERROR: No matching distribution found for numpy==9.9.9"
+ },
+ {
+  "name": "pw_retry",
+  "expected": "flaky",
+  "log": "  1 flaky\n    [chromium] › login.spec.ts:12:5 › login works\n  Retry #1 passed"
+ },
+ {
+  "name": "race",
+  "expected": "flaky",
+  "log": "tests/test_worker.py::test_parallel FAILED\nE   AssertionError: expected 100 items, got 99\n(passed in previous run on same commit)"
+ },
+ {
+  "name": "ruff",
+  "expected": "lint",
+  "log": "src/app.py:3:1: F401 [*] `os` imported but unused\nsrc/app.py:20:89: E501 Line too long (120 > 88)\nFound 2 errors.\nError: Process completed with exit code 1."
+ },
+ {
+  "name": "runner_disk",
+  "expected": "infra",
+  "log": "System.IO.IOException: No space left on device\nError: The runner has received a shutdown signal."
+ },
+ {
+  "name": "segfault",
+  "expected": "test_failure",
+  "log": "tests/test_native.py::test_parse Fatal Python error: Segmentation fault\nFAILED tests/test_native.py::test_parse"
+ },
+ {
+  "name": "syntax",
+  "expected": "build_error",
+  "log": "  File \"src/app.py\", line 12\n    def main(:\n             ^\nSyntaxError: invalid syntax\nError: Process completed with exit code 1."
+ },
+ {
+  "name": "test_add",
+  "expected": "test_failure",
+  "log": "tests/test_math.py::test_add FAILED\nE       assert add(1, 2) == 3\nE       assert 4 == 3\nFAILED tests/test_math.py::test_add - assert 4 == 3"
+ },
+ {
+  "name": "timeout_net",
+  "expected": "flaky",
+  "log": "tests/test_api.py::test_fetch FAILED\nE   httpx.ConnectTimeout: timed out\nFAILED tests/test_api.py::test_fetch - httpx.ConnectTimeout"
+ },
+ {
+  "name": "ts_type",
+  "expected": "build_error",
+  "log": "src/main.ts(14,7): error TS2322: Type 'string' is not assignable to type 'number'.\nFound 1 error in src/main.ts:14"
+ }
+]

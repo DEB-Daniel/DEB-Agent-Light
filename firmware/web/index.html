@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Agent Light flashen</title>
+<script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
+<style>
+/* Farben und Schrift: docs/brand/BRAND.md */
+@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}@font-face{font-family:"D-DIN Condensed";src:url("../fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "D-DIN",Arial,sans-serif}
+main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) 18px}
+h1{font-family:"D-DIN Condensed","D-DIN",Arial,sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1;margin:0 0 .3em;letter-spacing:.02em;text-transform:uppercase}
+h2{font-size:20px;margin:1.6em 0 .5em}
+p{margin:.3em 0 .8em;max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}
+a{color:var(--l2)}
+ol{padding-left:1.2em}li{margin:.4em 0}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card h3{margin:0 0 .3em;font-size:18px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--lila);color:#fff;font:700 16px "D-DIN",Arial,sans-serif;cursor:pointer;margin-top:8px}
+.btn:focus-visible{outline:3px solid var(--l2);outline-offset:2px}
+.note{border-left:4px solid var(--l2);padding:8px 14px;background:var(--pan);border-radius:6px}
+code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
+@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}}
+</style></head><body><main>
+<p class="mut small"><a href="../">Agent Light</a> · Flashen im Browser</p>
+<h1>Firmware aufspielen, ohne etwas zu installieren</h1>
+<p>Board per USB anschließen, Knopf drücken, WLAN eintragen. Fertig. Du brauchst nur Chrome oder Edge am Computer (nicht Firefox, nicht am Handy).</p>
+
+<h2>1. Welche LED hast du?</h2>
+<div class="pick">
+ <div class="card"><h3>LED-Ring (Standard)</h3><p class="small mut">WS2812, 8 LEDs, Daten an GPIO 7 (ESP32-C3) bzw. D2 (ESP8266)</p>
+  <esp-web-install-button manifest="manifest-ring.json"><button slot="activate" class="btn">Auf das Board spielen</button>
+  <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
+  <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
+ <div class="card"><h3>Einzelne RGB-LED</h3><p class="small mut">gemeinsame Kathode, Rot/Grün/Blau an GPIO 3/4/5 bzw. D6/D7/D5</p>
+  <esp-web-install-button manifest="manifest-rgb.json"><button slot="activate" class="btn">Auf das Board spielen</button>
+  <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
+  <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
+</div>
+
+<h2>2. So geht es weiter</h2>
+<ol>
+<li>Im Fenster dein Board auswählen (oft „USB JTAG/serial debug unit“ beim ESP32-C3 oder „CH340“ beim D1 mini) und installieren. Dauert etwa eine Minute.</li>
+<li>Danach fragt die Seite nach deinem <b>WLAN-Namen und Passwort</b>. Das Board merkt sich beides. Nur 2,4-GHz-Netze, kein Uni-WLAN mit Anmeldung (eduroam).</li>
+<li>Auf dem PC die Bridge starten (<code>start.bat</code> bzw. <code>start.sh</code>) und <a href="http://localhost:8787">localhost:8787</a> öffnen.</li>
+<li>Im Simulator erscheint „Neues Gerät möchte sich verbinden“. Auf <b>Erlauben</b> klicken. Die LED zeigt jetzt dasselbe wie der Simulator.</li>
+</ol>
+
+<div class="note"><p><b>Woran du siehst, was los ist:</b> Weiß blinkt = kein WLAN. Weiß atmet = WLAN ok, aber die Bridge ist nicht gefunden oder noch nicht erlaubt. Blau glimmt = alles verbunden, nichts los.</p>
+<p class="small mut">Findet das Board die Bridge nicht (manche Router blocken das), trag die IP des PCs fest ein: Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/agent-tower/blob/main/docs/ANLEITUNG.md">Bau-Anleitung</a>.</p></div>
+
+<h2>Board wird nicht gefunden?</h2>
+<ul>
+<li>Anderes USB-Kabel probieren. Viele Kabel laden nur.</li>
+<li>ESP32-C3: BOOT-Taste gedrückt halten, kurz einstecken oder RESET drücken, BOOT loslassen, nochmal versuchen.</li>
+<li>Windows und D1 mini: CH340-Treiber installieren. Linux: dich zur Gruppe <code>dialout</code> hinzufügen.</li>
+</ul>
+
+<p class="mut small" style="margin-top:2em">Ein Bausatz von Studierenden des Studiengangs <a href="https://www.hs-esslingen.de/digital-engineering">Digital Engineering</a>, Hochschule Esslingen, Campus Göppingen. Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</p>
+</main></body></html>

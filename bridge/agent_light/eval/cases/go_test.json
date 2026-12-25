@@ -1,0 +1,5 @@
+{
+ "name": "go_test",
+ "expected": "test_failure",
+ "log": "--- FAIL: TestSum (0.00s)\n    sum_test.go:9: got 4, want 3\nFAIL\nFAIL\texample.com/sum\t0.002s"
+}
