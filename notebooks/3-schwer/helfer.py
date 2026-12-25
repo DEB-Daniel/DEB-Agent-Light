@@ -43,7 +43,8 @@ def pruefe(name: str, bedingung: bool, tipp: str = "") -> None:
     if bedingung:
         print(f"✓ {name}")
     else:
-        raise AssertionError(f"✗ {name}. {tipp}".strip())
+        tipp = tipp or "Steht in der Zelle darüber noch ... oder TODO? Erst diese Zelle ausführen, dann die Prüfzelle."
+        raise AssertionError(f"✗ {name}. {tipp}")
 
 
 def zeige(states: list[str]) -> None:
@@ -142,7 +143,12 @@ def _freundliche_fehler() -> None:
             return None
         if etype is NameError:
             name = getattr(wert, "name", None) or text
-            print(f"✗ Python kennt {name} noch nicht. Hast du die Zelle darüber schon ausgeführt (Shift + Enter)?")
+            print(f"✗ Python kennt {name} noch nicht. Hast du die Zelle darüber schon ausgeführt (Shift + Enter)? "
+                  "Oder steckt ein Tippfehler drin? Groß- und Kleinschreibung zählt.")
+            return None
+        if "instances of 'str'" in text or "instances of 'int' and 'str'" in text:
+            print("✗ Hier steht eine Zahl in Anführungszeichen. Zahlen ohne \"…\" schreiben, also 30 statt \"30\".\n"
+                  f"  Python sagt: {etype.__name__}: {text}")
             return None
         if any(w in text for w in ("NoneType", "ellipsis", "Ellipsis")):
             print("✗ Hier ist noch ein TODO offen: Eine Funktion oder Variable liefert noch nichts (None oder ...).\n"

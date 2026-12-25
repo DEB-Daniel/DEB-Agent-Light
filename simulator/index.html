@@ -91,6 +91,7 @@ button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
 .conn{margin-top:10px;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
 .conn button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);font-size:14px}
 .conn button:hover{border-color:var(--mut)}
+.conn a{color:var(--l2);min-height:40px;display:inline-flex;align-items:center}
 .keyhint{margin-top:22px;font-size:14px;color:var(--dim)}
 /* Studium */
 .deb{padding:44px max(4vw,16px) 52px;background:var(--pan);border-top:1px solid var(--line)}
@@ -128,7 +129,7 @@ footer{padding:16px max(4vw,16px);font-size:13px;color:var(--dim);background:var
 
 <div class="tools">
  <h2 id="hv">Verlauf</h2><ul id="log" aria-labelledby="hv"></ul>
- <div class="conn"><span>Status: <span id="conn" role="status">verbinde…</span></span><button id="resetBtn" aria-keyshortcuts="0">Licht zurücksetzen</button><button id="soundBtn" aria-pressed="false">Ton aus</button></div>
+ <div class="conn"><span>Status: <span id="conn" role="status">verbinde…</span></span><button id="resetBtn" aria-keyshortcuts="0">Licht zurücksetzen</button><button id="soundBtn" aria-pressed="false">Ton aus</button><a id="setLink" href="/einstellen" hidden>Helligkeit &amp; Handy</a></div>
 </div>
 <p class="keyhint">Für die Tastatur: <kbd>D</kbd> Demo · <kbd>1</kbd>–<kbd>6</kbd> Zustände · <kbd>0</kbd> zurücksetzen</p>
 </div></div>
@@ -248,7 +249,7 @@ function connect(){
  if(!location.host)return goOffline();
  try{ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws${tok?'?token='+encodeURIComponent(tok):''}`)}catch(e){return goOffline()}
  setTimeout(()=>{if(!everConnected&&!offline){try{ws.close()}catch(e){}goOffline()}},2500);
- ws.onopen=()=>{everConnected=true;$('conn').textContent='mit Bridge verbunden';ws.send(JSON.stringify({v:1,type:'hello',device:'simulator',fw:'sim',leds:N}))};
+ ws.onopen=()=>{everConnected=true;$('conn').textContent='mit Bridge verbunden';$('setLink').hidden=false;ws.send(JSON.stringify({v:1,type:'hello',device:'simulator',fw:'sim',leds:N}))};
  // Getrennt: Lampe und Text zeigen ehrlich „Keine Verbindung“
  ws.onclose=()=>{if(!everConnected)return goOffline();$('conn').textContent='Bridge getrennt, neuer Versuch…';setFrame(OFF);setTimeout(connect,2000)};
  ws.onmessage=e=>{const f=JSON.parse(e.data);if(f.type==='frame')setFrame(f)};

@@ -44,15 +44,15 @@ Kontrast geprüft (WCAG AA): Text und leiser Text liegen auf beiden Flächen üb
 
 ## Licht
 
-Die Farben kommen aus [`bridge/agent_light/states.py`](../../bridge/agent_light/states.py) und werden hier nicht geändert.
+Die Farben kommen aus [`bridge/agent_light/states.py`](../../bridge/agent_light/states.py) und werden hier nicht geändert. Warum es genau diese sind, steht im [Farbplan](../FARBPLAN.md). Sortiert nach Wichtigkeit, das oberste gewinnt.
 
 | Zustand | Farbe | Muster |
 | --- | --- | --- |
-| Agent arbeitet | Lila `#8B2BE2` | Lauflicht, gedimmt |
 | Agent wartet auf dich | Lila `#8B2BE2` | atmet |
+| Build kaputt | Rot `#FF1E1E` | doppelt blitzen |
 | Fertig / Build grün | Grün `#00E676` | einmal blitzen, dann ruhig |
 | Build läuft | Gelb `#FFB000` | Lauflicht |
-| Build kaputt | Rot `#FF1E1E` | doppelt blitzen |
+| Agent arbeitet | Lila `#8B2BE2` | Lauflicht, gedimmt |
 | Ruhe | Blau `#2F6FD6` | ganz schwach |
 | Keine Verbindung | Weiß | blinkt (kein WLAN) oder atmet (Bridge fehlt) |
 

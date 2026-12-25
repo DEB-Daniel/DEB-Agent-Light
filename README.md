@@ -36,13 +36,13 @@ Kein Git? Dann **Code → Download ZIP**. Mehr Hilfe, auch für VS Code und Wind
 | 1 | [Die Lichtsprache](notebooks/1-einfach/01_lichtsprache.ipynb) | Welcher Zustand gewinnt? Farben als Zahlen, eigener Zustand | Informatik 1 · NutzerInnenverhalten |
 | 2 | [Strom und LED](notebooks/1-einfach/02_strom_und_led.ipynb) | Photonen, Vorwiderstand, reicht USB für 20 LEDs? | Elektrotechnik 1 · Elektronik |
 | 3 | [Die Datenleitung](notebooks/1-einfach/03_datenleitung.ipynb) | 24 Bit pro LED, Impulse in Mikrosekunden | Elektronik · Technische Informatik |
-| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik · NutzerInnenverhalten |
+| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik |
 | 5 | [Licht in Bewegung](notebooks/1-einfach/05_animation.ipynb) | Atmen als Schwingung, eigener Herzschlag | Physik |
 | 6 | [Woher weiß das Licht, was Claude tut?](notebooks/1-einfach/06_hooks.ipynb) | Hooks, JSON, HTTP, Zustandsautomat | Technische Informatik |
-| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics · KI-Systeme |
+| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics 1 · KI-Systeme |
 | 8 | [Dein Projekt](notebooks/1-einfach/08_dein_projekt.ipynb) | Die Abschlussaufgabe: mehrere Agenten, ein Licht. Der letzte Teil ist offen. | Digitales Projekt A/B |
 
-Zusammen etwa 4 Stunden. Jedes Notebook steht für sich, du kannst also springen.
+Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kannst also springen. Für das Projekt in Notebook 8 rechne mit ein bis zwei Nachmittagen.
 
 ### Drei Stufen, du wählst
 
@@ -61,7 +61,7 @@ Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Muster
 | Ziel | Hardware | Kosten |
 |---|---|---|
 | Notebooks und Simulator | nur deinen PC | 0 € |
-| Echtes Licht | ESP32-Board, LED-Ring, USB-Kabel | ca. 20 bis 30 € |
+| Echtes Licht | ESP32-Board, LED-Ring, USB-Kabel | ca. 15 bis 30 € |
 | Mit Gehäuse | Zugang zu einem 3D-Drucker | ca. 2 € Filament |
 | Agent wartet auf dich | [Claude Code](https://claude.com/claude-code) (Abo) oder [Gemini CLI](https://github.com/google-gemini/gemini-cli) (kostenlos) | optional |
 
@@ -79,7 +79,7 @@ Genaue Liste mit Links: [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md). Der Bausa
 | <img src="docs/farbplan/ci_running.svg" width="56" alt="Gelb, Lauflicht"> | **Build läuft** | Gelb, Lauflicht |
 | <img src="docs/farbplan/agent_working.svg" width="56" alt="Lila, Lauflicht"> | **Agent arbeitet** | Lila, Lauflicht, gedimmt |
 | <img src="docs/farbplan/idle.svg" width="56" alt="Blau, steht still"> | **Ruhe** | Blau, ganz schwach |
-| <img src="docs/farbplan/offline.svg" width="56" alt="Weiß, blinkt"> | **Keine Verbindung** | Weiß, blinkt langsam |
+| <img src="docs/farbplan/offline.svg" width="56" alt="Weiß, blinkt"> | **Keine Verbindung** | Weiß, blinkt langsam (kein WLAN) oder atmet (WLAN ok, keine Bridge) |
 
 Leuchten mehrere Dinge gleichzeitig, gewinnt das oberste. Warum es genau diese Farben sind, steht im [Farbplan](docs/FARBPLAN.md). Klebst du einen NFC-Sticker in die Lampe ([Hardware](docs/02_HARDWARE.md#extra-lichtsprache-am-handy)), zeigt dein Handy beim Dranhalten dieselbe Tabelle.
 

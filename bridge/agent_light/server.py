@@ -1,7 +1,7 @@
 """HTTP/WebSocket-Server der Bridge.
 
 Endpunkte
-  POST /hooks/claude   rohes Claude-Code-Hook-JSON (/hooks/gemini für Gemini CLI)
+  POST /hooks/claude   rohes Claude-Code-Hook-JSON (/hooks/gemini für Gemini CLI, /hooks/codex für Codex CLI)
   POST /events         generisches Event {"source","state","detail"} (z.B. aus Skripten/CI)
   POST /demo           Messe-Demo abspielen
   POST /reset          Licht zurücksetzen (alle Zustände vergessen)
@@ -9,6 +9,7 @@ Endpunkte
   GET  /state          aktueller Frame + alle Quellen (Debug)
   GET  /devices        gekoppelte und wartende Geräte; POST /devices/allow, /devices/forget
   WS   /ws             Geräte und Simulator: bekommen Frames, schicken hello
+  GET  /einstellen     Einstellseite fürs Handy; GET/PUT /settings, GET /settings/qr (settings_page.py)
   GET  /               Web-Simulator
 """
 from __future__ import annotations
@@ -26,13 +27,14 @@ from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocke
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
-from . import demo, discovery, sinks_discord, sinks_serial
+from . import demo, discovery, settings_page, sinks_serial
 from .ai import providers
 from .ai.analysis import Analysis, analyze
 from .ai.history import History
 from .engine import Engine
 from .pairing import Pairing
-from .sources import claude_hooks, gemini_hooks
+from .settings import Settings
+from .sources import claude_hooks, codex_hooks, gemini_hooks
 from .sources.github_poll import GitHubPoller, Run, fetch_failed_log
 
 log_ = logging.getLogger("agent_light")
@@ -70,14 +72,14 @@ class AnalyzeIn(BaseModel):
 
 
 class Analyst:
-    """Verbindet KI-Analyse, Licht, Verlauf (Flaky-Gedächtnis) und Discord."""
+    """Verbindet KI-Analyse, Licht und Verlauf (Flaky-Gedächtnis). Die Erklärung steht danach im Simulator."""
 
-    def __init__(self, engine: Engine, provider, webhook: str = "", history: History | None = None):
-        self.engine, self.provider, self.webhook = engine, provider, webhook
+    def __init__(self, engine: Engine, provider, history: History | None = None):
+        self.engine, self.provider = engine, provider
         self.history = history or History(":memory:")
         self.last: dict | None = None
 
-    async def handle(self, repo: str, log: str, meta: str, url: str = "",
+    async def handle(self, repo: str, log: str, meta: str,
                      still_current=lambda: True) -> Analysis | None:
         if not self.provider:
             return None
@@ -90,11 +92,6 @@ class Analyst:
         self.last = {"repo": repo, **a.model_dump()}
         if still_current():  # inzwischen neuer Build? Dann Licht nicht mehr anfassen
             self.engine.set(f"ci:{repo}", "ci_failed", a.summary)  # auch ein wackelnder Test ist erst mal rot
-        if self.webhook:
-            try:
-                await sinks_discord.post(self.webhook, sinks_discord.embed(a, repo, url, meta))
-            except Exception as e:
-                log_.warning("Discord: %s", e)
         return a
 
 
@@ -144,16 +141,17 @@ def _own_page(origin: str) -> bool:
 def create_app(engine: Engine | None = None, token: str | None = None,
                tick_s: float = 0.5, provider="env", repos: list[str] | None = None,
                pairing: Pairing | None = None, announce_port: int | None = None,
-               serial_port: str = "off") -> FastAPI:
+               serial_port: str = "off", settings: Settings | None = None) -> FastAPI:
     engine = engine or Engine()
+    settings = settings or Settings(os.environ.get("AGENT_LIGHT_SETTINGS") or None)
+    engine.dim = settings.factor
     token = token if token is not None else os.environ.get("AGENT_LIGHT_TOKEN", "")
     hub = Hub(engine)
     pairing = pairing or Pairing(os.environ.get("AGENT_LIGHT_DEVICES") or None)
     if provider == "env":
         provider = providers.from_env()
     gh_token = os.environ.get("GITHUB_TOKEN", "")
-    analyst = Analyst(engine, provider, os.environ.get("DISCORD_WEBHOOK_URL", ""),
-                      History(os.environ.get("AGENT_LIGHT_DB", ":memory:")))
+    analyst = Analyst(engine, provider, History(os.environ.get("AGENT_LIGHT_DB", ":memory:")))
     if repos is None:
         repos = [r.strip() for r in os.environ.get("AGENT_LIGHT_REPOS", "").split(",") if r.strip()]
 
@@ -165,7 +163,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         except Exception as e:
             log_.warning("Logs von %s nicht abrufbar: %s", run.repo, e)
             return
-        await analyst.handle(run.repo, text, f"{run.name} @ {run.branch} ({run.sha})", run.url,
+        await analyst.handle(run.repo, text, f"{run.name} @ {run.branch} ({run.sha})",
                              # gleicher Run und noch angezeigt
                              still_current=lambda: poller._seen.get(run.repo, (None,))[0] == run.id
                              and f"ci:{run.repo}" in engine.entries)
@@ -200,6 +198,11 @@ def create_app(engine: Engine | None = None, token: str | None = None,
     app = FastAPI(title="Agent Light Bridge", lifespan=lifespan, default_response_class=Utf8JSON)
     app.state.engine, app.state.hub, app.state.analyst = engine, hub, analyst
 
+    def from_this_pc(request: Request) -> bool:
+        return (is_local(request.client.host if request.client else "")
+                and is_local(_hostname(request.headers.get("host", "")))
+                and _own_page(request.headers.get("origin", "")))
+
     def check(auth: str | None, request: Request | None = None):
         if not token:
             return
@@ -208,9 +211,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         # Zusätzlich muss der Host-Header localhost sein: sonst könnte eine fremde Webseite per
         # DNS-Rebinding über den Browser auf diesem PC die Bridge steuern. Aus demselben Grund
         # zählt eine Anfrage nicht als lokal, wenn sie von einer fremden Seite kommt (Origin).
-        if (request is not None and is_local(request.client.host if request.client else "")
-                and is_local(_hostname(request.headers.get("host", "")))
-                and _own_page(request.headers.get("origin", ""))):
+        if request is not None and from_this_pc(request):
             return
         if not hmac.compare_digest((auth or "").encode(), f"Bearer {token}".encode()):
             raise HTTPException(401, "falsches oder fehlendes Token")
@@ -220,7 +221,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
     @app.post("/hooks/{tool}")
     async def agent_hook(tool: str, payload: dict, request: Request, authorization: str | None = Header(None)):
         check(authorization, request)
-        mapper = {"claude": claude_hooks, "gemini": gemini_hooks}.get(tool)
+        mapper = {"claude": claude_hooks, "gemini": gemini_hooks, "codex": codex_hooks}.get(tool)
         if mapper is None:
             raise HTTPException(404, "unbekannter Agent")
         state, known = mapper.to_state(payload)
@@ -343,6 +344,8 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         check(authorization, request)
         pairing.forget(body.device)
         return {"ok": True}
+
+    settings_page.add_routes(app, settings, token, from_this_pc, hub.push)
 
     @app.get("/")
     async def index():

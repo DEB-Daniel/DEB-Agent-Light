@@ -6,7 +6,8 @@ from agent_light.states import LILA, LOOKS
 
 ROOT = Path(__file__).resolve().parents[2]
 TOKENS = (ROOT / "docs/brand/tokens.css").read_text(encoding="utf-8")
-SEITEN = ["simulator/index.html", "firmware/web/index.html", "docs/site/index.html", "docs/site/nfc/index.html"]
+SEITEN = ["simulator/index.html", "firmware/web/index.html", "docs/site/index.html", "docs/site/nfc/index.html",
+          "bridge/agent_light/web/einstellen.html"]
 
 
 def werte(css: str) -> dict[str, str]:

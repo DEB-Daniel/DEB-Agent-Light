@@ -1,4 +1,4 @@
-"""Wird von Gemini CLI bei jedem Hook gestartet und meldet das Ereignis an die Bridge.
+"""Wird von Gemini CLI und Codex CLI bei jedem Hook gestartet und meldet das Ereignis an die Bridge.
 
 Nur Standardbibliothek und sehr kurz, weil es bei jedem Werkzeugaufruf läuft.
 Es darf Gemini nie aufhalten: Läuft die Bridge nicht, passiert einfach nichts.

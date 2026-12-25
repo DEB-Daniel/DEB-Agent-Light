@@ -22,11 +22,11 @@ Die Einkaufsliste mit Shop-Links steht in [Was du brauchst](00_VORAUSSETZUNGEN.m
 
 Das Gehäuse besteht aus Sockel, Boden mit Bajonett, einer Kassette pro Board und dem Diffusor mit Gewinde. Der Diffusor wird mit 2 Wänden und 0 % Füllung gedruckt, damit das Licht weich durchscheint.
 
-Die Druckdateien bekommst du über die [fertige Lösung](https://github.com/DEB-Daniel/Agent-Light). Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
+Die Druckdateien sind noch nicht veröffentlicht, sie kommen, sobald das Gehäuse fertig getestet ist. Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
 
 ## 3. Verkabeln
 
-**LED-Ring** (Standard): Das Grove-Kabel hat vier Adern. Rot an **5 V** (beim ESP32 heißt der Pin `VIN`), Schwarz an **GND**, Gelb (Daten) an den Daten-Pin deines Boards, Weiß bleibt frei.
+**LED-Ring** (Standard): Das Grove-Kabel hat vier Adern. Rot an **5 V** (beim ESP32 heißt der Pin `VIN`, beim ESP32-C3 und D1 mini `5V`), Schwarz an **GND**, Gelb (Daten) an den Daten-Pin deines Boards, Weiß bleibt frei.
 
 | Board | Daten-Pin (Standard) |
 |---|---|
@@ -50,11 +50,11 @@ Weil der Bausatz modular ist, sagst du der Firmware, was du gebaut hast. Das pas
 |---|---|---|
 | `board` | dein Mikrocontroller | `esp32` · `esp32c3` · `esp8266` |
 | `licht` | was leuchtet | `ring` · `band` · `rgb` |
-| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring, oder `auto` |
+| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring. `auto` = 20 am ESP32, aber nur 8 an den anderen Boards und 30 beim Band, darum lieber selbst eintragen |
 | `pin_daten` | GPIO der Datenleitung (Ring und Band) | Zahl oder `auto` (Tabelle oben) |
 | `farbfolge` | Reihenfolge der Farben | `GRB` (fast immer) · `RGB`, wenn Rot und Grün vertauscht sind |
 | `helligkeit` | hellste Stufe | `1` bis `255` oder `auto` |
-| `strom_ma` | Strombremse in Milliampere | `auto` (700) · `350` für einen alten USB-2.0-Anschluss |
+| `strom_ma` | Strombremse in Milliampere | `auto` (700, passt zu USB 3 mit 900 mA) · `350` für USB 2.0 oder einen USB-Hub |
 | `pin_rot`, `pin_gruen`, `pin_blau` | GPIOs der RGB-LED | Zahlen oder `auto` |
 | `langes_bein` | woran das längste Bein der RGB-LED hängt | `minus` (an GND) · `plus` (an 3,3 V) |
 

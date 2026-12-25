@@ -26,6 +26,7 @@ class Engine:
     clock: Callable[[], float] = time.monotonic
     entries: dict[str, Entry] = field(default_factory=dict)
     seq: int = 0
+    dim: Callable[[], float] = lambda: 1.0  # Helligkeit/Nachtmodus aus settings.py
 
     # ---------- Eingänge ----------
     def set(self, source: str, state: str, detail: str = "") -> None:
@@ -64,9 +65,11 @@ class Engine:
             self.seq += 1
         ranked = self._ranked()
         top = ranked[0] if ranked else None
+        light = light_dict(top.state if top else "idle")
+        light["brightness"] = round(light["brightness"] * self.dim(), 3)
         return {
             "v": 1, "type": "frame", "seq": self.seq,
-            "light": light_dict(top.state if top else "idle"),
+            "light": light,
             "sound": LOOKS[top.state].sound if top else "none",
             "reason": (f"{top.source}: {top.detail}" if top and top.detail
                        else (top.source if top else "")),

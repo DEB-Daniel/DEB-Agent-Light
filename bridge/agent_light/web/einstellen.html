@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Light · Einstellen</title>
+<meta name="theme-color" content="#141316">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='#141316'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='#46424E' stroke-width='8'/%3E%3Cpath d='M35.75 12.35A20 20 0 0 1 51.65 28.25' fill='none' stroke='#B57CF2' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+/* Einstellseite der Bridge, fürs Handy gemacht. Gleicher Stil wie die NFC-Seite
+   (docs/brand/BRAND.md: dunkel, Lila führt, D-DIN). Die Schrift liefert die Bridge unter /fonts/. */
+@font-face{font-family:"D-DIN";src:url("/fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}@font-face{font-family:"D-DIN";src:url("/fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}@font-face{font-family:"D-DIN Condensed";src:url("/fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{color-scheme:dark;--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2;--aus:#46424e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "D-DIN",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:460px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 40px}
+.kopf{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;color:var(--ink);text-decoration:none}
+.kopf:hover h1,.kopf:focus-visible h1{color:var(--l2)}
+.ring{position:relative;width:40px;aspect-ratio:1;flex:none}
+.ring i{position:absolute;width:11.5%;aspect-ratio:1;border-radius:50%;background:var(--aus);translate:-50% -50%}
+h1{font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;margin:0}
+.marke{font:400 11px/1 "D-DIN",Arial,sans-serif;letter-spacing:.22em;color:var(--mut);margin:4px 0 0}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:32px 4px 10px}
+/* Vorschau: großer Ring, leuchtet so hell wie eingestellt */
+.vorschau{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
+.vorschau .ring{width:84px}.vorschau .ring i{width:12%;transition:background .2s}
+.vorschau b{display:block;font:700 40px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif}
+.vorschau span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
+.feld{padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--pan);margin-bottom:10px}
+.feld label,.zeile{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:32px}
+.feld output{font-variant-numeric:tabular-nums;color:var(--l2);font-weight:700}
+.hilfe{color:var(--mut);font-size:14px;margin:4px 0 0}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--lila);background:none}
+input[type=time]{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:44px}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--l2);outline-offset:2px}
+/* Schalter: großes Ziel, Zustand auch ohne Farbe erkennbar (Text an/aus) */
+.schalter{appearance:none;width:52px;height:30px;border-radius:15px;background:var(--aus);position:relative;cursor:pointer;flex:none;margin:0;transition:background .15s}
+.schalter::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:translate .15s}
+.schalter:checked{background:var(--lila)}.schalter:checked::after{translate:22px 0}
+.zeiten{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.zeiten label{display:block;color:var(--mut);font-size:14px}.zeiten input{width:100%;margin-top:4px}
+#nachtfelder[hidden]{display:none}
+button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;min-height:48px;width:100%;cursor:pointer}
+button:hover{border-color:var(--lila)}
+#status{min-height:1.45em;color:var(--mut);font-size:15px;margin:12px 4px 0}
+#status.fehler{color:#ff8a8a}
+.qr{display:grid;grid-template-columns:132px 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
+.qr svg{width:132px;height:auto;display:block;border-radius:6px}
+.qr p{margin:0 0 6px}.qr small{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
+footer{margin-top:36px;color:var(--mut);font-size:14px;text-align:center}
+footer a{color:var(--l2)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body><main>
+<header><a class="kopf" href="/" aria-label="Agent Light, zum Simulator">
+ <div class="ring" id="logo" aria-hidden="true"></div>
+ <div><h1>AGENT LIGHT</h1><p class="marke">EINSTELLEN</p></div></a></header>
+
+<div class="vorschau" aria-live="polite">
+ <div class="ring" id="vring" aria-hidden="true"></div>
+ <div><b id="vwert">…</b><span id="vtext">verbinde mit der Bridge</span></div>
+</div>
+
+<h2>Licht</h2>
+<div class="feld">
+ <label for="hell">Helligkeit <output id="hellOut" for="hell"></output></label>
+ <input type="range" id="hell" min="25" max="100" step="5" value="100">
+ <p class="hilfe">Gilt für alle Farben gleich. Ab 25 %, damit man die Zustände noch unterscheiden kann.</p>
+</div>
+
+<div class="feld">
+ <div class="zeile"><label for="nacht">Nachtmodus</label><input type="checkbox" class="schalter" id="nacht" role="switch"></div>
+ <p class="hilfe" id="nachtHilfe">Dimmt die Lampe nachts automatisch.</p>
+ <div id="nachtfelder" hidden>
+  <div class="zeiten">
+   <label>von<input type="time" id="von" value="22:00" step="60"></label>
+   <label>bis<input type="time" id="bis" value="07:00" step="60"></label>
+  </div>
+  <label for="nhell" style="margin-top:10px">Helligkeit nachts <output id="nhellOut" for="nhell"></output></label>
+  <input type="range" id="nhell" min="25" max="100" step="5" value="30">
+ </div>
+</div>
+
+<button id="zurueck" type="button">Auf Standard zurücksetzen</button>
+<p id="status" role="status"></p>
+
+<section id="qrbox" hidden aria-labelledby="hq">
+ <h2 id="hq">Am Handy einstellen</h2>
+ <div class="qr"><div id="qr"></div>
+  <div><p>QR-Code mit der Handy-Kamera scannen.</p><small>Handy und PC müssen im selben WLAN sein. Der Code ändert nur Helligkeit und Nachtmodus.</small></div></div>
+</section>
+<p id="nurpc" class="hilfe" hidden>Die Bridge läuft nur auf diesem PC. Fürs Handy in <code>bridge/.env</code> <code>AGENT_LIGHT_HOST=0.0.0.0</code> setzen und neu starten.</p>
+
+<footer><a href="/">Zum Simulator</a> · Ein Bausatz aus <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (DEB)</a>, HS Esslingen</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+/* Schlüssel aus dem QR-Code (#k=...) merken und sofort aus der Adresse nehmen */
+const m=location.hash.match(/k=([0-9a-f]+)/);
+if(m){localStorage.setItem('al-key',m[1]);history.replaceState(null,'',location.pathname)}
+const key=localStorage.getItem('al-key');
+const hdr=key?{Authorization:'Bearer '+key}:{};
+
+/* Ringe wie auf der NFC-Seite: 20 Punkte */
+function ring(el){const d=[];for(let n=0;n<20;n++){const i=document.createElement('i'),a=n/20*2*Math.PI;i.style.left=50+42*Math.sin(a)+'%';i.style.top=50-42*Math.cos(a)+'%';el.append(i);d.push(i)}return d}
+ring($('logo')).forEach((i,n)=>{if(n>=1&&n<=4)i.style.background='var(--l2)'});
+const vr=ring($('vring'));
+function vorschau(f){vr.forEach(i=>i.style.background=`rgba(139,43,226,${.15+.85*f})`)}
+
+let werte=null,timer=null;
+const STANDARD={brightness:1,night:false,night_from:'22:00',night_to:'07:00',night_brightness:.3};
+function status(t,fehler){$('status').textContent=t;$('status').className=fehler?'fehler':''}
+function zeigen(w){
+ werte=w;
+ $('hell').value=Math.round(w.brightness*100);$('hellOut').textContent=$('hell').value+' %';
+ $('nacht').checked=w.night;$('nachtfelder').hidden=!w.night;
+ $('von').value=w.night_from;$('bis').value=w.night_to;
+ $('nhell').value=Math.round(w.night_brightness*100);$('nhellOut').textContent=$('nhell').value+' %';
+ const f=w.factor??(w.brightness);
+ $('vwert').textContent=Math.round(f*100)+' %';
+ $('vtext').textContent=w.night&&w.night_from===w.night_to?'Nachtmodus: „von“ und „bis“ sind gleich':
+  w.night_now?`Nachtmodus aktiv bis ${w.night_to}`:(w.night?`Nachtmodus ab ${w.night_from}`:'so hell leuchtet die Lampe');
+ vorschau(f);
+}
+function lesen(){return{brightness:$('hell').value/100,night:$('nacht').checked,night_from:$('von').value||'22:00',
+ night_to:$('bis').value||'07:00',night_brightness:$('nhell').value/100}}
+async function antwort(r){
+ if(r.status===401){status('Kein Zugriff: QR-Code am PC neu scannen.',true);return null}
+ if(r.status===403){status('Nur im Heimnetz erreichbar.',true);return null}
+ if(!r.ok){status('Ging nicht ('+r.status+').',true);return null}
+ return r.json()}
+async function speichern(w){
+ try{const r=await fetch('/settings',{method:'PUT',headers:{...hdr,'Content-Type':'application/json'},body:JSON.stringify(w)});
+  const d=await antwort(r);if(d){zeigen(d);status('Gespeichert. Die Lampe übernimmt es sofort.')}}
+ catch(e){status('Bridge nicht erreichbar. Läuft sie am PC?',true)}}
+function geaendert(){const w=lesen(),nacht=w.night&&werte&&werte.night_now;
+ zeigen({...werte,...w,night_now:nacht,factor:nacht?w.night_brightness:w.brightness});clearTimeout(timer);timer=setTimeout(()=>speichern(w),250)}
+['hell','nhell'].forEach(id=>$(id).addEventListener('input',geaendert));
+['nacht','von','bis'].forEach(id=>$(id).addEventListener('change',geaendert));
+$('zurueck').addEventListener('click',()=>{clearTimeout(timer);zeigen({...STANDARD,factor:1});speichern(STANDARD)});
+
+(async()=>{
+ try{const d=await antwort(await fetch('/settings',{headers:hdr}));if(d)zeigen(d)}
+ catch(e){status('Bridge nicht erreichbar. Läuft sie am PC?',true)}
+ /* QR-Code gibt es nur am PC */
+ try{const r=await fetch('/settings/qr');if(r.ok){const q=await r.json();
+  if(q.lan){$('qr').innerHTML=q.svg;$('qrbox').hidden=false}else $('nurpc').hidden=false}}catch(e){}
+})();
+</script>
+</body></html>

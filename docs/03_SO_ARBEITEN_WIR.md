@@ -50,6 +50,8 @@ Dazu kommt **ruff**, ein Linter: Er findet Tippfehler, ungenutzte Importe und un
 
 So machen wir jede Änderung, auch kleine:
 
+> **In deinem Fork:** Issues sind dort erst mal ausgeschaltet. Einschalten unter **Settings → General → Features → Issues**. Und beim Pull Request oben bei **base repository** deinen eigenen Fork wählen, sonst landet er beim Original.
+
 1. **Issue** auf GitHub: Was soll passieren, woran merkt man, dass es fertig ist? Das zwingt zum Nachdenken, bevor man losprogrammiert.
 2. **Branch** mit sprechendem Namen, z. B. `feat/nachtmodus` oder `fix/blinken-zu-schnell`.
 3. Kleine **Commits**, jeder für sich verständlich.
@@ -64,7 +66,7 @@ Warum der Aufwand? Weil man in einem halben Jahr noch nachlesen kann, **warum** 
 
 | Workflow | Was er tut |
 |---|---|
-| `ci.yml` | ruff und alle Tests der Bridge. Rot heißt: Etwas ist kaputt. |
+| `ci.yml` | ruff, alle Tests der Bridge und ein Firmware-Build mit deiner `lampe.ini`. Rot heißt: Etwas ist kaputt. |
 | `fortschritt.yml` | Führt deine Notebooks aus und zählt die grünen Haken. Wird nie rot, ist nur deine Übersicht. |
 
 Das Ergebnis siehst du im Tab **Actions** und als grüner Haken oder rotes Kreuz neben jedem Commit.
