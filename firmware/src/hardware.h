@@ -27,7 +27,7 @@
   #define STD_ROT 3
   #define STD_GRUEN 4
   #define STD_BLAU 5
-  #define STD_RING 8
+  #define STD_STROM 350     // reicht mit dem Board zusammen für einen USB-Anschluss mit 500 mA
   #define STD_HELL 128
   #define PIN_BUZZER 10
   // 11 bis 17: Flash, 18 und 19: USB
@@ -37,7 +37,7 @@
   #define STD_ROT 25
   #define STD_GRUEN 26
   #define STD_BLAU 27
-  #define STD_RING 20
+  #define STD_STROM 700
   #define STD_HELL 255
   #define PIN_BUZZER 23
   // 1 und 3: USB-Verbindung, 6 bis 11: Flash, 34 bis 39: nur Eingänge
@@ -48,7 +48,7 @@
   #define STD_ROT 12        // D6
   #define STD_GRUEN 13      // D7
   #define STD_BLAU 14       // D5
-  #define STD_RING 8
+  #define STD_STROM 350     // reicht mit dem Board zusammen für einen USB-Anschluss mit 500 mA
   #define STD_HELL 128
   #define PIN_BUZZER 5      // D1
   // 1 und 3: USB-Verbindung, 6 bis 11: Flash, 16: zu langsam für LEDs
@@ -62,9 +62,9 @@
 #if CFG_SET(CFG_LED_ANZAHL)
   #define LED_COUNT CFG_LED_ANZAHL
 #elif defined(LICHT_band)
-  #define LED_COUNT 30
+  #define LED_COUNT 10                    // Band im Gehäuse
 #else
-  #define LED_COUNT STD_RING
+  #define LED_COUNT 20                    // Grove-Ring
 #endif
 
 #if CFG_SET(CFG_PIN_DATEN)
@@ -82,7 +82,7 @@
 #if CFG_SET(CFG_STROM_MA)
   #define LED_MAX_MA CFG_STROM_MA
 #else
-  #define LED_MAX_MA 700                  // Strombudget der LEDs über USB, Rest bleibt für den ESP
+  #define LED_MAX_MA STD_STROM            // Strombudget der LEDs über USB, Rest bleibt für den ESP
 #endif
 
 // ---------- Einzelne RGB-LED ----------

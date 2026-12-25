@@ -27,7 +27,7 @@ class Ollama:
 
     def __init__(self, url: str | None = None, model: str | None = None):
         self.url = (url or os.environ.get("OLLAMA_URL", "http://localhost:11434")).rstrip("/")
-        self.model = model or os.environ.get("OLLAMA_MODEL", "qwen2.5:7b")
+        self.model = model or os.environ.get("OLLAMA_MODEL", "qwen2.5:3b")
 
     async def complete(self, system, prompt, schema):
         async with httpx.AsyncClient(timeout=180) as c:
