@@ -1,8 +1,8 @@
 """Übersetzt Claude-Code-Hook-Events in Agent-Zustände.
 
 Claude Code schickt bei jedem Hook ein JSON mit u.a. `hook_event_name`,
-`session_id` und `cwd`. Wir tragen in den Hook-Einstellungen einen HTTP-Hook
-ein, der dieses JSON an POST /hooks/claude schickt (examples/claude-settings.json).
+`session_id` und `cwd`. Wir tragen in den Hook-Einstellungen einen kleinen
+curl-Befehl ein, der dieses JSON an POST /hooks/claude schickt (examples/claude-settings.json).
 """
 from __future__ import annotations
 
@@ -10,21 +10,24 @@ import os
 
 # Hook-Event -> neuer Zustand (None = Agent aus der Liste entfernen)
 MAP: dict[str, str | None] = {
-    "SessionStart": "agent_working",
     "UserPromptSubmit": "agent_working",
     "PreToolUse": "agent_working",
     "PostToolUse": "agent_working",
     "PostToolUseFailure": "agent_working",
     "SubagentStart": "agent_working",
-    "PostToolBatch": "agent_working",
+    "SubagentStop": None,
     "PermissionDenied": "agent_working",
     "PermissionRequest": "agent_waiting",
     "Elicitation": "agent_waiting",
     "ElicitationResult": "agent_working",
     "Stop": "agent_done",
-    "StopFailure": "agent_waiting",  # abgebrochen: du musst nachsehen
+    "StopFailure": "agent_waiting",   # Abbruch (z. B. Limit erreicht): du musst nachsehen
+    "Interrupt": None,                # du hast selbst mit Esc gestoppt
     "SessionEnd": None,
 }
+
+# Diese Werkzeuge sind selbst eine Frage an dich
+ASKING_TOOLS = {"AskUserQuestion", "ExitPlanMode"}
 
 # idle_prompt fehlt absichtlich: kommt ~60 s nach "Stop" und hieße sonst dauerhaft "braucht dich"
 WAITING_NOTIFICATIONS = {"permission_prompt", "elicitation_dialog",
@@ -32,8 +35,9 @@ WAITING_NOTIFICATIONS = {"permission_prompt", "elicitation_dialog",
 
 
 def source_id(payload: dict, tool: str = "claude") -> str:
-    sid = str(payload.get("session_id") or "default")
-    return f"agent:{tool}:{sid[:8]}"
+    """Lernfassung: ein Agent, eine Quelle. Mehrere Fenster überschreiben sich gegenseitig.
+    Das zu lösen ist deine Abschlussaufgabe in Notebook 8 (08_dein_projekt.ipynb)."""
+    return f"agent:{tool}"
 
 
 def label(payload: dict) -> str:
@@ -51,6 +55,47 @@ def to_state(payload: dict) -> tuple[str | None, bool]:
         if ntype in WAITING_NOTIFICATIONS or (not ntype and "permission" in msg):
             return "agent_waiting", True
         return None, False
+    if ev == "PreToolUse" and payload.get("tool_name") in ASKING_TOOLS:
+        return "agent_waiting", True
     if ev in MAP:
         return MAP[ev], True
     return None, False
+
+
+# Danach beginnt nichts Neues mehr: Werkzeug-Meldungen direkt dahinter sind Nachzügler
+ENDS = {"Stop", "StopFailure", "Interrupt", "SubagentStop", "SessionEnd"}
+TOOL_EVENTS = {"PreToolUse", "PostToolUse", "PostToolUseFailure", "PermissionDenied"}
+LATE_S = 1.5
+
+
+def apply(engine, payload: dict, tool: str, state: str | None, ended: dict[str, float]) -> None:
+    """Trägt den Zustand ein. Die Hooks laufen im Hintergrund und können sich überholen,
+    darum werden Nachzügler erkannt. `ended` merkt sich, welche Quelle gerade aufgehört hat."""
+    ev, now = payload.get("hook_event_name", ""), engine.clock()
+    src = source_id(payload, tool)
+    session = src.split("/")[0]
+    family = [s for s in engine.entries if s == session or s.startswith(session + "/")]
+    old = engine.entries.get(src)
+    for s in [s for s, t in ended.items() if now - t >= LATE_S]:
+        del ended[s]
+
+    if ev in TOOL_EVENTS and src in ended:
+        return
+    # PreToolUse kommt direkt vor PermissionRequest und darf "wartet auf dich" nicht überschreiben
+    if ev == "PreToolUse" and old and old.state == "agent_waiting" and now - old.since < LATE_S:
+        return
+    # Die Meldung zur offenen Frage nennt den Unteragenten nicht: Er wartet schon, das genügt
+    if ev == "Notification" and any(engine.entries[s].state == "agent_waiting" for s in family):
+        return
+
+    if ev in ENDS:
+        ended[src] = now
+    else:
+        ended.pop(src, None)
+    if ev in ("UserPromptSubmit", "Interrupt", "SessionEnd") and src == session:
+        for s in family:   # Reste von Unteragenten aufräumen
+            engine.clear(s)
+    if state is None:
+        engine.clear(src)
+    else:
+        engine.set(src, state, label(payload) or (old.detail if old else ""))

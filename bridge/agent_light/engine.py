@@ -19,7 +19,6 @@ class Entry:
     state: str
     since: float
     detail: str = ""
-    acked: bool = False
 
 
 @dataclass
@@ -43,6 +42,10 @@ class Engine:
     def clear(self, source: str) -> None:
         self.entries.pop(source, None)
 
+    def reset(self) -> None:
+        """Alles vergessen, z. B. wenn eine Sitzung hart beendet wurde und das Lila hängen bleibt."""
+        self.entries.clear()
+
     # ---------- Auswertung ----------
     def _expire(self) -> None:
         now = self.clock()
@@ -61,20 +64,10 @@ class Engine:
             self.seq += 1
         ranked = self._ranked()
         top = ranked[0] if ranked else None
-        light = light_dict(top.state if top else "idle")
-        agent = self._ranked("agent")
-        ci = self._ranked("ci")
-        agents = sorted(agent, key=lambda e: e.source)  # gleiche Filter wie light/zones
-        sound = "none"
-        if top and not top.acked:
-            sound = LOOKS[top.state].sound
         return {
             "v": 1, "type": "frame", "seq": self.seq,
-            "light": light,
-            "zones": {"agent": light_dict(agent[0].state if agent else "idle"),
-                      "ci": light_dict(ci[0].state if ci else "idle")},
-            "agents": [light_dict(e.state) for e in agents],
-            "sound": sound,
+            "light": light_dict(top.state if top else "idle"),
+            "sound": LOOKS[top.state].sound if top else "none",
             "reason": (f"{top.source}: {top.detail}" if top and top.detail
                        else (top.source if top else "")),
         }
@@ -82,5 +75,5 @@ class Engine:
     def snapshot(self) -> list[dict]:
         self._expire()
         return [{"source": e.source, "state": e.state, "detail": e.detail,
-                 "age_s": round(self.clock() - e.since, 1), "acked": e.acked}
+                 "age_s": round(self.clock() - e.since, 1)}
                 for e in self._ranked()]

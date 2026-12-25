@@ -13,5 +13,3 @@ Neun Notebooks, drei Stufen, dieselben Aufgaben. Such dir eine Stufe aus und fan
 Wo `# TODO` steht, bist du dran. Die Prüfzelle darunter gibt dir einen grünen Haken ✓ oder sagt dir mit ✗, was noch fehlt. Bei **Frage** schreibst du deine Antwort direkt in die Textzelle.
 
 Musterlösungen: Branch [`loesungen`](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen). Erst selbst probieren.
-
-Änderungen an den Notebooks bitte nicht hier, sondern in den Quellen im Hauptprojekt machen, die Notebooks werden daraus erzeugt (`lernpfad/` in der [fertigen Lösung](https://github.com/DEB-Daniel/agent-tower)).

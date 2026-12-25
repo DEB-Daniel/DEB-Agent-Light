@@ -140,13 +140,17 @@ def _freundliche_fehler() -> None:
         if etype is AssertionError and text.startswith("✗"):
             print(text)
             return None
+        if etype is NameError:
+            name = getattr(wert, "name", None) or text
+            print(f"✗ Python kennt {name} noch nicht. Hast du die Zelle darüber schon ausgeführt (Shift + Enter)?")
+            return None
         if any(w in text for w in ("NoneType", "ellipsis", "Ellipsis")):
             print("✗ Hier ist noch ein TODO offen: Eine Funktion oder Variable liefert noch nichts (None oder ...).\n"
                   f"  Python sagt: {etype.__name__}: {text}")
             return None
         return shell.showtraceback((etype, wert, tb), tb_offset=tb_offset)
 
-    ip.set_custom_exc((AssertionError, TypeError, AttributeError, ValueError), handler)
+    ip.set_custom_exc((AssertionError, TypeError, AttributeError, ValueError, NameError), handler)
 
 
 _freundliche_fehler()

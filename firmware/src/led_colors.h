@@ -10,10 +10,8 @@ struct LedColor { const char* state; uint32_t rgb; };
 static const LedColor LED_COLORS[] = {
   {"agent_waiting", 0x9600FF},   // Lila: KI-Farbe, gehört nur dem Agenten
   {"agent_working", 0x9600FF},   // Lila
-  {"agent_error",   0xFF0000},   // Rot: Störung (IEC 60073), Muster anders als ci_failed
   {"agent_done",    0x30FF00},   // Grün: normal; etwas Rot, sonst wirkt die LED türkis
   {"ci_failed",     0xFF0000},   // Rot
-  {"ci_flaky",      0xFF2800},   // Orange: zwischen Gelb und Rot
   {"ci_running",    0xFF8C00},   // Gelb: in Arbeit, wie die Ampel "gleich wechselt es"
   {"ci_passed",     0x30FF00},   // Grün
   {"idle",          0x0028FF},   // Blau: Ruhe, nur 5 %

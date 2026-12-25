@@ -11,21 +11,21 @@
    - Weniger ist mehr: kein Taster, eine Anzeige (ganzer Ring), nur die Zustände, die man wirklich braucht.
    - Wiedererkennen statt Erinnern: die ganze Lichtsprache steht unten, der aktuelle Zustand ist markiert. */
 /* Farben und Schrift: docs/brand/BRAND.md (Werte wie docs/brand/tokens.css, ein Test prüft das) */
-@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}@font-face{font-family:"D-DIN Condensed";src:url("../fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
-:root{--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2;--druck-weiss:#ffffff;
- --glow:#000;--gl:#000;--gr:#000;--room:var(--bg);--dim:#857f8f;--white:var(--druck-weiss);--mono:ui-monospace,Menlo,Consolas,monospace}
+@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN.otf") format("opentype"),url("../docs/site/fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN-Bold.otf") format("opentype"),url("../docs/site/fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}@font-face{font-family:"D-DIN Condensed";src:url("../fonts/D-DINCondensed-Bold.otf") format("opentype"),url("../docs/site/fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
+:root{--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2;--druck-weiss:#ffffff;--druck-schwarz:#000000;
+ --glow:#000;--room:var(--bg);--dim:var(--mut);--white:var(--druck-weiss);--mono:ui-monospace,Menlo,Consolas,monospace}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--room);color:var(--ink);font:16px/1.55 "D-DIN",Arial,sans-serif}
 
 a{color:var(--ink);text-underline-offset:3px}
 code,pre,kbd{font-family:var(--mono)}
-kbd{font-size:12px;padding:0 5px;border:1px solid #3d3b42;border-bottom-width:2px;border-radius:4px;color:var(--mut)}
+kbd{font-size:12px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;color:var(--mut)}
 .w{max-width:1180px;margin:0 auto}
 .room{overflow:hidden;padding:20px max(4vw,16px) 36px;background:radial-gradient(ellipse 46% 60% at 50% 44%,color-mix(in srgb,var(--glow) 26%,transparent),transparent 72%),var(--room)}
 header{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 /* Logo quer wie docs/brand/logo/logo-dunkel.svg */
 .logo{display:inline-flex;align-items:center;gap:12px;color:var(--ink);text-decoration:none}
-.logo svg{width:40px;height:40px;flex:none}.logo b{display:block;font:700 22px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em}
+.logo svg{width:40px;height:40px;flex:none}.logo b{display:block;font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em}
 .logo small{display:block;font-size:11px;letter-spacing:.22em;color:var(--mut);margin-top:3px}
 .logo:hover b,.logo:focus-visible b{color:var(--l2)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
@@ -34,8 +34,7 @@ header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
 #pair{display:none;margin-top:14px;padding:10px 14px;border-radius:8px;border:2px solid var(--white);font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
-.pri{min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--white);color:#141316;font-weight:700}
-.pri:hover{background:#fff}
+.pri{min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--white);color:var(--bg);font-weight:700}
 /* Einstieg */
 .start{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
 .start p{margin:0;color:var(--mut)}
@@ -43,37 +42,38 @@ button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
 #prog i{display:block;height:100%;width:0;background:var(--white)}
 /* Bühne: Build | Lampe | Agent */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
+.grp.b{order:1}.lampcol{order:2}.grp.a{order:3}
 .grp h2{margin:0 0 4px;font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
 .grp p{margin:0 0 12px;font-size:14px;color:var(--mut)}
 .grp .keys{display:grid;gap:8px}
 .grp.b{text-align:right}.grp.b .keys button{flex-direction:row-reverse;text-align:right}
 .keys button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan);text-align:left}
-.keys button:hover{border-color:#47444d;background:#1d1c21}
-.keys button.down,.keys button:active{transform:translateY(1px);background:#222126}
+.keys button:hover{border-color:var(--mut)}
+.keys button.down,.keys button:active{transform:translateY(1px);border-color:var(--ink)}
+.keys button.last{border-color:var(--ink)}
 .keys b{width:12px;height:12px;border-radius:50%;flex:none}
 .keys span{flex:1}
 .lampcol{display:grid;justify-items:center;gap:6px}
 .lamp{position:relative;width:min(300px,74vw);aspect-ratio:1}
 .lamp>*{position:absolute}
 .lamp .pool{left:-25%;right:-25%;top:78%;height:30%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 55%,transparent),transparent)}
-.lamp .base{left:13%;right:13%;top:56%;height:34%;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:#000}
-.lamp .bot{left:13%;right:13%;top:84%;height:11%;border-radius:50%;background:#000}
-.lamp .usb{left:46%;width:8%;top:72%;height:6%;border-radius:4px;background:#020202;box-shadow:0 0 0 2px #0c0c0d,inset 0 -1px 0 #2a2a2e}
+.lamp .base{left:13%;right:13%;top:56%;height:34%;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:var(--druck-schwarz)}
+.lamp .bot{left:13%;right:13%;top:84%;height:11%;border-radius:50%;background:var(--druck-schwarz)}
+.lamp .usb{left:46%;width:8%;top:72%;height:6%;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
 /* Diffusor: weißer Zylinder, leuchtet in der Farbe des Rings */
-.lamp .diff{left:14.5%;right:14.5%;top:16%;height:46%;border-radius:0 0 50% 50%/0 0 16% 16%;background:color-mix(in srgb,var(--glow) 85%,#3a3a3e)}
-.lamp .cap{left:14.5%;right:14.5%;top:6%;height:20%;border-radius:50%;overflow:hidden;background:color-mix(in srgb,var(--glow) 70%,#9a9aa0)}
-#strip{left:7%;width:86%;top:-158%;aspect-ratio:1;transform:scaleY(.23);filter:blur(5px);border-radius:50%}
-#strip i{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);display:block}
-#strip .lbl{display:none!important}
-#led{left:30%;width:40%;top:5%;height:90%;border-radius:50%;filter:blur(10px)}
-.lamp .side{top:36%;font-size:13px;color:var(--mut)}.lamp .side.l{left:-2%}.lamp .side.r{right:-2%}
+.lamp .diff{left:14.5%;right:14.5%;top:16%;height:46%;border-radius:0 0 50% 50%/0 0 16% 16%;background:color-mix(in srgb,var(--glow) 78%,var(--mut))}
+.lamp .cap{left:14.5%;right:14.5%;top:6%;height:20%;border-radius:50%;background:color-mix(in srgb,var(--glow) 60%,var(--mut))}
+/* LED-Ring von schräg oben durch die Kappe gesehen: 20 LEDs wie der echte Ring */
+#strip{left:20%;right:20%;top:9.5%;height:14%}
+#strip i{position:absolute;width:7%;height:24%;border-radius:50%;transform:translate(-50%,-50%);filter:blur(1.5px)}
 /* Zustand: was heißt das, was tun */
-.read{text-align:center;max-width:36ch}
+.read{text-align:center;max-width:36ch;min-height:10.5em} /* feste Höhe: Knöpfe springen nicht */
 #state{font-size:22px;font-weight:700;line-height:1.25}
 #meaning{margin:4px 0 0;color:var(--mut)}
 #todo{margin:8px auto 0;display:inline-block;padding:4px 12px;border-radius:99px;background:var(--pan);border:1px solid var(--line);font-size:15px}
 #todo::before{content:"Was tun? ";color:var(--mut)}
-#reason{margin-top:8px;font:13px/1.5 var(--mono);color:var(--dim);min-height:1.5em}
+#reason{margin-top:8px;font-size:14px;color:var(--mut);min-height:1.5em}
+#hidden{margin-top:6px;font-size:14px;color:var(--ink);min-height:1.5em}
 /* Lichtsprache */
 .legend{margin-top:34px}
 .legend h2,.tools h2{margin:0 0 12px;font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
@@ -84,52 +84,53 @@ button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
 #legend span{color:var(--mut);grid-column:2;font-size:13px}
 /* Verlauf + Hardware */
 .tools{margin-top:30px}
-#log{list-style:none;margin:0;padding:10px 14px;height:168px;overflow:auto;background:#080809;border:1px solid var(--line);border-radius:8px;font:13px/1.6 var(--mono);color:#d6d2c9}
+#log{list-style:none;margin:0;padding:10px 14px;height:168px;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:8px;font:13px/1.6 var(--mono);color:var(--ink)}
 #log li{display:grid;grid-template-columns:auto 9px minmax(0,1fr);gap:10px;align-items:baseline}
 #log time{color:var(--dim);font-variant-numeric:tabular-nums}#log b{width:9px;height:9px;border-radius:50%;align-self:center}
 #log:empty::before{content:"Noch nichts passiert.";color:var(--dim)}
-.conn{margin-top:10px;font-size:14px;color:var(--dim)}
+.conn{margin-top:10px;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+.conn button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);font-size:14px}
+.conn button:hover{border-color:var(--mut)}
 .keyhint{margin-top:22px;font-size:14px;color:var(--dim)}
 /* Studium */
-.deb{padding:44px max(4vw,16px) 52px;background:#131215;border-top:1px solid #222125}
+.deb{padding:44px max(4vw,16px) 52px;background:var(--pan);border-top:1px solid var(--line)}
 .deb .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
 .deb h2{margin:0 0 10px;font:700 clamp(28px,3.6vw,40px)/1.05 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .deb p{margin:0 0 12px;max-width:56ch}
-.deb pre{margin:4px 0 0;padding:18px 20px;border-radius:8px;background:#0a0a0b;font-size:14px;line-height:1.7;color:#cfcbc2;overflow-x:auto}
-.deb pre b{color:#fff;font-weight:700}.deb pre i{font-style:normal;color:var(--dim)}
-footer{padding:16px max(4vw,16px);font-size:14px;color:var(--dim);background:#131215}
+.deb pre{margin:4px 0 0;padding:18px 20px;border-radius:8px;background:var(--bg);font-size:14px;line-height:1.7;color:var(--ink);overflow-x:auto}
+.deb pre b{color:var(--druck-weiss);font-weight:700}.deb pre i{font-style:normal;color:var(--dim)}
+footer{padding:16px max(4vw,16px);font-size:13px;color:var(--dim);background:var(--pan);border-top:1px solid var(--line)}
 @media(max-width:900px){#legend{grid-template-columns:repeat(2,minmax(0,1fr))}.deb .w{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lampcol{grid-column:1/-1;order:-1}.grp.b{text-align:left}.grp.b .keys button{flex-direction:row;text-align:left}}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lampcol{grid-column:1/-1;order:0}.stage{align-items:start}.grp.b{text-align:left}.grp.b .keys button{flex-direction:row;text-align:left}}
 @media(hover:none){.keys kbd,.keyhint{display:none}}
 </style></head><body>
 <div class="room"><div class="w">
-<header><a class="logo" href="../" aria-label="Agent Light, zur Projektseite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20.00" cy="4.00" r="2.3" fill="#3A3740"/><circle cx="24.94" cy="4.78" r="2.3" fill="#B57CF2"/><circle cx="29.40" cy="7.06" r="2.3" fill="#B57CF2"/><circle cx="32.94" cy="10.60" r="2.3" fill="#B57CF2"/><circle cx="35.22" cy="15.06" r="2.3" fill="#B57CF2"/><circle cx="36.00" cy="20.00" r="2.3" fill="#3A3740"/><circle cx="35.22" cy="24.94" r="2.3" fill="#3A3740"/><circle cx="32.94" cy="29.40" r="2.3" fill="#3A3740"/><circle cx="29.40" cy="32.94" r="2.3" fill="#3A3740"/><circle cx="24.94" cy="35.22" r="2.3" fill="#3A3740"/><circle cx="20.00" cy="36.00" r="2.3" fill="#3A3740"/><circle cx="15.06" cy="35.22" r="2.3" fill="#3A3740"/><circle cx="10.60" cy="32.94" r="2.3" fill="#3A3740"/><circle cx="7.06" cy="29.40" r="2.3" fill="#3A3740"/><circle cx="4.78" cy="24.94" r="2.3" fill="#3A3740"/><circle cx="4.00" cy="20.00" r="2.3" fill="#3A3740"/><circle cx="4.78" cy="15.06" r="2.3" fill="#3A3740"/><circle cx="7.06" cy="10.60" r="2.3" fill="#3A3740"/><circle cx="10.60" cy="7.06" r="2.3" fill="#3A3740"/><circle cx="15.06" cy="4.78" r="2.3" fill="#3A3740"/></svg><span><b>AGENT LIGHT</b><small>DIGITAL ENGINEERING · DEB</small></span></a><h1>Agent Light Simulator</h1>
- <nav><a href="https://github.com/DEB-Daniel/agent-tower">GitHub</a><a href="https://github.com/DEB-Daniel/agent-tower/blob/main/docs/ANLEITUNG.md">Bauanleitung</a></nav></header>
-<p id="banner">Läuft ohne Bridge, die Lichtlogik rechnet hier im Browser. Für echte Claude-Code-Sitzungen <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/agent-tower#schnellstart">Schnellstart</a>.</p>
+<header><a class="logo" href="https://deb-daniel.github.io/Agent-Light/" aria-label="Agent Light, zur Projektseite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20.00" cy="4.00" r="2.3" fill="#3A3740"/><circle cx="24.94" cy="4.78" r="2.3" fill="#B57CF2"/><circle cx="29.40" cy="7.06" r="2.3" fill="#B57CF2"/><circle cx="32.94" cy="10.60" r="2.3" fill="#B57CF2"/><circle cx="35.22" cy="15.06" r="2.3" fill="#B57CF2"/><circle cx="36.00" cy="20.00" r="2.3" fill="#3A3740"/><circle cx="35.22" cy="24.94" r="2.3" fill="#3A3740"/><circle cx="32.94" cy="29.40" r="2.3" fill="#3A3740"/><circle cx="29.40" cy="32.94" r="2.3" fill="#3A3740"/><circle cx="24.94" cy="35.22" r="2.3" fill="#3A3740"/><circle cx="20.00" cy="36.00" r="2.3" fill="#3A3740"/><circle cx="15.06" cy="35.22" r="2.3" fill="#3A3740"/><circle cx="10.60" cy="32.94" r="2.3" fill="#3A3740"/><circle cx="7.06" cy="29.40" r="2.3" fill="#3A3740"/><circle cx="4.78" cy="24.94" r="2.3" fill="#3A3740"/><circle cx="4.00" cy="20.00" r="2.3" fill="#3A3740"/><circle cx="4.78" cy="15.06" r="2.3" fill="#3A3740"/><circle cx="7.06" cy="10.60" r="2.3" fill="#3A3740"/><circle cx="10.60" cy="7.06" r="2.3" fill="#3A3740"/><circle cx="15.06" cy="4.78" r="2.3" fill="#3A3740"/></svg><span><b>AGENT LIGHT</b><small>DIGITAL ENGINEERING · DEB</small></span></a><h1>Agent Light Simulator</h1>
+ <nav><a href="https://github.com/DEB-Daniel/Agent-Light">GitHub</a><a href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md">Bauanleitung</a></nav></header>
+<p id="banner">Läuft ohne Bridge, die Lichtlogik rechnet hier im Browser. Für echte Claude-Code-Sitzungen <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/Agent-Light#schnellstart">Schnellstart</a>.</p>
 <div id="pair" role="status"></div>
 
-<div class="start"><button id="demoBtn" class="pri">Demo abspielen (30 s)</button>
+<div class="start"><button id="demoBtn" class="pri" aria-keyshortcuts="D">Demo abspielen</button>
  <p>Eine kurze Claude-Code-Sitzung mit kaputtem Build. Oder probier selbst einzelne Zustände aus.</p>
  <div id="prog" aria-hidden="true"><i></i></div></div>
 
 <div class="stage" id="demo">
+ <section class="grp a" aria-labelledby="ha"><h2 id="ha">Agent</h2><p>Claude Code</p><div class="keys" id="agentKeys"></div></section>
  <section class="grp b" aria-labelledby="hb"><h2 id="hb">Build</h2><p>GitHub Actions</p><div class="keys" id="buildKeys"></div></section>
  <div class="lampcol">
-  <div class="lamp" aria-hidden="true"><div class="pool"></div><div class="base"></div><div class="bot"></div><div class="usb"></div><div class="diff"></div><div class="cap"><div id="strip"></div><div id="led"></div></div>
+  <div class="lamp" aria-hidden="true"><div class="pool"></div><div class="base"></div><div class="bot"></div><div class="usb"></div><div class="diff"></div><div class="cap"></div><div id="strip"></div>
    </div>
-  <div class="read" aria-live="polite"><div id="state"></div><p id="meaning"></p><div id="todo"></div><div id="reason"></div></div>
+  <div class="read" aria-live="polite"><div id="state"></div><p id="meaning"></p><div id="todo"></div><div id="reason"></div><div id="hidden"></div></div>
  </div>
- <section class="grp a" aria-labelledby="ha"><h2 id="ha">Agent</h2><p>Claude Code</p><div class="keys" id="agentKeys"></div></section>
 </div>
 
-<section class="legend" aria-labelledby="hl"><h2 id="hl">Die Lichtsprache</h2><ul id="legend"></ul></section>
+<section class="legend" id="lichtsprache" aria-labelledby="hl"><h2 id="hl">Die Lichtsprache</h2><ul id="legend"></ul></section>
 
 <div class="tools">
- <h2 id="hv">Verlauf</h2><ul id="log" aria-label="Verlauf"></ul>
- <select id="mode" hidden><option value="ring" selected>LED-Ring</option></select>
- <p class="conn">Status: <span id="conn" role="status">verbinde…</span></p>
+ <h2 id="hv">Verlauf</h2><ul id="log" aria-labelledby="hv"></ul>
+ <div class="conn"><span>Status: <span id="conn" role="status">verbinde…</span></span><button id="resetBtn" aria-keyshortcuts="0">Licht zurücksetzen</button><button id="soundBtn" aria-pressed="false">Ton aus</button></div>
 </div>
-<p class="keyhint">Für die Tastatur: <kbd>D</kbd> Demo · <kbd>1</kbd>–<kbd>6</kbd> Zustände</p>
+<p class="keyhint">Für die Tastatur: <kbd>D</kbd> Demo · <kbd>1</kbd>–<kbd>6</kbd> Zustände · <kbd>0</kbd> zurücksetzen</p>
 </div></div>
 
 <section class="deb" aria-labelledby="debh"><div class="w">
@@ -142,63 +143,68 @@ footer{padding:16px max(4vw,16px);font-size:14px;color:var(--dim);background:#13
 ├── <b>firmware/</b>   <i>C++ auf dem ESP32, WLAN, Animationen</i>
 ├── <b>simulator/</b>  <i>diese Seite</i>
 ├── <b>notebooks/</b>  <i>zum Nachbauen und Verstehen</i>
-└── <b>gehäuse</b>     <i>CAD in Fusion, 3D-Druck</i></pre>
+└── <b>docs/</b>       <i>Bauanleitung, Farbplan, Projektseite</i></pre>
 </div></section>
-<footer>MIT-Lizenz · Code, Anleitung und Einkaufsliste auf <a href="https://github.com/DEB-Daniel/agent-tower">GitHub</a></footer>
+<footer>Ein Projekt aus der Vorlesung Nutzerverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen · <a href="https://github.com/DEB-Daniel/Agent-Light">Code auf GitHub</a></footer>
 
 <!-- Lichtsprache und Demo-Geschichte: Kopie aus bridge/agent_light/states.py und demo.py (ein Test prüft den Gleichstand) -->
-<script id="looks" type="application/json">{"agent_waiting": {"priority": 100, "color": "#8B2BE2", "anim": "breathe", "period_ms": 1500, "brightness": 1.0, "ttl_s": null, "kind": "agent", "sound": "chirp"}, "ci_failed": {"priority": 90, "color": "#FF1E1E", "anim": "double_flash", "period_ms": 3000, "brightness": 1.0, "ttl_s": null, "kind": "ci", "sound": "alarm"}, "ci_running": {"priority": 60, "color": "#FFB000", "anim": "chase", "period_ms": 1600, "brightness": 0.3, "ttl_s": 3600, "kind": "ci", "sound": "none"}, "agent_working": {"priority": 50, "color": "#8B2BE2", "anim": "chase", "period_ms": 2000, "brightness": 0.25, "ttl_s": 900, "kind": "agent", "sound": "none"}, "agent_done": {"priority": 40, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 8, "kind": "agent", "sound": "none"}, "ci_passed": {"priority": 40, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 20, "kind": "ci", "sound": "none"}, "idle": {"priority": 0, "color": "#2F6FD6", "anim": "solid", "period_ms": 1000, "brightness": 0.05, "ttl_s": null, "kind": "none", "sound": "none"}, "offline": {"priority": -1, "color": "#FFFFFF", "anim": "blink", "period_ms": 5000, "brightness": 0.3, "ttl_s": null, "kind": "none", "sound": "none"}}</script>
-<script id="story" type="application/json">[[3, "agent:demo", "agent_working", "Claude schreibt einen Test"], [5, "agent:demo", "agent_waiting", "Claude möchte `pytest` ausführen. Erlauben?"], [2, "agent:demo", "agent_working", "Claude pusht den Branch"], [4, "ci:demo/agent-light", "ci_running", "GitHub Actions läuft"], [6, "ci:demo/agent-light", "ci_failed", "KI: test_add erwartet 4, bekommt 3. Fehler in add()."], [3, "agent:demo", "agent_working", "Claude behebt add()"], [4, "ci:demo/agent-light", "ci_running", "GitHub Actions läuft erneut"], [3, "ci:demo/agent-light", "ci_passed", "Alle Tests grün"], [3, "agent:demo", "agent_done", "Fertig"]]</script>
+<script id="looks" type="application/json">{"agent_waiting": {"priority": 100, "color": "#8B2BE2", "anim": "breathe", "period_ms": 1500, "brightness": 1.0, "ttl_s": 7200, "kind": "agent", "sound": "chirp"}, "ci_failed": {"priority": 90, "color": "#FF1E1E", "anim": "double_flash", "period_ms": 3000, "brightness": 1.0, "ttl_s": 900, "kind": "ci", "sound": "alarm"}, "ci_running": {"priority": 60, "color": "#FFB000", "anim": "chase", "period_ms": 1600, "brightness": 0.3, "ttl_s": 3600, "kind": "ci", "sound": "none"}, "agent_working": {"priority": 50, "color": "#8B2BE2", "anim": "chase", "period_ms": 2000, "brightness": 0.25, "ttl_s": 1800, "kind": "agent", "sound": "none"}, "agent_done": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 8, "kind": "agent", "sound": "none"}, "ci_passed": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 20, "kind": "ci", "sound": "none"}, "idle": {"priority": 0, "color": "#2F6FD6", "anim": "solid", "period_ms": 1000, "brightness": 0.05, "ttl_s": null, "kind": "none", "sound": "none"}, "offline": {"priority": -1, "color": "#FFFFFF", "anim": "blink", "period_ms": 5000, "brightness": 0.3, "ttl_s": null, "kind": "none", "sound": "none"}}</script>
+<script id="story" type="application/json">[[3, "agent:demo", "agent_working", "Claude schreibt einen Test"], [5, "agent:demo", "agent_waiting", "Claude möchte `pytest` ausführen. Erlauben?"], [2, "agent:demo", "agent_working", "Claude pusht den Branch"], [4, "ci:demo/agent-light", "ci_running", "GitHub Actions läuft"], [6, "ci:demo/agent-light", "ci_failed", "KI: test_add erwartet 4, bekommt 3. Fehler in add()."], [0, "agent:demo", "idle", ""], [4, "ci:demo/agent-light", "ci_running", "Fix gepusht, GitHub Actions läuft erneut"], [3, "ci:demo/agent-light", "ci_passed", "Alle Tests grün"], [3, "agent:demo", "agent_done", "Fertig, Ergebnis ansehen"]]</script>
 <script>{
 const $=id=>document.getElementById(id);
 const LOOKS=JSON.parse($('looks').textContent), STORY=JSON.parse($('story').textContent);
-const NAMES={agent_waiting:'Agent wartet auf dich',ci_failed:'Build fehlgeschlagen',ci_running:'Build läuft',agent_working:'Agent arbeitet',agent_done:'Agent fertig',ci_passed:'Tests bestanden',idle:'Nichts los',offline:'Keine Verbindung'};
+// Ein Name pro Zustand, gleich auf Knöpfen, Anzeige, Legende und Verlauf (Wiedererkennen)
+// Namen wie im Farbplan (docs/FARBPLAN.md): Grün heißt immer „Fertig“, egal ob Agent oder Build
+const NAMES={agent_waiting:'Agent wartet auf dich',ci_failed:'Build kaputt',ci_running:'Build läuft',agent_working:'Agent arbeitet',agent_done:'Fertig',ci_passed:'Fertig',idle:'Ruhe',offline:'Keine Verbindung'};
 const HOOKS={UserPromptSubmit:'agent_working',PreToolUse:'agent_working',PostToolUse:'agent_working',PermissionRequest:'agent_waiting',Stop:'agent_done',StopFailure:'agent_waiting',SessionEnd:null};
 // Was heißt das, was tun? (Nutzerverhalten: jeder Zustand gibt eine klare Handlung vor)
-const HELP={agent_waiting:['Claude fragt dich etwas oder will einen Befehl ausführen.','Ins Terminal wechseln und antworten'],
+const HELP={agent_waiting:['Claude fragt dich etwas, will einen Befehl ausführen oder ist abgebrochen.','Ins Terminal wechseln und antworten'],
  ci_failed:['Ein Test oder der Build ist auf GitHub rot.','Fehler lesen, die KI-Analyse hilft'],
  ci_running:['GitHub Actions baut und testet deinen Code.','Nichts, weiterarbeiten'],
  agent_working:['Claude arbeitet gerade für dich.','Nichts, Kaffee holen'],
  agent_done:['Claude ist fertig.','Ergebnis ansehen'],
- ci_passed:['Alle Tests sind grün.','Nichts, freuen'],
+ ci_passed:['Der Build ist durch, alle Tests sind grün.','Nichts, freuen'],
  idle:['Gerade läuft nichts.','Nichts'],
  offline:['Keine Verbindung zur Bridge.','start.sh bzw. start.bat starten']};
 const PATTERN={breathe:'atmet langsam',blink:'blinkt',double_flash:'blitzt doppelt',chase:'läuft im Kreis',flash_then_dim:'blitzt einmal, dann ruhig',solid:'ganz schwach, ruhig'};
-const led=$('led'),strip=$('strip'),mode=$('mode'),N=8;
+const strip=$('strip'),N=20; // wie der echte Ring (Grove, 20 LEDs)
 
-strip.innerHTML='<i></i>'.repeat(N)+'<span class="lbl r">Agent</span><span class="lbl l">Build</span>';
-const px=[...strip.querySelectorAll('i')],lbls=[...strip.querySelectorAll('.lbl')];
-// LEDs im Kreis anordnen
-px.forEach((p,i)=>{const a=(i+.5)/N*2*Math.PI;p.style.left=(50+31.5*Math.sin(a))+'%';p.style.top=(50-31.5*Math.cos(a))+'%'});
+strip.innerHTML='<i></i>'.repeat(N);
+const px=[...strip.children];
+// LEDs auf der Ellipse anordnen (Ring von schräg oben)
+px.forEach((p,i)=>{const a=(i+.5)/N*2*Math.PI;p.style.left=(50+46*Math.sin(a))+'%';p.style.top=(50-40*Math.cos(a))+'%'});
 const t0=performance.now();const now=()=>(performance.now()-t0)/1000;
 const L=s=>({state:s,color:LOOKS[s].color,anim:LOOKS[s].anim,period_ms:LOOKS[s].period_ms,brightness:LOOKS[s].brightness});
+const OFF={type:'frame',light:L('offline'),sound:'none',reason:''};
 
 // ---- Lichtlogik im Browser: gleiche Regeln wie bridge/agent_light/engine.py ----
 const eng={entries:{},
  set(src,state,detail=''){if(state==='idle'||state===null){delete this.entries[src];return}const old=this.entries[src];if(!detail&&old)detail=old.detail;this.entries[src]={src,state,since:now(),detail}},
  expire(){for(const k in this.entries){const e=this.entries[k],ttl=LOOKS[e.state].ttl_s;if(ttl!==null&&now()-e.since>ttl)delete this.entries[k]}},
- ranked(kind){this.expire();return Object.values(this.entries).filter(e=>(!kind||LOOKS[e.state].kind===kind)).sort((a,b)=>LOOKS[b.state].priority-LOOKS[a.state].priority||b.since-a.since)},
- frame(){const r=this.ranked(),top=r[0],a=this.ranked('agent'),c=this.ranked('ci');
-  return {type:'frame',light:L(top?top.state:'idle'),zones:{agent:L(a[0]?a[0].state:'idle'),ci:L(c[0]?c[0].state:'idle')},
-   agents:[...a].sort((x,y)=>x.src<y.src?-1:1).map(e=>L(e.state)),sound:top?LOOKS[top.state].sound:'none',reason:top?(top.detail||top.src):''}}};
+ ranked(){this.expire();return Object.values(this.entries).sort((a,b)=>LOOKS[b.state].priority-LOOKS[a.state].priority||b.since-a.since)},
+ frame(){const top=this.ranked()[0];
+  return {type:'frame',light:L(top?top.state:'idle'),sound:top?LOOKS[top.state].sound:'none',reason:top?(top.detail?top.src+': '+top.detail:top.src):''}}};
+// Quelle ("agent:…", "ci:…") nicht anzeigen, nur den Text dahinter
+const clean=r=>{if(!r)return'';const m=r.match(/^(?:agent|ci):[^ ]*?: (.*)$/s);return m?m[1]:(/^(agent|ci):/.test(r)?'':r)};
 
-let frame=null,ws=null,offline=false,everConnected=false;
+let frame=null,ws=null,offline=false,everConnected=false,sound=false,lastClick=null,lastClickAt=0;
 function setFrame(f){
- if(frame&&f.light.state!==frame.light.state){log(f.light,f.reason);if(f.sound!=='none')beep(f.sound)}
- if(!frame)log(f.light,f.reason);
- frame=f;showState();$('reason').textContent=f.reason||'';
+ if(frame&&f.light.state!==frame.light.state&&f.sound!=='none'&&sound)beep(f.sound);
+ if(!frame||f.light.state!==frame.light.state)log(f.light,clean(f.reason));
+ frame=f;showState(); // put() schreibt nur Geändertes
 }
-// Zustand, Bedeutung und Handlungshinweis anzeigen
-function showState(){if(!frame)return;const f=frame,z=f.zones||{},top=f.light.state;
- const other=z.agent&&z.agent.state===top?z.ci:z.agent;
- const extra='';
- $('state').textContent=(NAMES[top]||top)+extra;
- const h=HELP[top]||['',''];$('meaning').textContent=h[0];$('todo').textContent=h[1];
- legendEls.forEach(li=>li.classList.toggle('on',li.dataset.s===top))}
+// Zustand, Bedeutung und Handlungshinweis anzeigen (nur bei Änderung, sonst liest der Screenreader dauernd vor)
+const put=(id,t)=>{if($(id).textContent!==t)$(id).textContent=t};
+function showState(){if(!frame)return;const top=frame.light.state,h=HELP[top]||['',''];
+ put('state',NAMES[top]||top);put('meaning',h[0]);put('todo',h[1]);put('reason',clean(frame.reason));
+ // Ein Knopf ohne sichtbare Wirkung wirkt kaputt: sagen, was ihn gerade verdeckt
+ const ttl=lastClick&&LOOKS[lastClick].ttl_s,alive=lastClick&&(offline?Object.values(eng.entries).some(e=>e.state===lastClick):!(ttl&&now()-lastClickAt>ttl));
+ put('hidden',alive&&NAMES[lastClick]!==NAMES[top]&&LOOKS[lastClick]&&LOOKS[top]&&LOOKS[top].priority>LOOKS[lastClick].priority?`„${NAMES[lastClick]}“ ist gesetzt, aber „${NAMES[top]}“ ist wichtiger.`:'');
+ legendEls.forEach(li=>li.classList.toggle('on',li.dataset.s===same(top)))}
 function log(l,reason){const li=document.createElement('li');const d=new Date();
  li.innerHTML='<time></time><b></b><span></span>';li.children[0].textContent=d.toLocaleTimeString('de-DE');li.children[1].style.background=l.color;
  li.children[2].textContent=(NAMES[l.state]||l.state)+(reason?' – '+reason:'');const ul=$('log');ul.append(li);while(ul.children.length>30)ul.firstChild.remove();ul.scrollTop=ul.scrollHeight}
-function goOffline(){if(offline)return;offline=true;$('banner').style.display='block';$('conn').textContent='Browser-Modus';$('conn').className='';setInterval(()=>setFrame(eng.frame()),250);setFrame(eng.frame())}
+function goOffline(){if(offline)return;offline=true;$('banner').style.display='block';$('conn').textContent='Browser-Modus';setInterval(()=>setFrame(eng.frame()),250);setFrame(eng.frame())}
 
 // ---- Animationen: gleiche Mathematik wie firmware/src/anim.h ----
 const since={};
@@ -209,32 +215,29 @@ function level(Ls,t,key,i=0,n=1){const p=(t%Ls.period_ms)/Ls.period_ms;
   case'chase':{if(n===1)return .6+.4*Math.sin(2*Math.PI*p);const pos=p*n,d=Math.min(Math.abs(i-pos),n-Math.abs(i-pos));return Math.max(.15,1-d/2)}
   case'flash_then_dim':{const k=key+':'+Ls.state;if(!(k in since)){for(const x in since)if(x.startsWith(key+':'))delete since[x];since[k]=t}return(t-since[k])<Ls.period_ms?1:.3}
   default:return 1}}
-function rgb(h,k){const v=parseInt(h.slice(1),16);return`rgb(${(v>>16&255)*k|0},${(v>>8&255)*k|0},${(v&255)*k|0})`}
-function paint(el,Ls,t,key,i=0,n=1){const k=Math.max(.03,Ls.brightness*level(Ls,t,key,i,n));el.style.background=rgb(Ls.color,k);el.style.boxShadow=`0 0 ${8+44*k}px ${rgb(Ls.color,k)}`}
-const OFF={state:'offline',color:'#FFFFFF',anim:'blink',period_ms:5000,brightness:.3};
+// Bildschirm ist nicht LED: Helligkeit wahrnehmungsgerecht (Wurzel), damit gedimmtes Gelb gelb bleibt und nicht braun wird
+function rgb(h,k){k=Math.sqrt(Math.max(0,Math.min(1,k)));const v=parseInt(h.slice(1),16);return`rgb(${(v>>16&255)*k|0},${(v>>8&255)*k|0},${(v&255)*k|0})`}
+// LED aus = unsichtbar (nur Kappe), an = Farbe mit Leuchten
+function paint(el,Ls,t,i){const k=Math.sqrt(Math.max(0,Ls.brightness*level(Ls,t,'main',i,N)));el.style.background=Ls.color;el.style.opacity=k.toFixed(3);el.style.boxShadow=`0 0 ${4+16*k}px ${Ls.color}`}
 const root=document.documentElement.style;
-function draw(){const t=performance.now()-t0,m=mode.value;
- led.style.display=m==='single'?'':'none';strip.style.display=m==='single'?'none':'block';
- const f=frame||{light:OFF,zones:{agent:OFF,ci:OFF},agents:[]};
- if(m==='single')paint(led,f.light,t,'main');
+function draw(){const t=performance.now()-t0,f=frame||OFF;
  // Ringlicht: der ganze Ring zeigt den wichtigsten Zustand
- else if(m==='ring')px.forEach((p,i)=>paint(p,f.light,t,'main',i,N));
- else{const a=f.agents.length?f.agents:[f.zones.agent];px.forEach((p,i)=>{if(i===N-1)return paint(p,f.zones.ci,t,'ci');const s=Math.floor(i*a.length/(N-1));paint(p,a[s],t,'a'+s,i,N-1)})}
- // Diffusor-Seiten und Raumlicht: links Build, rechts Agent (bei 1 LED beide gleich)
- const c=(Ls,key)=>rgb(Ls.color,Math.max(.03,Ls.brightness*level(Ls,t,key)));
- const left=c(f.light,'gm'),right=left;
- root.setProperty('--gl',left);root.setProperty('--gr',right);root.setProperty('--glow',c(f.light,'glow'));
- // Legende: gleiche Muster, etwas heller, damit auch schwache Zustände erkennbar sind
- legendEls.forEach(li=>{const Ls=L(li.dataset.s);li.firstChild.style.background=rgb(Ls.color,Math.max(.3,level(Ls,t,'lg'+li.dataset.s)))});
+ px.forEach((p,i)=>paint(p,f.light,t,i));
+ // Diffusor und Raumlicht: hellste LED zählt (der Diffusor streut das Licht)
+ const Ls=f.light;let k=0;for(let i=0;i<N;i++)k=Math.max(k,level(Ls,t,'main',i,N));
+ root.setProperty('--glow',rgb(Ls.color,Math.max(.02,Ls.brightness*k)));
+ // Legende: Vollfarbe mit Muster, nie dunkler als 70 %, damit jeder Punkt gut sichtbar ist
+ legendEls.forEach(li=>{const l=L(li.dataset.s);li.firstChild.style.background=rgb(l.color,Math.max(.7,level(l,t,'lg'+li.dataset.s)))});
  // Demo-Fortschritt
  if(demoStart){const p=Math.min(1,(performance.now()-demoStart)/DEMO_MS);$('prog').firstChild.style.width=p*100+'%';$('prog').style.visibility=p<1?'visible':'hidden';if(p>=1)demoStart=0}
  requestAnimationFrame(draw)}
 // Lichtsprache: alle Zustände, nach Wichtigkeit
-const ORDER=Object.keys(LOOKS).sort((a,b)=>LOOKS[b].priority-LOOKS[a].priority);
+const ORDER=Object.keys(LOOKS).sort((a,b)=>LOOKS[b].priority-LOOKS[a].priority).filter((s,i,a)=>a.findIndex(x=>NAMES[x]===NAMES[s])===i);
 $('legend').innerHTML=ORDER.map(s=>`<li data-s="${s}"><b></b>${NAMES[s]}<span>${PATTERN[LOOKS[s].anim]||''}</span></li>`).join('');
 const legendEls=[...$('legend').children];
+const same=s=>ORDER.find(x=>NAMES[x]===NAMES[s]);
 let demoStart=0;const DEMO_MS=STORY.reduce((a,s)=>a+s[0],0)*1000;
-requestAnimationFrame(draw);
+$('demoBtn').textContent=`Demo abspielen (${Math.round(DEMO_MS/1000)} s)`;
 requestAnimationFrame(draw);
 
 // ---- Verbindung zur Bridge (falls vorhanden) ----
@@ -245,8 +248,9 @@ function connect(){
  if(!location.host)return goOffline();
  try{ws=new WebSocket(`${location.protocol==='https:'?'wss':'ws'}://${location.host}/ws${tok?'?token='+encodeURIComponent(tok):''}`)}catch(e){return goOffline()}
  setTimeout(()=>{if(!everConnected&&!offline){try{ws.close()}catch(e){}goOffline()}},2500);
- ws.onopen=()=>{everConnected=true;$('conn').textContent='mit Bridge verbunden';$('conn').className='ok';ws.send(JSON.stringify({v:1,type:'hello',device:'simulator',fw:'sim',leds:N,mode:mode.value}))};
- ws.onclose=()=>{if(!everConnected)return goOffline();$('conn').textContent='Bridge getrennt, neuer Versuch…';$('conn').className='warn';frame=null;setTimeout(connect,2000)};
+ ws.onopen=()=>{everConnected=true;$('conn').textContent='mit Bridge verbunden';ws.send(JSON.stringify({v:1,type:'hello',device:'simulator',fw:'sim',leds:N}))};
+ // Getrennt: Lampe und Text zeigen ehrlich „Keine Verbindung“
+ ws.onclose=()=>{if(!everConnected)return goOffline();$('conn').textContent='Bridge getrennt, neuer Versuch…';setFrame(OFF);setTimeout(connect,2000)};
  ws.onmessage=e=>{const f=JSON.parse(e.data);if(f.type==='frame')setFrame(f)};
 }
 connect();
@@ -267,31 +271,42 @@ async function checkDevices(){
 }
 setInterval(checkDevices,3000);
 
-function send(path,body){if(offline)return;fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:JSON.stringify(body)})}
+function send(path,body){if(offline)return Promise.resolve(false);return fetch(path,{method:'POST',headers:{'Content-Type':'application/json',...auth},body:body?JSON.stringify(body):undefined}).then(r=>r.ok).catch(()=>{$('conn').textContent='Bridge nicht erreichbar, start.sh bzw. start.bat starten';return false})}
 let ac=null;function beep(kind){try{ac=ac||new AudioContext();const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=kind==='alarm'?440:1320;g.gain.value=.04;o.connect(g).connect(ac.destination);o.start();o.stop(ac.currentTime+(kind==='alarm'?.3:.08))}catch(e){}}
+// Ton: standardmäßig aus (Messe, Vorlesung)
+$('soundBtn').addEventListener('click',e=>{sound=!sound;e.currentTarget.setAttribute('aria-pressed',sound);e.currentTarget.textContent=sound?'Ton an':'Ton aus';if(sound)beep('chirp')});
 
-// Demo
+// Demo: gleiche Quellen wie die Knöpfe, alte Reste vorher weg
+const AG=STORY[0][1],CI=STORY.find(s=>s[1].startsWith('ci:'))[1];
 let demoTimer=null;
-$('demoBtn').addEventListener('click',()=>{demoStart=performance.now();
- if(!offline)return fetch('/demo',{method:'POST',headers:auth});
- clearTimeout(demoTimer);let i=0;const step=()=>{if(i>=STORY.length)return;const [w,src,st,txt]=STORY[i++];eng.set(src,st,txt);setFrame(eng.frame());demoTimer=setTimeout(step,w*1000)};step()});
+function clearMarks(){lastClick=null;document.querySelectorAll('.keys button.last').forEach(b=>{b.classList.remove('last');b.setAttribute('aria-pressed','false')})}
+$('demoBtn').addEventListener('click',()=>{clearMarks();
+ if(!offline)return send('/demo').then(ok=>{if(ok)demoStart=performance.now()});
+ demoStart=performance.now();
+ clearTimeout(demoTimer);delete eng.entries[AG];delete eng.entries[CI];let i=0;
+ const step=()=>{if(i>=STORY.length)return;const [w,src,st,txt]=STORY[i++];eng.set(src,st,txt);setFrame(eng.frame());w?demoTimer=setTimeout(step,w*1000):step()};step()});
+// Zurücksetzen: alles vergessen (z. B. wenn ein Lila nach hartem Beenden stehen bleibt)
+$('resetBtn').addEventListener('click',()=>{clearTimeout(demoTimer);demoStart=0;$('prog').style.visibility='hidden';clearMarks();
+ if(offline){eng.entries={};setFrame(eng.frame())}else send('/reset')});
 
-// Einzelne Zustände: Build und Agent getrennt gruppiert
-const D=[['Agent arbeitet','hook','UserPromptSubmit','a'],['Agent fragt','hook','PermissionRequest','a'],['Agent fertig','hook','Stop','a'],['Build läuft','ev','ci_running'],['Build rot','ev','ci_failed'],['Build grün','ev','ci_passed']];
-const key=(d,i)=>`<button data-i="${i}"><b style="background:${LOOKS[d[1]==='ev'?d[2]:HOOKS[d[2]]].color}"></b><span>${d[0]}</span><kbd>${i+1}</kbd></button>`;
+// Einzelne Zustände: Agent rechts, Build links. Agent-Knöpfe nutzen die gleiche Zuordnung wie die Claude-Code-Hooks.
+const D=[['agent_working','UserPromptSubmit'],['agent_waiting','PermissionRequest'],['agent_done','Stop'],['ci_running'],['ci_failed'],['ci_passed']];
+const key=(d,i)=>`<button data-i="${i}" aria-keyshortcuts="${i+1}" aria-pressed="false"><b style="background:${LOOKS[d[0]].color}"></b><span>${NAMES[d[0]]}</span><kbd aria-hidden="true">${i+1}</kbd></button>`;
 $('agentKeys').innerHTML=D.slice(0,3).map((d,i)=>key(d,i)).join('');
 $('buildKeys').innerHTML=D.slice(3).map((d,i)=>key(d,i+3)).join('');
 $('demo').addEventListener('click',e=>{const b=e.target.closest('button[data-i]');if(!b)return;const d=D[+b.dataset.i];
- if(offline){if(d[1]==='ev')eng.set('ci:demo/repo',d[2]);else eng.set('agent:claude:'+d[3],HOOKS[d[2]],d[3]==='a'?'agent-light':'side-project');setFrame(eng.frame());return}
- if(d[1]==='ev')send('/events',{source:'ci:demo/repo',state:d[2]});
- else send('/hooks/claude',{hook_event_name:d[2],session_id:'demo-'+d[3],cwd:'/home/linus/'+(d[3]==='a'?'agent-light':'side-project')})});
+ clearMarks();b.classList.add("last");b.setAttribute("aria-pressed","true");lastClick=d[0];lastClickAt=now();
+ // gleiche Quellen wie die Demo, damit Demo und Zurücksetzen alles aufräumen
+ const src=d[1]?AG:CI,st=d[1]?HOOKS[d[1]]:d[0];
+ if(offline){eng.set(src,st,d[1]?'agent-light':'');setFrame(eng.frame());showState();return}
+ send('/events',{source:src,state:st,detail:d[1]?'agent-light':''}).then(showState)});
 
-// Tastenkürzel: D = Demo, 1–6 = Zustände
+// Tastenkürzel: D = Demo, 1–6 = Zustände, 0 = zurücksetzen
 const flash=el=>{el.classList.add('down');setTimeout(()=>el.classList.remove('down'),120)};
 document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.metaKey||e.altKey||e.repeat||e.target.closest('select,input,textarea'))return;
  const k=e.key.toLowerCase(),n=+e.key;
- const el=k==='d'?$('demoBtn'):(n>=1&&n<=D.length?document.querySelector(`[data-i="${n-1}"]`):null);
+ const el=k==='d'?$('demoBtn'):k==='0'?$('resetBtn'):(n>=1&&n<=D.length?document.querySelector(`[data-i="${n-1}"]`):null);
  if(el){flash(el);el.click()}});
 }</script>
 </body></html>

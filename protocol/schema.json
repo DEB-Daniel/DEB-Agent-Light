@@ -4,137 +4,41 @@
   "title": "Agent Light Protokoll v1",
   "description": "Nachrichten zwischen Bridge und Gerät/Simulator über WebSocket (/ws). Bridge -> Gerät: frame. Gerät -> Bridge: hello.",
   "oneOf": [
-    {
-      "$ref": "#/$defs/frame"
-    },
-    {
-      "$ref": "#/$defs/hello"
-    }
+    {"$ref": "#/$defs/frame"},
+    {"$ref": "#/$defs/hello"}
   ],
   "$defs": {
     "light": {
       "type": "object",
-      "required": [
-        "state",
-        "color",
-        "anim",
-        "period_ms",
-        "brightness"
-      ],
+      "required": ["state", "color", "anim", "period_ms", "brightness"],
       "properties": {
-        "state": {
-          "type": "string",
-          "description": "z.B. agent_waiting, ci_failed, idle"
-        },
-        "color": {
-          "type": "string",
-          "pattern": "^#[0-9A-Fa-f]{6}$"
-        },
-        "anim": {
-          "enum": [
-            "solid",
-            "breathe",
-            "blink",
-            "double_flash",
-            "chase",
-            "flash_then_dim"
-          ]
-        },
-        "period_ms": {
-          "type": "integer",
-          "minimum": 100
-        },
-        "brightness": {
-          "type": "number",
-          "minimum": 0,
-          "maximum": 1
-        }
+        "state": {"type": "string", "description": "z.B. agent_waiting, ci_failed, idle"},
+        "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
+        "anim": {"enum": ["solid", "breathe", "blink", "double_flash", "chase", "flash_then_dim"]},
+        "period_ms": {"type": "integer", "minimum": 100},
+        "brightness": {"type": "number", "minimum": 0, "maximum": 1}
       }
     },
     "frame": {
       "type": "object",
-      "required": [
-        "v",
-        "type",
-        "seq",
-        "light"
-      ],
+      "required": ["v", "type", "seq", "light"],
       "properties": {
-        "v": {
-          "const": 1
-        },
-        "type": {
-          "const": "frame"
-        },
-        "seq": {
-          "type": "integer"
-        },
-        "light": {
-          "$ref": "#/$defs/light",
-          "description": "Gewinner nach Priorität. Eine einzelne RGB-LED zeigt nur das."
-        },
-        "zones": {
-          "type": "object",
-          "description": "Für Streifen im Split-Modus: linke Hälfte Agents, rechte Hälfte CI.",
-          "properties": {
-            "agent": {
-              "$ref": "#/$defs/light"
-            },
-            "ci": {
-              "$ref": "#/$defs/light"
-            }
-          }
-        },
-        "agents": {
-          "type": "array",
-          "items": {
-            "$ref": "#/$defs/light"
-          },
-          "description": "Ein Eintrag pro Agent-Session (Segment-Modus)."
-        },
-        "sound": {
-          "enum": [
-            "none",
-            "chirp",
-            "alarm"
-          ]
-        },
-        "reason": {
-          "type": "string",
-          "description": "Kurzer Text für Anzeige/Log"
-        }
+        "v": {"const": 1},
+        "type": {"const": "frame"},
+        "seq": {"type": "integer"},
+        "light": {"$ref": "#/$defs/light", "description": "Gewinner nach Priorität. Der ganze Ring zeigt nur das."},
+        "sound": {"enum": ["none", "chirp", "alarm"]},
+        "reason": {"type": "string", "description": "Kurzer Text für Anzeige/Log"}
       }
     },
     "hello": {
       "type": "object",
-      "required": [
-        "v",
-        "type"
-      ],
+      "required": ["v", "type"],
       "properties": {
-        "v": {
-          "const": 1
-        },
-        "type": {
-          "const": "hello"
-        },
-        "device": {
-          "type": "string"
-        },
-        "fw": {
-          "type": "string"
-        },
-        "leds": {
-          "type": "integer",
-          "minimum": 1
-        },
-        "mode": {
-          "enum": [
-            "single",
-            "split",
-            "segments"
-          ]
-        }
+        "v": {"const": 1}, "type": {"const": "hello"},
+        "device": {"type": "string"}, "id": {"type": "string", "description": "Geräte-ID fürs Koppeln"}, "fw": {"type": "string"},
+        "leds": {"type": "integer", "minimum": 1},
+        "mode": {"enum": ["single", "split", "segments"]}
       }
     }
   }

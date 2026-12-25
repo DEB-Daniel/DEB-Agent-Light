@@ -12,6 +12,12 @@ Von „nichts installiert“ bis zum ersten grünen Haken. Dauert etwa 15 Minute
 winget install astral-sh.uv
 ```
 
+Klappt `winget` nicht, geht es auch so (in PowerShell):
+
+```powershell
+powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+```
+
 **macOS / Linux:**
 
 ```bash
@@ -23,14 +29,17 @@ Danach ein **neues** Terminal öffnen und prüfen: `uv --version`.
 ## 2. Forken und klonen
 
 1. Auf GitHub oben rechts **Fork** klicken. Jetzt gibt es `github.com/DEIN-NAME/DEB-Agent-Light`.
-2. Klonen:
+2. In deinem Fork den Tab **Actions** öffnen und auf **I understand my workflows, go ahead and enable them** klicken. Sonst laufen Tests und Fortschritt nicht. GitHub schaltet das bei Forks erst mal aus.
+3. Klonen:
 
 ```bash
 git clone https://github.com/DEIN-NAME/DEB-Agent-Light
 cd DEB-Agent-Light
 ```
 
-Kein Git? Auf deinem Fork **Code → Download ZIP**, entpacken, im Ordner ein Terminal öffnen. Dann fehlt dir nur das Hochladen am Ende, das kannst du später nachholen.
+Kein Git? Auf deinem Fork **Code → Download ZIP**, entpacken. Der Ordner heißt dann `DEB-Agent-Light-main`. Dann fehlt dir nur das Hochladen am Ende, das kannst du später nachholen.
+
+**Ein Terminal im richtigen Ordner öffnen:** Unter Windows den Ordner im Explorer öffnen, oben in die Adresszeile `cmd` tippen und Enter drücken. Unter macOS Rechtsklick auf den Ordner → **Dienste → Neues Terminal beim Ordner**. Alle Befehle ab hier tippst du in dieses Terminal.
 
 ## 3. Einrichten
 
@@ -62,19 +71,30 @@ Der Simulator zeigt das Licht im Browser, ganz ohne Hardware.
 - **macOS / Linux:** `sh start.sh`
 - oder von Hand: `uv run agent-light --open`
 
-Es öffnet sich http://localhost:8787. Oben steht „mit Bridge verbunden“. Klick auf **Demo abspielen** und schau dir alle Zustände an. In Notebook 6 lässt du das Licht dann selbst klingeln.
+Es öffnet sich ein Terminal-Fenster und der Browser mit http://127.0.0.1:8787. **Lass das Terminal offen**, es ist die Bridge. Beenden kannst du sie mit `Strg` + `C` oder indem du das Fenster schließt. Meldet sie, dass Port 8787 belegt ist, läuft sie schon in einem anderen Fenster.
 
-Nur mal schauen, ohne etwas zu installieren: der [Simulator online](https://deb-daniel.github.io/agent-tower/simulator/).
+Im Browser steht oben „mit Bridge verbunden“. Klick auf **Demo abspielen** und schau dir alle Zustände an. In Notebook 6 lässt du das Licht dann selbst klingeln.
+
+Nur mal schauen, ohne etwas zu installieren: der [Simulator online](https://deb-daniel.github.io/Agent-Light/simulator/).
 
 ## 6. Fortschritt speichern
 
-Nach jedem Notebook:
+Einmal vorher sagen, wer du bist (Name und E-Mail landen in deinen Commits, die E-Mail kann auch die `noreply`-Adresse aus deinen GitHub-Einstellungen sein):
+
+```bash
+git config --global user.name "Dein Name"
+git config --global user.email "du@example.com"
+```
+
+Dann nach jedem Notebook:
 
 ```bash
 git add notebooks
 git commit -m "Notebook 2 fertig"
 git push
 ```
+
+Beim ersten `git push` öffnet sich ein Fenster zum Anmelden bei GitHub. Danach merkt sich dein PC das.
 
 Auf GitHub unter **Actions → Fortschritt** siehst du dann, wie viele Prüfungen grün sind. Was Commit und Push genau sind: [So arbeiten wir](03_SO_ARBEITEN_WIR.md).
 

@@ -13,7 +13,7 @@ Das Zeichen ist der LED-Ring der Lampe: 20 Punkte, vier davon leuchten lila wie 
 | [`logo-dunkel.svg`](logo/logo-dunkel.svg), [`logo-hell.svg`](logo/logo-hell.svg) | Logo quer, für dunklen bzw. hellen Grund (Seiten, README, Folien) |
 | [`logo-dunkel.png`](logo/logo-dunkel.png), [`logo-hell.png`](logo/logo-hell.png) | dasselbe als Bild für PowerPoint und Videos |
 | [`zeichen-dunkel.svg`](logo/zeichen-dunkel.svg), [`zeichen-hell.svg`](logo/zeichen-hell.svg) | nur der Ring, z. B. als Profilbild oder Sticker |
-| Logo hoch (nur auf Seiten, als HTML) | Seitenkopf von Projekt- und NFC-Seite: bewegter Ring, darunter AGENT LIGHT und DIGITAL ENGINEERING · DEB. Kleine Seiten (Flash, Simulator) nehmen das Logo quer als Kopf, verlinkt zur Projektseite. |
+| Logo hoch (nur Projektseite, als HTML) | Großer bewegter Ring, darunter AGENT LIGHT und DIGITAL ENGINEERING · DEB. Alle anderen Seiten (NFC, Flash, Simulator) haben das Logo quer als Kopf: Ring 40 px, Wortmarke 24 px, Unterzeile 11 px, verlinkt zur Projektseite. |
 | [`favicon.svg`](logo/favicon.svg) | Tab-Symbol der Seiten (vereinfacht, damit es auch in 16 px erkennbar ist) |
 | [`social.png`](logo/social.png) | Vorschaubild für GitHub (Settings → Social preview) und Links |
 
@@ -64,7 +64,9 @@ Die [NFC-Seite](../site/nfc/index.html) ist das Vorbild, Projektseite und Flash-
 
 - Eine Spalte, ruhig, viel Abstand. Breite höchstens 720 px.
 - Abschnittstitel klein: D-DIN Bold, 13 px, VERSALIEN, gesperrt, leiser Text.
-- Links als Zeilen: Fläche `--pan`, Haarlinie `--line`, Pfeil `›` rechts. Der wichtigste Link ist lila.
+- Links als Zeilen: Fläche `--pan`, Haarlinie `--line`, Pfeil `›` rechts, Radius 10 px. Der wichtigste Link eines Abschnitts darf lila gefüllt sein (Ausnahme von „Lila nur für den Agenten“, weil Knöpfe sonst nicht auffallen).
+- Abstand zwischen Abschnitten 48 px. Ausnahme NFC-Seite: dort muss die Farbübersicht am Handy ohne Scrollen passen.
+- Fußzeile überall gleich: Haarlinie, 13 px, „Ein Projekt aus der Vorlesung Nutzerverhalten · Digital Engineering (B.Eng.) · HS Esslingen, Campus Göppingen“.
 - Listen und Tabellen mit Haarlinien statt Kästen. Schritte mit großer Nummer in D-DIN Condensed (`01`, `02`).
 - Der LED-Ring (20 Punkte) ist das einzige Bild, das leuchtet. Er zeigt echte Zustände, keine Deko.
 - Keine Kachel-Raster, keine Icon-Kreise, keine Verläufe, keine Emojis auf Seiten.

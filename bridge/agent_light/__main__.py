@@ -61,7 +61,8 @@ def main() -> None:
     os.environ.setdefault("AGENT_LIGHT_DEVICES", "devices.json")
     if "--open" in sys.argv:
         threading.Timer(1.5, webbrowser.open, [f"http://localhost:{port}"]).start()
-    uvicorn.run(create_app(token=token, announce_port=port if lan else None), host=host, port=port)
+    uvicorn.run(create_app(token=token, announce_port=port if lan else None,
+                           serial_port=os.environ.get("AGENT_LIGHT_SERIAL") or "auto"), host=host, port=port)
 
 
 if __name__ == "__main__":
