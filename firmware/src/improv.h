@@ -2,11 +2,13 @@
 #pragma once
 #include <Arduino.h>
 #include "improv_core.h"
+#include "usb_link.h"
 
 namespace improv {
 
 class SerialSetup {
   Parser parser;
+  usb::LineReader lines;
   Stream* io = nullptr;
   const char* info[4];
   State state = AUTHORIZED;
@@ -26,6 +28,8 @@ class SerialSetup {
  public:
   // connect(ssid, pass) baut die Verbindung auf und gibt true bei Erfolg zurück
   bool (*connect)(const char*, const char*) = nullptr;
+  // onLine bekommt JSON-Zeilen der Bridge (Betrieb per USB-Kabel)
+  void (*onLine)(const char*, size_t) = nullptr;
 
   void begin(Stream& s, const char* fw, const char* version, const char* chip, const char* name) {
     io = &s;
@@ -34,7 +38,11 @@ class SerialSetup {
 
   void poll(bool online) {
     while (io && io->available()) {
-      if (!parser.feed(io->read())) {
+      uint8_t b = io->read();
+      usb::LineReader::Result r = lines.feed(b);
+      if (r == usb::LineReader::LINE && onLine) onLine(lines.line(), lines.length());
+      if (r != usb::LineReader::NOT_MINE) continue;
+      if (!parser.feed(b)) {
         if (parser.bad) sendError(INVALID_RPC);
         continue;
       }

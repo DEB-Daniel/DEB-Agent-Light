@@ -29,6 +29,70 @@ def test_claude_hook_flow():
         assert light(c) == want, ev
 
 
+def test_question_and_abort():
+    c = client()
+    hook(c, "PreToolUse", tool_name="AskUserQuestion")
+    assert light(c) == "agent_waiting"
+    hook(c, "Interrupt", source="user")      # Esc: niemand wartet mehr
+    assert light(c) == "idle"
+    hook(c, "StopFailure")                   # z. B. Limit erreicht: nachsehen
+    assert light(c) == "agent_waiting"
+    hook(c, "UserPromptSubmit")              # nächste Aufgabe löscht das Lila
+    assert light(c) == "agent_working"
+
+
+def test_reset_clears_stuck_light():
+    """Claude hart beendet (kein SessionEnd): Lila bliebe stehen, Zurücksetzen hilft."""
+    c = client()
+    hook(c, "StopFailure")
+    c.post("/events", json={"source": "ci:x", "state": "ci_failed"})
+    assert c.post("/reset").json()["light"] == "idle"
+    assert light(c) == "idle"
+
+
+def test_late_pre_tool_use_does_not_hide_waiting():
+    """Hintergrund-Hooks können sich überholen."""
+    t = [0.0]
+    c = TestClient(create_app(Engine(clock=lambda: t[0]), token="", tick_s=0, provider=None, repos=[]))
+    hook(c, "PermissionRequest")
+    hook(c, "PreToolUse", tool_name="Bash")
+    assert light(c) == "agent_waiting"
+    t[0] = 5
+    hook(c, "PreToolUse", tool_name="Bash")
+    assert light(c) == "agent_working"
+
+
+def test_subagents_do_not_hide_each_other():
+    c = client()
+    hook(c, "SubagentStart", agent_id="a1")
+    hook(c, "SubagentStart", agent_id="b2")
+    hook(c, "PermissionRequest", agent_id="a1")
+    hook(c, "PostToolUse", agent_id="b2")
+    hook(c, "Notification", notification_type="permission_prompt")   # nennt keinen Unteragenten
+    assert light(c) == "agent_waiting"
+    hook(c, "PostToolUse", agent_id="a1")
+    assert light(c) == "agent_working"            # beantwortet, die Meldung hat nichts hinterlassen
+    hook(c, "SubagentStop", agent_id="a1")
+    hook(c, "PermissionRequest", agent_id="b2")
+    hook(c, "Interrupt")                          # Esc räumt auch die Unteragenten weg
+    assert light(c) == "idle"
+
+
+def test_stragglers_after_stop_are_ignored():
+    t = [0.0]
+    c = TestClient(create_app(Engine(clock=lambda: t[0]), token="", tick_s=0, provider=None, repos=[]))
+    hook(c, "Interrupt")
+    hook(c, "PostToolUse")
+    assert light(c) == "idle"
+    hook(c, "UserPromptSubmit")                   # neue Aufgabe zählt sofort
+    hook(c, "PreToolUse", tool_name="Bash")
+    assert light(c) == "agent_working"
+    hook(c, "Stop")
+    t[0] = 2
+    hook(c, "PostToolUse")                        # Hintergrundarbeit läuft wirklich weiter
+    assert light(c) == "agent_working"
+
+
 def test_notification_waiting():
     c = client()
     hook(c, "Notification", notification_type="auth_success", message="ok")
@@ -167,6 +231,13 @@ def test_local_hooks_need_no_token_but_lan_does():
     assert local.get("/state").status_code == 401   # Debug-Daten bleiben geschützt
 
 
+def test_foreign_website_cannot_use_the_bridge():
+    app = create_app(Engine(), token="geheim", tick_s=0, provider=None, repos=[])
+    pc = TestClient(app, client=("127.0.0.1", 5000), base_url="http://localhost:8787")
+    assert pc.post("/demo", headers={"origin": "https://boese.example"}).status_code == 401
+    assert pc.post("/demo?speed=100", headers={"origin": "http://localhost:8787"}).status_code == 200
+
+
 def test_local_simulator_ws_without_token_but_not_foreign_page():
     import pytest
     from starlette.websockets import WebSocketDisconnect as Gone
@@ -184,7 +255,13 @@ def test_simulator_buttons_work_from_localhost_without_token():
     app = create_app(Engine(), token="geheim", tick_s=0, provider=None, repos=[])
     pc = TestClient(app, client=("127.0.0.1", 5000), base_url="http://localhost:8787")
     lan = TestClient(app, client=("192.168.1.23", 5000))
-    for path, body in [("/demo?speed=100", None),
+    for path, body in [("/demo?speed=100", None), ("/reset", None),
                        ("/events", {"source": "ci:x", "state": "ci_passed"})]:
         assert pc.post(path, json=body).status_code == 200, path
         assert lan.post(path, json=body).status_code == 401, path
+
+
+def test_simulator_font_is_served():
+    c = client()
+    assert c.get("/fonts/D-DIN.otf").status_code == 200
+    assert c.get("/fonts/..%2Fapp.js").status_code == 404

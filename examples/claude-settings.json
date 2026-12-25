@@ -1,35 +1,14 @@
 {
   "hooks": {
-    "SessionStart": [
-      {
-        "hooks": [
-          {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
-          }
-        ]
-      }
-    ],
     "UserPromptSubmit": [
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -38,15 +17,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -55,15 +30,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -72,32 +43,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
-          }
-        ]
-      }
-    ],
-    "PostToolBatch": [
-      {
-        "hooks": [
-          {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -106,15 +56,24 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -123,15 +82,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -140,15 +95,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -157,15 +108,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -174,15 +121,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -191,15 +134,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -208,15 +147,11 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -225,15 +160,24 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
+          }
+        ]
+      }
+    ],
+    "Interrupt": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true",
+            "async": true
           }
         ]
       }
@@ -242,15 +186,10 @@
       {
         "hooks": [
           {
-            "type": "http",
-            "url": "http://localhost:8787/hooks/claude",
-            "timeout": 2,
-            "headers": {
-              "Authorization": "Bearer $AGENT_LIGHT_TOKEN"
-            },
-            "allowedEnvVars": [
-              "AGENT_LIGHT_TOKEN"
-            ]
+            "type": "command",
+            "shell": "bash",
+            "timeout": 3,
+            "command": "curl -s --connect-timeout 0.3 -m 2 -H 'Content-Type: application/json' --data-binary @- http://127.0.0.1:8787/hooks/claude >/dev/null 2>&1 || true"
           }
         ]
       }

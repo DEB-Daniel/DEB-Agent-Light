@@ -1,61 +1,98 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Light flashen</title>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Agent Light · Firmware flashen</title>
+<meta name="description" content="Firmware für Agent Light direkt im Browser auf den ESP spielen. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
+<meta name="theme-color" content="#141316">
+<meta property="og:title" content="Agent Light · Firmware flashen">
+<meta property="og:image" content="https://deb-daniel.github.io/agent-tower/logo/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='#141316'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='#46424E' stroke-width='8'/%3E%3Cpath d='M35.75 12.35A20 20 0 0 1 51.65 28.25' fill='none' stroke='#B57CF2' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
-/* Farben und Schrift: docs/brand/BRAND.md */
+/* Flash-Seite. Gleiche Formensprache wie Projektseite und NFC-Seite.
+   Farben und Schrift: docs/brand/BRAND.md */
 @font-face{font-family:"D-DIN";src:url("../fonts/D-DIN.otf") format("opentype");font-weight:400;font-display:swap}@font-face{font-family:"D-DIN";src:url("../fonts/D-DIN-Bold.otf") format("opentype");font-weight:700;font-display:swap}@font-face{font-family:"D-DIN Condensed";src:url("../fonts/D-DINCondensed-Bold.otf") format("opentype");font-weight:700;font-display:swap}
-:root{--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2}
+:root{color-scheme:dark;--bg:#141316;--pan:#1d1b21;--line:#2b2832;--ink:#f2f1f4;--mut:#a29fae;--lila:#8B2BE2;--l2:#b57cf2;--aus:#46424e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "D-DIN",Arial,sans-serif}
-main{max-width:860px;margin:0 auto;padding:clamp(24px,5vw,56px) 18px}
-h1{font-family:"D-DIN Condensed","D-DIN",Arial,sans-serif;font-weight:700;font-size:clamp(30px,5vw,46px);line-height:1;margin:0 0 .3em;letter-spacing:.02em;text-transform:uppercase}
-h2{font-size:20px;margin:1.6em 0 .5em}
-p{margin:.3em 0 .8em;max-width:68ch}.mut{color:var(--mut)}.small{font-size:14px}
-a{color:var(--l2)}
-ol{padding-left:1.2em}li{margin:.4em 0}
-.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
-.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px}
-.card h3{margin:0 0 .3em;font-size:18px}
-.btn{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;border:0;border-radius:10px;background:var(--lila);color:#fff;font:700 16px "D-DIN",Arial,sans-serif;cursor:pointer;margin-top:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "D-DIN",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:720px;margin:0 auto;padding:max(28px,env(safe-area-inset-top)) 18px 40px}
+a{color:var(--l2);text-underline-offset:3px}
+p{margin:.3em 0 .9em}.mut{color:var(--mut)}
+/* Logo quer wie docs/brand/logo/logo-dunkel.svg */
+.logo{display:inline-flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none}
+.logo svg{width:40px;height:40px;flex:none}.logo b{display:block;font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em}
+.logo small{display:block;font-size:11px;letter-spacing:.22em;color:var(--mut);margin-top:4px}
+.logo:hover b,.logo:focus-visible b{color:var(--l2)}
+h1{font:700 clamp(36px,7vw,50px)/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:36px 0 12px}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:48px 4px 14px}
+.lead{font-size:19px;max-width:40ch}
+.wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--pan);padding:16px}
+.opt b{display:block;font-size:18px}.opt small{display:block;color:var(--mut);font-size:14px;margin:2px 0 12px}
+.btn{width:100%;min-height:48px;border:0;border-radius:10px;background:var(--lila);color:#fff;font:700 16px "D-DIN",Arial,sans-serif;cursor:pointer}
 .btn:focus-visible{outline:3px solid var(--l2);outline-offset:2px}
-.note{border-left:4px solid var(--l2);padding:8px 14px;background:var(--pan);border-radius:6px}
-code{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.92em}
-@media(max-width:620px){.pick{grid-template-columns:minmax(0,1fr)}}
+.opt esp-web-install-button{margin-top:auto}
+.opt span[slot]{font-size:14px;color:var(--mut)}
+ol.weg{list-style:none;margin:0;padding:0;counter-reset:s}
+ol.weg li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1fr);gap:0 10px;padding:13px 0;border-bottom:1px solid var(--line)}
+ol.weg li:first-child{border-top:1px solid var(--line)}
+ol.weg li::before{content:counter(s,decimal-leading-zero);font:700 26px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;color:var(--l2);padding-top:2px}
+.licht{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.licht li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.licht .ring{position:relative;width:32px;aspect-ratio:1;align-self:center}.licht .ring i{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:var(--aus)}
+.licht span{color:var(--mut);font-size:15px}
+ul.hilfe{margin:0;padding-left:1.2em}ul.hilfe li{margin-bottom:10px}
+code{font:.88em ui-monospace,Menlo,Consolas,monospace;overflow-wrap:anywhere}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px}
+@media(max-width:560px){.wahl{grid-template-columns:minmax(0,1fr)}}
 </style></head><body><main>
-<p class="mut small"><a href="../">Agent Light</a> · Flashen im Browser</p>
-<h1>Firmware aufspielen, ohne etwas zu installieren</h1>
-<p>Board per USB anschließen, Knopf drücken, WLAN eintragen. Fertig. Du brauchst nur Chrome oder Edge am Computer (nicht Firefox, nicht am Handy).</p>
+<a class="logo" href="../" aria-label="Agent Light, zur Projektseite"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20.00" cy="4.00" r="2.3" fill="#46424E"/><circle cx="24.94" cy="4.78" r="2.3" fill="#B57CF2"/><circle cx="29.40" cy="7.06" r="2.3" fill="#B57CF2"/><circle cx="32.94" cy="10.60" r="2.3" fill="#B57CF2"/><circle cx="35.22" cy="15.06" r="2.3" fill="#B57CF2"/><circle cx="36.00" cy="20.00" r="2.3" fill="#46424E"/><circle cx="35.22" cy="24.94" r="2.3" fill="#46424E"/><circle cx="32.94" cy="29.40" r="2.3" fill="#46424E"/><circle cx="29.40" cy="32.94" r="2.3" fill="#46424E"/><circle cx="24.94" cy="35.22" r="2.3" fill="#46424E"/><circle cx="20.00" cy="36.00" r="2.3" fill="#46424E"/><circle cx="15.06" cy="35.22" r="2.3" fill="#46424E"/><circle cx="10.60" cy="32.94" r="2.3" fill="#46424E"/><circle cx="7.06" cy="29.40" r="2.3" fill="#46424E"/><circle cx="4.78" cy="24.94" r="2.3" fill="#46424E"/><circle cx="4.00" cy="20.00" r="2.3" fill="#46424E"/><circle cx="4.78" cy="15.06" r="2.3" fill="#46424E"/><circle cx="7.06" cy="10.60" r="2.3" fill="#46424E"/><circle cx="10.60" cy="7.06" r="2.3" fill="#46424E"/><circle cx="15.06" cy="4.78" r="2.3" fill="#46424E"/></svg><span><b>AGENT LIGHT</b><small>DIGITAL ENGINEERING · DEB</small></span></a>
+<h1>Firmware flashen</h1>
+<p class="lead">Board (die kleine Platine mit dem ESP-Chip) per USB-C anstecken, unten auf „Auf das Board spielen“ klicken, WLAN eintragen. Du musst nichts installieren, du brauchst nur Chrome oder Edge am Computer.</p>
+<p class="mut">Safari, Firefox und Handys können das nicht.</p>
 
-<h2>1. Welche LED hast du?</h2>
-<div class="pick">
- <div class="card"><h3>LED-Ring (Standard)</h3><p class="small mut">WS2812, 8 LEDs, Daten an GPIO 7 (ESP32-C3) bzw. D2 (ESP8266)</p>
+<h2>Welche LED hast du?</h2>
+<p class="mut">Unsicher? Hast du den Bausatz mit Gehäuse, nimm „LED-Ring“.</p>
+<div class="wahl">
+ <div class="opt"><b>LED-Ring</b><small>Standard, WS2812 bzw. WS2813. ESP32 DevKit: 20 LEDs, Daten an GPIO 4. ESP32-C3: 8 LEDs, GPIO 7. ESP8266: 8 LEDs, D2.</small>
   <esp-web-install-button manifest="manifest-ring.json"><button slot="activate" class="btn">Auf das Board spielen</button>
   <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
   <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
- <div class="card"><h3>Einzelne RGB-LED</h3><p class="small mut">gemeinsame Kathode, Rot/Grün/Blau an GPIO 3/4/5 bzw. D6/D7/D5</p>
+ <div class="opt"><b>Einzelne RGB-LED</b><small>Gemeinsame Kathode, Rot/Grün/Blau an GPIO 3/4/5 oder D6/D7/D5</small>
   <esp-web-install-button manifest="manifest-rgb.json"><button slot="activate" class="btn">Auf das Board spielen</button>
   <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
   <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
 </div>
 
-<h2>2. So geht es weiter</h2>
-<ol>
-<li>Im Fenster dein Board auswählen (oft „USB JTAG/serial debug unit“ beim ESP32-C3 oder „CH340“ beim D1 mini) und installieren. Dauert etwa eine Minute.</li>
-<li>Danach fragt die Seite nach deinem <b>WLAN-Namen und Passwort</b>. Das Board merkt sich beides. Nur 2,4-GHz-Netze, kein Uni-WLAN mit Anmeldung (eduroam).</li>
-<li>Auf dem PC die Bridge starten (<code>start.bat</code> bzw. <code>start.sh</code>) und <a href="http://localhost:8787">localhost:8787</a> öffnen.</li>
-<li>Im Simulator erscheint „Neues Gerät möchte sich verbinden“. Auf <b>Erlauben</b> klicken. Die LED zeigt jetzt dasselbe wie der Simulator.</li>
+<h2>So geht es weiter</h2>
+<ol class="weg">
+<li><div>Im Fenster dein Board wählen (beim ESP32-C3 oft „USB JTAG/serial debug unit“, sonst „CH340“) und installieren. Dauert etwa eine Minute.</div></li>
+<li><div>Danach fragt die Seite nach <b>WLAN-Name und Passwort</b>. Nur 2,4-GHz-Netze (fast jedes Heim-WLAN kann das). Kein eduroam und kein WLAN mit Login-Seite wie in Schule, Uni oder Hotel.</div></li>
+<li><div>Auf dem PC die Bridge starten, das Programm, das mit der Lampe spricht: Projekt als <a href="https://github.com/DEB-Daniel/agent-tower/archive/refs/heads/main.zip">ZIP</a> laden, entpacken, <code>start.bat</code> (Windows) doppelklicken oder <code>sh start.sh</code> (Linux/macOS) ausführen. Der Browser öffnet <a href="http://localhost:8787">localhost:8787</a>.</div></li>
+<li><div>Dort erscheint „Neues Gerät möchte sich verbinden“. Auf <b>Erlauben</b> klicken, fertig.</div></li>
 </ol>
 
-<div class="note"><p><b>Woran du siehst, was los ist:</b> Weiß blinkt = kein WLAN. Weiß atmet = WLAN ok, aber die Bridge ist nicht gefunden oder noch nicht erlaubt. Blau glimmt = alles verbunden, nichts los.</p>
-<p class="small mut">Findet das Board die Bridge nicht (manche Router blocken das), trag die IP des PCs fest ein: Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/agent-tower/blob/main/docs/ANLEITUNG.md">Bau-Anleitung</a>.</p></div>
-
-<h2>Board wird nicht gefunden?</h2>
-<ul>
-<li>Anderes USB-Kabel probieren. Viele Kabel laden nur.</li>
-<li>ESP32-C3: BOOT-Taste gedrückt halten, kurz einstecken oder RESET drücken, BOOT loslassen, nochmal versuchen.</li>
-<li>Windows und D1 mini: CH340-Treiber installieren. Linux: dich zur Gruppe <code>dialout</code> hinzufügen.</li>
+<h2>Was die Lampe dabei zeigt</h2>
+<ul class="licht">
+<li><div class="ring" data-c="#FFFFFF" data-a="blink" aria-hidden="true"></div><div>Weiß blinkt<br><span>Kein WLAN. Zugangsdaten nochmal eintragen.</span></div></li>
+<li><div class="ring" data-c="#FFFFFF" data-a="breathe" aria-hidden="true"></div><div>Weiß atmet<br><span>WLAN ok, aber Bridge nicht gefunden oder noch nicht erlaubt.</span></div></li>
+<li><div class="ring" data-c="#2F6FD6" data-a="solid" aria-hidden="true"></div><div>Blau glimmt<br><span>Alles verbunden, gerade nichts los.</span></div></li>
 </ul>
 
-<p class="mut small" style="margin-top:2em">Ein Bausatz von Studierenden des Studiengangs <a href="https://www.hs-esslingen.de/digital-engineering">Digital Engineering</a>, Hochschule Esslingen, Campus Göppingen. Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a>.</p>
-</main></body></html>
+<h2>Board wird nicht gefunden?</h2>
+<ul class="hilfe">
+<li>Anderes USB-Kabel nehmen. Viele Kabel können nur laden.</li>
+<li>ESP32-C3: BOOT-Taste halten, einstecken (oder RESET drücken), BOOT loslassen, nochmal versuchen.</li>
+<li>Windows mit CH340-Board: CH340-Treiber installieren. Linux: <code>sudo usermod -aG dialout $USER</code> ausführen, dann ab- und wieder anmelden.</li>
+<li>Bridge wird nicht gefunden, weil der Router das blockt: IP des PCs fest eintragen und Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/agent-tower/blob/main/docs/ANLEITUNG.md">Bauanleitung</a>.</li>
+</ul>
+
+<footer>Ein Projekt aus der Vorlesung Nutzerverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br>Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></footer>
+</main>
+<script>{/* kleine Ringe wie auf der NFC-Seite */
+const R=[...document.querySelectorAll('.licht .ring')].map(el=>{const d=[];for(let n=0;n<20;n++){const i=document.createElement('i'),a=n/20*2*Math.PI;i.style.left=50+42*Math.sin(a)+'%';i.style.top=50-42*Math.cos(a)+'%';el.append(i);d.push(i)}return [d,el.dataset.c,el.dataset.a]});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
+function hex(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
+function draw(now){const t=now-t0;for(const [d,c,a] of R){let k=a==='blink'?((t%2000)<1000?1:.15):a==='breathe'?.2+.8*(.5-.5*Math.cos(2*Math.PI*(t%3000)/3000)):.35;if(reduce)k=a==='solid'?.35:.9;d.forEach(i=>i.style.background=hex(c,k))}if(!reduce)requestAnimationFrame(draw)}
+requestAnimationFrame(draw)}</script>
+</body></html>

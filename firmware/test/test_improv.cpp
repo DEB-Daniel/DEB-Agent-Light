@@ -3,6 +3,7 @@
 #include <stdio.h>
 #include <string.h>
 #include "improv_core.h"
+#include "usb_link.h"
 
 using namespace improv;
 
@@ -47,6 +48,18 @@ int main() {
   n = packet(pk, RPC_RESULT, r, rl);
   uint8_t sum = 0; for (size_t i = 0; i < n - 1; i++) sum += pk[i];
   assert(pk[n - 1] == sum && pk[8] == rl);
+
+  // USB-Kabel: JSON-Zeilen gehören der Bridge, Improv-Pakete bleiben Improv
+  usb::LineReader lr;
+  int found = 0;
+  for (const char* c = "\n{\"type\":\"hello?\"}\r\nIMPROV{x}\n{\"a\":1}\n"; *c; c++)
+    if (lr.feed((uint8_t)*c) == usb::LineReader::LINE) {
+      found++;
+      assert(!strcmp(lr.line(), found == 1 ? "{\"type\":\"hello?\"}" : "{\"a\":1}"));
+    }
+  assert(found == 2);
+  lr.feed('{');                                    // viel zu lange Zeile: verwerfen, nicht überlaufen
+  for (int i = 0; i < 2000; i++) assert(lr.feed('x') != usb::LineReader::LINE);
 
   puts("improv: alle Tests ok");
   return 0;

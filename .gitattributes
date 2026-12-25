@@ -1,2 +1,4 @@
 *.bat text eol=crlf
 *.sh text eol=lf
+*.svg text eol=lf
+docs/farbplan/farbplan.html text eol=lf

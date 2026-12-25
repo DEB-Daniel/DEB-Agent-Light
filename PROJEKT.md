@@ -1,10 +1,10 @@
 # Mein Projekt
 
-> Das ist deine offene Aufgabe aus [Notebook 8](notebooks/2-normal/08_dein_projekt.ipynb). Lösch diese Zeile und füll den Rest aus.
+> Das ist deine Abschlussaufgabe aus [Notebook 8](notebooks/1-einfach/08_dein_projekt.ipynb): mehrere Agenten, ein Licht. Lösch diese Zeile und füll den Rest aus.
 
 ## Idee
 
-Was soll dein Licht zusätzlich können? Für wen, und warum?
+Wie zeigt deine Lampe, dass mehrere Agenten laufen und welcher dich braucht? Warum gerade so?
 
 ## Fertig, wenn …
 

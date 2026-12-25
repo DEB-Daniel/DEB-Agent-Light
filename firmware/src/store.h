@@ -4,6 +4,7 @@
 #if defined(ESP32)
   #include <Preferences.h>
   #include <WiFi.h>
+  #include <esp_mac.h>
 #else
   #include <EEPROM.h>
   #include <ESP8266WiFi.h>
@@ -13,7 +14,11 @@ namespace store {
 
 inline String deviceId() {
   uint8_t mac[6];
+#if defined(ESP32)
+  esp_read_mac(mac, ESP_MAC_WIFI_STA);   // WiFi.macAddress() liefert vor dem WLAN-Start nur Nullen
+#else
   WiFi.macAddress(mac);
+#endif
   char id[24];
   snprintf(id, sizeof(id), "agent-light-%02x%02x", mac[4], mac[5]);
   return String(id);

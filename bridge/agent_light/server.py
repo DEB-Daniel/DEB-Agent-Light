@@ -4,6 +4,7 @@ Endpunkte
   POST /hooks/claude   rohes Claude-Code-Hook-JSON (/hooks/gemini für Gemini CLI)
   POST /events         generisches Event {"source","state","detail"} (z.B. aus Skripten/CI)
   POST /demo           Messe-Demo abspielen
+  POST /reset          Licht zurücksetzen (alle Zustände vergessen)
   POST /analyze        CI-Log per KI analysieren (Demo/Eval)
   GET  /state          aktueller Frame + alle Quellen (Debug)
   GET  /devices        gekoppelte und wartende Geräte; POST /devices/allow, /devices/forget
@@ -25,7 +26,7 @@ from fastapi import FastAPI, Header, HTTPException, Request, WebSocket, WebSocke
 from fastapi.responses import FileResponse, JSONResponse, Response
 from pydantic import BaseModel
 
-from . import demo, discovery, sinks_discord
+from . import demo, discovery, sinks_discord, sinks_serial
 from .ai import providers
 from .ai.analysis import Analysis, analyze
 from .ai.history import History
@@ -36,6 +37,7 @@ from .sources.github_poll import GitHubPoller, Run, fetch_failed_log
 
 log_ = logging.getLogger("agent_light")
 SIM_DIR = Path(__file__).resolve().parents[2] / "simulator"
+FONT_DIR = Path(__file__).resolve().parents[2] / "docs" / "site" / "fonts"  # D-DIN für den Simulator
 
 
 def is_local(host: str) -> bool:
@@ -86,7 +88,7 @@ class Analyst:
             return None
         self.history.add(repo, a.category, a.failing_test, a.summary)
         self.last = {"repo": repo, **a.model_dump()}
-        if still_current():  # inzwischen neuer Build oder quittiert? Dann Licht nicht mehr anfassen
+        if still_current():  # inzwischen neuer Build? Dann Licht nicht mehr anfassen
             self.engine.set(f"ci:{repo}", "ci_failed", a.summary)  # auch ein wackelnder Test ist erst mal rot
         if self.webhook:
             try:
@@ -102,7 +104,7 @@ class Hub:
     def __init__(self, engine: Engine):
         self.engine = engine
         self.clients: set[WebSocket] = set()
-        self.devices: dict[WebSocket, dict] = {}
+        self.devices: dict[object, dict] = {}   # WebSocket oder USB-Lampe -> Angaben des Geräts
         self._last: str = ""
 
     def _frame_key(self, f: dict) -> str:
@@ -134,9 +136,15 @@ class Hub:
         return f
 
 
+def _own_page(origin: str) -> bool:
+    """Kein Origin (curl, Skripte) oder eine Seite von diesem PC."""
+    return not origin or urlparse(origin).hostname in ("localhost", "127.0.0.1", "::1")
+
+
 def create_app(engine: Engine | None = None, token: str | None = None,
                tick_s: float = 0.5, provider="env", repos: list[str] | None = None,
-               pairing: Pairing | None = None, announce_port: int | None = None) -> FastAPI:
+               pairing: Pairing | None = None, announce_port: int | None = None,
+               serial_port: str = "off") -> FastAPI:
     engine = engine or Engine()
     token = token if token is not None else os.environ.get("AGENT_LIGHT_TOKEN", "")
     hub = Hub(engine)
@@ -158,7 +166,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
             log_.warning("Logs von %s nicht abrufbar: %s", run.repo, e)
             return
         await analyst.handle(run.repo, text, f"{run.name} @ {run.branch} ({run.sha})", run.url,
-                             # gleicher Run und noch nicht per Taster quittiert
+                             # gleicher Run und noch angezeigt
                              still_current=lambda: poller._seen.get(run.repo, (None,))[0] == run.id
                              and f"ci:{run.repo}" in engine.entries)
         await hub.push()
@@ -180,6 +188,8 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         tasks = [asyncio.create_task(ticker())] if tick_s > 0 else []
         if repos:
             tasks.append(asyncio.create_task(poller.run_forever()))
+        if serial_port and serial_port != "off":
+            tasks.append(asyncio.create_task(sinks_serial.SerialLamp(hub, serial_port).run_forever()))
         stop_announce = await discovery.announce(announce_port) if announce_port else None
         yield
         for t in tasks:
@@ -196,12 +206,16 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         # Vom eigenen PC (Claude-Hooks, eigene Skripte) braucht es kein Token. Das Token schützt
         # nur gegen andere Geräte im WLAN. So muss niemand das Token in seine Shell exportieren.
         # Zusätzlich muss der Host-Header localhost sein: sonst könnte eine fremde Webseite per
-        # DNS-Rebinding über den Browser auf diesem PC die Bridge steuern.
+        # DNS-Rebinding über den Browser auf diesem PC die Bridge steuern. Aus demselben Grund
+        # zählt eine Anfrage nicht als lokal, wenn sie von einer fremden Seite kommt (Origin).
         if (request is not None and is_local(request.client.host if request.client else "")
-                and is_local(_hostname(request.headers.get("host", "")))):
+                and is_local(_hostname(request.headers.get("host", "")))
+                and _own_page(request.headers.get("origin", ""))):
             return
         if not hmac.compare_digest((auth or "").encode(), f"Bearer {token}".encode()):
             raise HTTPException(401, "falsches oder fehlendes Token")
+
+    ended: dict[str, float] = {}   # Quellen, die gerade aufgehört haben (siehe claude_hooks.apply)
 
     @app.post("/hooks/{tool}")
     async def agent_hook(tool: str, payload: dict, request: Request, authorization: str | None = Header(None)):
@@ -211,11 +225,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
             raise HTTPException(404, "unbekannter Agent")
         state, known = mapper.to_state(payload)
         if known:
-            src = claude_hooks.source_id(payload, tool)
-            if state is None:
-                engine.clear(src)
-            else:
-                engine.set(src, state, claude_hooks.label(payload))
+            claude_hooks.apply(engine, payload, tool, state, ended)
             await hub.push()
         # Wichtig: leerer Body. Claude Code wertet einen JSON-Body als Hook-Entscheidung
         # aus; wir wollen Claude nur beobachten, nie beeinflussen.
@@ -238,10 +248,23 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         """Spielt die Messe-Demo ab (läuft im Hintergrund, ca. 30 s)."""
         check(authorization, request)
         t = demo_task.get("t")
-        if t and not t.done():
-            return {"ok": True, "running": True}
+        if t and not t.done():  # nochmal geklickt: von vorn, wie im Browser-Modus
+            t.cancel()
+        for src in (demo.AGENT, demo.CI):  # alte Demo-Reste weg, sonst verdeckt z. B. ein rotes Build alles
+            engine.clear(src)
         demo_task["t"] = asyncio.create_task(demo.play(engine.set, hub.push, max(0.1, speed)))
         return {"ok": True, "running": True, "steps": len(demo.STORY)}
+
+    @app.post("/reset")
+    async def reset(request: Request, authorization: str | None = Header(None)):
+        """Licht zurücksetzen, z. B. wenn Claude hart beendet wurde und das Lila stehen bleibt."""
+        check(authorization, request)
+        t = demo_task.get("t")
+        if t and not t.done():
+            t.cancel()
+        engine.reset()
+        f = await hub.push()
+        return {"ok": True, "light": f["light"]["state"]}
 
     @app.post("/analyze")
     async def analyze_log(body: AnalyzeIn, request: Request, authorization: str | None = Header(None)):
@@ -268,8 +291,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         # Simulator im Browser auf diesem PC: ohne Token, aber nur von der eigenen Seite (Origin),
         # damit fremde Webseiten nicht mithören.
         origin = sock.headers.get("origin", "")
-        local_page = is_local(sock.client.host if sock.client else "") and (
-            not origin or urlparse(origin).hostname in ("localhost", "127.0.0.1", "::1"))
+        local_page = is_local(sock.client.host if sock.client else "") and _own_page(origin)
         q = sock.query_params
         ok = (not token or local_page
               or hmac.compare_digest(q.get("token", "").encode(), token.encode()))
@@ -325,5 +347,12 @@ def create_app(engine: Engine | None = None, token: str | None = None,
     @app.get("/")
     async def index():
         return FileResponse(SIM_DIR / "index.html")
+
+    @app.get("/fonts/{name}")
+    async def font(name: str):
+        f = FONT_DIR / name
+        if f.suffix != ".otf" or f.parent != FONT_DIR or not f.is_file():
+            raise HTTPException(404)
+        return FileResponse(f, media_type="font/otf")
 
     return app

@@ -22,7 +22,20 @@ def test_play_drives_engine():
 
     asyncio.run(demo.play(e.set, push, speed=1000))
     assert seen[1] == "agent_waiting"
-    assert "ci_failed" in seen and seen[-1] in ("ci_passed", "agent_done")
+    assert "ci_failed" in seen and seen[-1] == "agent_done"
+
+
+def test_every_visible_step_is_on_top():
+    """Was die Demo erzählt, muss die Lampe auch zeigen (Schritte mit 0 s laufen nur im Hintergrund)."""
+    e, seen = Engine(), []
+
+    async def push():
+        seen.append(e.frame()["light"]["state"])
+
+    asyncio.run(demo.play(e.set, push, speed=1000))
+    for (wait, _src, state, _text), shown in zip(demo.STORY, seen, strict=True):
+        if wait:
+            assert shown == state
 
 
 def test_demo_endpoint():

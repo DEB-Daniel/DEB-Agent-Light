@@ -1,4 +1,4 @@
-// Agent Light Firmware: verbindet sich per WebSocket mit der Bridge und zeigt deren Zustand.
+// Agent Light Firmware: zeigt den Zustand der Bridge. Verbindung per USB-Kabel oder WLAN (WebSocket).
 // Die Logik (welcher Zustand gewinnt) liegt in der Bridge, das Gerät rendert nur.
 #include <Arduino.h>
 #include <ArduinoJson.h>
@@ -18,6 +18,7 @@
   #define CHIP_NAME "ESP8266"
 #endif
 #include "settings.h"
+#include "hardware.h"
 #include "anim.h"
 #include "led_driver.h"
 #include "led_colors.h"
@@ -26,26 +27,23 @@
 #include "store.h"
 
 #define FW_VERSION "0.2.0"
-#define MAX_AGENTS 8
 
 #ifdef LED_RGB
 RgbPwmDriver driver;   // Minimal-Variante: eine RGB-LED
 #else
-StripDriver driver;    // Standard: WS2812-Ring
+StripDriver driver;    // Standard: WS2812-Ring oder -Band
 #endif
 
 WebSocketsClient ws;
-Light top, zoneAgent, zoneCi, agents[MAX_AGENTS];
-int agentCount = 0;
+Light top;                       // wichtigster Zustand, der ganze Ring zeigt ihn
 bool connected = false;
 uint32_t lastSeen = 0;
+uint32_t lastUsb = 0;            // letzte Nachricht der Bridge über das USB-Kabel (0 = noch keine)
 bool wsStarted = false;          // WebSocket erst starten, wenn WLAN da und Bridge gefunden
 bool bridgeFound = false;        // Adresse kam per mDNS (dann bei Problemen neu suchen)
 uint32_t wsSince = 0;
 String deviceId, deviceKey;
 improv::SerialSetup improvSerial;
-// Anzeige-Modus bei Streifen: 0 = alles eine Farbe, 1 = geteilt (Agent | CI), 2 = Segment pro Agent
-uint8_t mode = 1;
 
 // ---------- Frame lesen ----------
 static void hexToRgb(const char* h, Light& L) {
@@ -80,59 +78,52 @@ static void beep(const char* kind) {
 #endif
 }
 
-static void onFrame(const uint8_t* payload, size_t len) {
-  JsonDocument doc;
-  if (deserializeJson(doc, payload, len)) return;
+static void onFrame(JsonDocument& doc) {
   if (strcmp(doc["type"] | "", "frame") != 0) return;
   char before[24];
   strlcpy(before, top.state, sizeof(before));
   readLight(doc["light"], top);
-  readLight(doc["zones"]["agent"], zoneAgent);
-  readLight(doc["zones"]["ci"], zoneCi);
-  JsonArrayConst arr = doc["agents"].as<JsonArrayConst>();
-  agentCount = 0;
-  for (JsonVariantConst a : arr) {
-    if (agentCount >= MAX_AGENTS) break;
-    readLight(a, agents[agentCount++]);
+  if (strcmp(before, top.state) != 0) {
+    Serial.printf("Zustand: %s, LED %02X%02X%02X, %d %%\n", top.state, top.r, top.g, top.b, (int)(top.brightness * 100 + 0.5f));
+    beep(doc["sound"] | "none");
   }
-  if (strcmp(before, top.state) != 0) beep(doc["sound"] | "none");
   lastSeen = millis();
+}
+
+static String helloMessage() {
+  JsonDocument hello;
+  hello["v"] = 1; hello["type"] = "hello"; hello["device"] = DEVICE_NAME; hello["id"] = deviceId;
+  hello["fw"] = FW_VERSION; hello["leds"] = driver.count();
+  hello["mode"] = "single";
+  String s; serializeJson(hello, s);
+  return s;
+}
+
+// Bridge am USB-Kabel: gleiche Nachrichten wie im WLAN, eine pro Zeile
+static bool usbActive() { return lastUsb != 0 && millis() - lastUsb < 30000; }
+
+static void onUsbLine(const char* line, size_t len) {
+  JsonDocument doc;
+  if (deserializeJson(doc, line, len)) return;
+  const char* type = doc["type"] | "";
+  if (!strcmp(type, "hello?")) Serial.println(helloMessage());
+  else if (!strcmp(type, "frame")) { lastUsb = millis(); onFrame(doc); }
 }
 
 static void onWsEvent(WStype_t type, uint8_t* payload, size_t len) {
   switch (type) {
     case WStype_CONNECTED: {
       connected = true;
-      JsonDocument hello;
-      hello["v"] = 1; hello["type"] = "hello"; hello["device"] = DEVICE_NAME; hello["id"] = deviceId;
-      hello["fw"] = FW_VERSION; hello["leds"] = driver.count();
-      hello["mode"] = driver.count() == 1 ? "single" : (mode == 2 ? "segments" : (mode == 1 ? "split" : "single"));
-      String s; serializeJson(hello, s); ws.sendTXT(s);
+      String s = helloMessage(); ws.sendTXT(s);
       break;
     }
     case WStype_DISCONNECTED: connected = false; break;
-    case WStype_TEXT: onFrame(payload, len); break;
+    case WStype_TEXT: {
+      JsonDocument doc;
+      if (!deserializeJson(doc, payload, len)) onFrame(doc);
+      break;
+    }
     default: break;
-  }
-}
-
-// ---------- Taster: kurz = quittieren, 2 s = Fokus-Modus ----------
-static void sendButton(const char* press) {
-  if (!connected) return;
-  String s = String("{\"v\":1,\"type\":\"button\",\"press\":\"") + press + "\"}";
-  ws.sendTXT(s);
-}
-
-static void handleButton() {
-  static bool wasDown = false;
-  static uint32_t downAt = 0, lastChange = 0;
-  bool down = digitalRead(PIN_BUTTON) == LOW;   // INPUT_PULLUP: gedrückt = LOW
-  uint32_t now = millis();
-  if (down != wasDown && now - lastChange > 30) { // 30 ms Entprellung
-    lastChange = now;
-    wasDown = down;
-    if (down) downAt = now;
-    else sendButton(now - downAt >= 2000 ? "long" : "short");
   }
 }
 
@@ -147,8 +138,6 @@ struct DemoLook { const char* name; Anim anim; uint16_t period; float brightness
 static const DemoLook DEMO[] = {
   {"agent_waiting", BREATHE, 1500, 1.0f},
   {"ci_failed", DOUBLE_FLASH, 3000, 1.0f},
-  {"agent_error", BLINK, 1000, 1.0f},
-  {"ci_flaky", BREATHE, 2500, 0.5f},
   {"ci_running", CHASE, 1600, 0.3f},
   {"agent_working", CHASE, 2000, 0.25f},
   {"agent_done", FLASH_THEN_DIM, 2000, 1.0f},
@@ -184,7 +173,7 @@ static void render() {
   Light offline;
   // Offline nur, wenn die Verbindung weg ist (Heartbeat erkennt Abbrüche). Die Bridge
   // schickt zusätzlich alle ~10 s ein Lebenszeichen.
-  bool isOffline = !connected || (lastSeen != 0 && t - lastSeen > 30000);
+  bool isOffline = !usbActive() && (!connected || (lastSeen != 0 && t - lastSeen > 30000));
   if (isOffline) {
     // Kein WLAN: weiß blinkt. WLAN da, aber Bridge fehlt oder Freigabe steht aus: weiß atmet.
     bool wifi = WiFi.status() == WL_CONNECTED;
@@ -195,19 +184,7 @@ static void render() {
 #endif
   }
   int n = driver.count();
-  for (int i = 0; i < n; i++) {
-    if (isOffline || n == 1 || mode == 0) { paint(i, isOffline ? offline : top, t, i, n); continue; }
-    if (mode == 1) {                              // linke Hälfte Agents, rechte Hälfte CI
-      int half = n / 2;
-      if (i < half) paint(i, zoneAgent, t, i, half);
-      else paint(i, zoneCi, t, i - half, n - half);
-    } else {                                      // Segmente pro Agent, letzte LED = CI
-      if (i == n - 1) { paint(i, zoneCi, t, 0, 1); continue; }
-      if (agentCount == 0) { paint(i, zoneAgent, t, i, n - 1); continue; }
-      int seg = i * agentCount / (n - 1);
-      paint(i, agents[seg], t, i, n - 1);
-    }
-  }
+  for (int i = 0; i < n; i++) paint(i, isOffline ? offline : top, t, i, n);
   driver.show();
 }
 
@@ -237,9 +214,11 @@ static void startBridge() {
 }
 
 void setup() {
+#if defined(ESP32)
+  Serial.setRxBufferSize(1024);          // Bridge-Nachrichten gehen sonst verloren, wenn kurz etwas blockiert
+#endif
   Serial.begin(115200);
   driver.begin();
-  pinMode(PIN_BUTTON, INPUT_PULLUP);
   WiFi.mode(WIFI_STA);
   deviceId = store::deviceId();
   deviceKey = store::key();
@@ -252,6 +231,7 @@ void setup() {
   Serial.printf("\nAgent Light %s (%s) %s\n", FW_VERSION, DEVICE_NAME, deviceId.c_str());
   improvSerial.begin(Serial, "Agent Light", FW_VERSION, CHIP_NAME, deviceId.c_str());
   improvSerial.connect = wifiConnect;
+  improvSerial.onLine = onUsbLine;
   ws.onEvent(onWsEvent);
   ws.setReconnectInterval(3000);
   ws.enableHeartbeat(15000, 3000, 2);   // erkennt abgerissene Verbindungen
@@ -264,7 +244,7 @@ void loop() {
   if (online && !mdnsUp) { discover::begin(deviceId); mdnsUp = true; }
   discover::update();
   static uint32_t lastTry = 0;
-  if (online && !wsStarted && millis() - lastTry > 5000) { lastTry = millis(); startBridge(); }
+  if (online && !wsStarted && !usbActive() && millis() - lastTry > 5000) { lastTry = millis(); startBridge(); }
   if (wsStarted) ws.loop();
   // Verbunden, aber 30 s keine Frames (Bridge hat uns verworfen): neu verbinden
   if (connected && lastSeen != 0 && millis() - lastSeen > 30000) {
@@ -277,7 +257,6 @@ void loop() {
     wsStarted = false;
   }
   if (connected) wsSince = millis();
-  handleButton();
   static uint32_t lastRender = 0;
   if (millis() - lastRender >= 20) {   // 50 Bilder pro Sekunde
     lastRender = millis();
