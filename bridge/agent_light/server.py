@@ -314,7 +314,7 @@ def create_app(engine: Engine | None = None, token: str | None = None,
             ok = pairing.check(q["device"], q.get("key", ""), sock.client.host if sock.client else "")
             if not ok and q["device"] not in warned:
                 warned.add(q["device"])
-                log_.warning("Neues Gerät %s möchte sich verbinden: im Simulator auf „Erlauben“ klicken",
+                log_.warning("Neue Lampe %s möchte sich verbinden: im Simulator auf „Erlauben“ klicken",
                              q["device"])
             if not ok:
                 await sock.close(code=4403)

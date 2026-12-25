@@ -24,7 +24,7 @@ Grün bleibt nach einer Antwort 8 Sekunden an, nach einem Build 20 Sekunden. Dan
 
 Nichts leuchtet ewig: Rot verschwindet nach 15 Minuten, „Agent wartet“ nach 2 Stunden. Sonst würde ein alter Fehler alles andere verdecken.
 
-## Regeln aus dem Nutzerverhalten
+## Regeln aus dem Fach NutzerInnenverhalten
 
 - **Gelerntes nutzen:** Rot, Gelb und Grün kennt fast jeder aus dem Straßenverkehr. Wer die Lampe zum ersten Mal sieht, soll sie ohne Legende verstehen.
 - **Sparsam auffallen:** Was ständig auffällt, wird irgendwann übersehen. Deshalb leuchtet laufende Arbeit gedimmt.
@@ -72,7 +72,7 @@ Ein Test ([`test_farbplan.py`](../bridge/tests/test_farbplan.py)) meldet, wenn P
 
 ## Quellen
 
-- Daniel Heintz: Kapitel 7, Farben in der Industrie und Technik (Buchtext, Fach Nutzerverhalten): Signalfarben, Gewöhnung, Farbsinnstörung
+- Daniel Heintz: Kapitel 7, Farben in der Industrie und Technik (Buchtext, Fach NutzerInnenverhalten): Signalfarben, Gewöhnung, Farbsinnstörung
 - [VIOX: IEC 60073 Color Code](https://viox.com/iec-60073-color-code-push-button-indicator/): Farben für Leuchtmelder, Herstellerseite und nicht die Norm selbst
 - [Shape of AI: Color](https://shapeof.ai/patterns/color): Lila als häufigste Farbe für KI-Funktionen
 - Die Bedeutungen von Blau als Ruhe und Gelb als Ampelphase sind Alltagswissen ohne eigene Quelle.

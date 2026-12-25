@@ -54,7 +54,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <h2>Welche LED hast du?</h2>
 <p class="mut">Unsicher? Hast du den Bausatz mit Gehäuse, nimm „LED-Ring“.</p>
 <div class="wahl">
- <div class="opt"><b>LED-Ring</b><small>Standard, WS2812 bzw. WS2813. ESP32 DevKit: 20 LEDs, Daten an GPIO 4. ESP32-C3: 8 LEDs, GPIO 7. ESP8266: 8 LEDs, D2.</small>
+ <div class="opt"><b>LED-Ring</b><small>Standard, WS2812 bzw. WS2813. 20 LEDs. Daten an GPIO 4 (ESP32 DevKit), GPIO 7 (ESP32-C3) oder D2 (ESP8266).</small>
   <esp-web-install-button manifest="manifest-ring.json"><button slot="activate" class="btn">Auf das Board spielen</button>
   <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
   <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
@@ -69,7 +69,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <li><div>Im Fenster dein Board wählen (beim ESP32-C3 oft „USB JTAG/serial debug unit“, sonst „CH340“) und installieren. Dauert etwa eine Minute.</div></li>
 <li><div>Danach fragt die Seite nach <b>WLAN-Name und Passwort</b>. Nur 2,4-GHz-Netze (fast jedes Heim-WLAN kann das). Kein eduroam und kein WLAN mit Login-Seite wie in Schule, Uni oder Hotel.</div></li>
 <li><div>Auf dem PC die Bridge starten, das Programm, das mit der Lampe spricht: Projekt als <a href="https://github.com/DEB-Daniel/Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden, entpacken, <code>start.bat</code> (Windows) doppelklicken oder <code>sh start.sh</code> (Linux/macOS) ausführen. Der Browser öffnet <a href="http://localhost:8787">localhost:8787</a>.</div></li>
-<li><div>Dort erscheint „Neues Gerät möchte sich verbinden“. Auf <b>Erlauben</b> klicken, fertig.</div></li>
+<li><div>Dort erscheint „Neue Lampe möchte sich verbinden“. Auf <b>Erlauben</b> klicken, fertig.</div></li>
 </ol>
 
 <h2>Was die Lampe dabei zeigt</h2>
@@ -87,7 +87,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <li>Bridge wird nicht gefunden, weil der Router das blockt: IP des PCs fest eintragen und Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md">Bauanleitung</a>.</li>
 </ul>
 
-<footer>Ein Projekt aus der Vorlesung Nutzerverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br>Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></footer>
+<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br>Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></footer>
 </main>
 <script>{/* kleine Ringe wie auf der NFC-Seite */
 const R=[...document.querySelectorAll('.licht .ring')].map(el=>{const d=[];for(let n=0;n<20;n++){const i=document.createElement('i'),a=n/20*2*Math.PI;i.style.left=50+42*Math.sin(a)+'%';i.style.top=50-42*Math.cos(a)+'%';el.append(i);d.push(i)}return [d,el.dataset.c,el.dataset.a]});
