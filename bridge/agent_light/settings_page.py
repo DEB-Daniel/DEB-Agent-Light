@@ -14,6 +14,7 @@ import hashlib
 import hmac
 import io
 import ipaddress
+import os
 from pathlib import Path
 
 from fastapi import FastAPI, Header, HTTPException, Request
@@ -90,7 +91,10 @@ def add_routes(app: FastAPI, settings: Settings, token: str, is_local_request, p
             raise HTTPException(403, "den QR-Code gibt es nur am PC")
         ip = local_ip()
         port = request.url.port or 80
-        lan = not ip.startswith("127.")
+        # Lauscht die Bridge nur auf diesem PC (AGENT_LIGHT_HOST=127.0.0.1), erreicht das Handy sie nicht:
+        # dann kein QR-Code, sondern ein Hinweis auf der Seite.
+        bind = os.environ.get("AGENT_LIGHT_HOST", "0.0.0.0")
+        lan = not ip.startswith("127.") and bind not in ("127.0.0.1", "localhost", "::1")
         url = f"http://{ip}:{port}/einstellen" + (f"#k={key}" if key else "")
         return JSONResponse({"lan": lan, "url": url, "svg": qr_svg(url) if lan else ""},
                             headers={"Cache-Control": "no-store"})
