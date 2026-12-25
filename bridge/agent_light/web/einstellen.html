@@ -87,7 +87,10 @@ footer a{color:var(--l2)}
  <div class="qr"><div id="qr"></div>
   <div><p>QR-Code mit der Handy-Kamera scannen.</p><small>Handy und PC müssen im selben WLAN sein. Der Code ändert nur Helligkeit und Nachtmodus.</small></div></div>
 </section>
-<p id="nurpc" class="hilfe" hidden>Die Bridge läuft nur auf diesem PC. Fürs Handy in <code>bridge/.env</code> <code>AGENT_LIGHT_HOST=0.0.0.0</code> setzen und neu starten.</p>
+<section id="nurpc" hidden aria-labelledby="hn">
+ <h2 id="hn">Am Handy einstellen</h2>
+ <p class="hilfe">Gerade ist die Bridge nur an diesem PC erreichbar, deshalb gibt es keinen QR-Code. Fürs Handy in <code>bridge/.env</code> die Zeile <code>AGENT_LIGHT_HOST=0.0.0.0</code> eintragen und die Bridge neu starten. Dann erscheint hier der QR-Code.</p>
+</section>
 
 <footer><a href="/">Zum Simulator</a> · Ein Bausatz aus <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (DEB)</a>, HS Esslingen</footer>
 </main>
