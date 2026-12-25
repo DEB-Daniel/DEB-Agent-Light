@@ -14,6 +14,8 @@
 | Board startet neu, wenn es hell wird | USB liefert zu wenig Strom. In `firmware/lampe.ini` `strom_ma = 350` eintragen und neu aufspielen. |
 | Build: Pin passt nicht zum Board | Die Meldung sagt, welcher Pin. In `firmware/lampe.ini` ändern oder `auto` eintragen. |
 | `Port 8787 belegt` | Die Bridge läuft schon in einem anderen Fenster. Das nutzen oder dort mit `Strg` + `C` beenden. |
+| Im Fork gibt es keinen Tab **Issues** | Ist bei Forks aus. **Settings → General → Features → Issues** anhaken. |
+| Mein Pull Request ging ans Original-Repo | Schließen und neu öffnen, dabei oben bei **base repository** deinen eigenen Fork wählen. |
 | Upload hängt | BOOT-Taste halten, kurz RESET drücken, BOOT loslassen, nochmal. |
 | Licht blinkt weiß | Kein WLAN. Name und Passwort auf der Flash-Seite neu eingeben, nur 2,4 GHz geht. Oder per USB-Kabel betreiben. |
 | Licht atmet weiß | WLAN ok, aber keine Bridge. Läuft sie? Gleiches WLAN? Im Simulator auf „Erlauben“ geklickt? |

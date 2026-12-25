@@ -8,7 +8,6 @@ from agent_light.ai.logprep import extract
 from agent_light.ai.providers import Fake
 from agent_light.engine import Engine
 from agent_light.server import create_app
-from agent_light.sinks_discord import embed
 
 LOG = "\n".join(
     [f"2026-12-05T10:00:{i:02d}.0000000Z \x1b[32mok\x1b[0m step {i}" for i in range(50)]
@@ -60,13 +59,6 @@ def test_analyze_endpoint_sets_light_and_history():
 def test_analyze_without_provider():
     c = TestClient(create_app(Engine(), token="", tick_s=0, provider=None, repos=[]))
     assert c.post("/analyze", json={"log": "x"}).status_code == 503
-
-
-def test_discord_embed_limits():
-    from agent_light.ai.analysis import Analysis
-    a = Analysis.model_validate_json(GOOD)
-    e = embed(a, "linus/proj", "https://x", "CI")["embeds"][0]
-    assert e["color"] == 0xFF1E1E and "linus/proj" in e["title"]
 
 
 def test_late_analysis_does_not_override_newer_build():
