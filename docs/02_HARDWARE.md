@@ -50,11 +50,11 @@ Weil der Bausatz modular ist, sagst du der Firmware, was du gebaut hast. Das pas
 |---|---|---|
 | `board` | dein Mikrocontroller | `esp32` · `esp32c3` · `esp8266` |
 | `licht` | was leuchtet | `ring` · `band` · `rgb` |
-| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring. `auto` = 20 am ESP32, aber nur 8 an den anderen Boards und 30 beim Band, darum lieber selbst eintragen |
+| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring. `auto` = 20 beim Ring, 10 beim Band |
 | `pin_daten` | GPIO der Datenleitung (Ring und Band) | Zahl oder `auto` (Tabelle oben) |
 | `farbfolge` | Reihenfolge der Farben | `GRB` (fast immer) · `RGB`, wenn Rot und Grün vertauscht sind |
 | `helligkeit` | hellste Stufe | `1` bis `255` oder `auto` |
-| `strom_ma` | Strombremse in Milliampere | `auto` (700, passt zu USB 3 mit 900 mA) · `350` für USB 2.0 oder einen USB-Hub |
+| `strom_ma` | Strombremse in Milliampere | `auto` = 700 beim ESP32 DevKit (passt zu USB 3 mit 900 mA), 350 bei ESP32-C3 und D1 mini · `350` auch beim ESP32 an USB 2.0 oder einem Hub |
 | `pin_rot`, `pin_gruen`, `pin_blau` | GPIOs der RGB-LED | Zahlen oder `auto` |
 | `langes_bein` | woran das längste Bein der RGB-LED hängt | `minus` (an GND) · `plus` (an 3,3 V) |
 
@@ -93,7 +93,7 @@ Das Licht zeigt nur an. Was es zeigt, entscheidet die **Bridge**, ein kleines Pr
 **B) Per WLAN** (Lampe steht woanders, z. B. an einem USB-Netzteil):
 1. Nach dem Aufspielen fragt die Flash-Seite nach **WLAN-Name und Passwort**. Die landen nur auf deinem Board. Der ESP kann nur 2,4-GHz-WLAN.
 2. Bridge am PC starten. PC und Lampe müssen im selben WLAN sein.
-3. Im Simulator (http://127.0.0.1:8787) erscheint „Neues Gerät … möchte sich verbinden“. Auf **Erlauben** klicken, fertig. Ab dann erkennen sich beide wieder.
+3. Im Simulator (http://127.0.0.1:8787) erscheint „Neue Lampe … möchte sich verbinden“. Auf **Erlauben** klicken, fertig. Ab dann erkennen sich beide wieder.
 
 Was das Licht dir ohne Verbindung sagt: **blinkt weiß** = kein WLAN, **atmet weiß** = WLAN ok, aber keine Bridge gefunden.
 

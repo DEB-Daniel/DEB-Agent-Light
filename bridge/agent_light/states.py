@@ -1,6 +1,6 @@
 """Lichtsprache: jeder Zustand hat Priorität, Farbe, Animation und Lebensdauer.
 
-Gestaltungsregeln (Fach Nutzerverhalten):
+Gestaltungsregeln (Fach NutzerInnenverhalten):
 - Lila ist exklusiv für "Agent braucht dich" bzw. "Agent arbeitet".
 - Bewegung = läuft, ruhiges Licht = Ergebnis, Blinken nur bei Handlungsbedarf.
 - Muster unterscheiden sich nicht nur in der Farbe (Rot-Grün-Schwäche).
