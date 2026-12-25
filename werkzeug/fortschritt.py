@@ -1,6 +1,6 @@
 """Führt Notebooks aus und zählt grüne Haken (✓) und offene Punkte (✗).
 
-    python pruefen.py ORDNER [--streng]
+    python werkzeug/fortschritt.py ORDNER [--streng]
 
 --streng: jeder Fehler und jedes ✗ ist ein Fehlschlag (für die Lösungen).
 Ohne --streng: nur eine Übersicht, z. B. für den Fortschritt in deinem Fork.

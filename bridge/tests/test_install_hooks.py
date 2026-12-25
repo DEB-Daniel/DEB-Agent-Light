@@ -26,6 +26,19 @@ def test_remove_leaves_only_foreign_hooks():
     assert n == len(ih.EVENTS) and back == mine
 
 
+def test_old_http_hooks_are_replaced():
+    old = {"type": "http", "url": "http://localhost:8787/hooks/claude", "timeout": 2}
+    mine = {"hooks": {"SessionStart": [{"hooks": [old]}], "Stop": [{"hooks": [old]}]}}
+    s, n = ih.install(mine)
+    assert n and "SessionStart" not in s["hooks"] and s == ih.example()
+
+
+def test_hooks_never_slow_claude_down():
+    for ev, groups in ih.example()["hooks"].items():
+        h = groups[0]["hooks"][0]
+        assert h["command"].endswith("|| true") and h.get("async", False) == (ev != "SessionEnd")
+
+
 def test_cli_writes_backup(tmp_path, capsys):
     target = tmp_path / ".claude" / "settings.local.json"
     target.parent.mkdir()
@@ -35,6 +48,26 @@ def test_cli_writes_backup(tmp_path, capsys):
     assert (tmp_path / ".claude" / "settings.local.json.bak").exists()
     ih.main(["--project", str(tmp_path)])
     assert "Nichts zu tun" in capsys.readouterr().out
+
+
+def test_foreign_hook_on_other_port_is_kept():
+    other = {"type": "command", "command": "curl http://127.0.0.1:9999/hooks/claude"}
+    mine = {"hooks": {"Stop": [{"hooks": [other]}]}}
+    assert ih.remove(ih.install(mine)[0])[0] == mine
+
+
+def test_broken_settings_are_not_overwritten(tmp_path):
+    import pytest
+    f = tmp_path / ".claude" / "settings.local.json"
+    f.parent.mkdir()
+    f.write_text('{"model": ', encoding="utf-8")
+    with pytest.raises(SystemExit, match="Nichts geändert"):
+        ih.main(["--project", str(tmp_path)])
+    assert f.read_text(encoding="utf-8") == '{"model": '
+    f.write_text('{"model": "opus", "hooks": null}', encoding="utf-8-sig")   # BOM und leere Hooks sind ok
+    ih.main(["--project", str(tmp_path)])
+    s = json.loads(f.read_text(encoding="utf-8"))
+    assert s["model"] == "opus" and "Stop" in s["hooks"]
 
 
 def test_gemini_install_uses_relay_and_keeps_foreign(tmp_path):

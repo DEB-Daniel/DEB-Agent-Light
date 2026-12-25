@@ -10,12 +10,14 @@ from __future__ import annotations
 
 import os
 import time
+from pathlib import Path
 
 import httpx
 from mcp.server.mcpserver import MCPServer
 
+from .__main__ import load_env
+
 BRIDGE = os.environ.get("AGENT_LIGHT_URL", "http://localhost:8787")
-TOKEN = os.environ.get("AGENT_LIGHT_TOKEN", "")
 SOURCE = "agent:mcp"
 ALLOWED = {"working": "agent_working", "done": "agent_done", "waiting": "agent_waiting"}
 MIN_GAP_S = 2.0  # Schutz: der Agent soll das Licht nicht im Sekundentakt flackern lassen
@@ -24,7 +26,8 @@ _last_call = 0.0
 
 
 def _headers() -> dict:
-    return {"Authorization": f"Bearer {TOKEN}"} if TOKEN else {}
+    token = os.environ.get("AGENT_LIGHT_TOKEN", "")
+    return {"Authorization": f"Bearer {token}"} if token else {}
 
 
 def _rate_limited() -> bool:
@@ -50,7 +53,9 @@ def set_status(status: str, note: str = "", client: httpx.Client | None = None) 
 
 def get_light(client: httpx.Client | None = None) -> str:
     c = client or httpx.Client(timeout=3)
-    s = c.get(f"{BRIDGE}/state", headers=_headers()).json()
+    r = c.get(f"{BRIDGE}/state", headers=_headers())
+    r.raise_for_status()
+    s = r.json()
     light = s["frame"]["light"]["state"]
     others = ", ".join(f"{x['source']}={x['state']}" for x in s["sources"]) or "keine"
     return f"Licht: {light}. Aktive Quellen: {others}"
@@ -79,4 +84,5 @@ def light_state() -> str:
 
 
 if __name__ == "__main__":
+    load_env(str(Path(__file__).resolve().parents[1] / ".env"))   # Token der Bridge, für light_state
     server.run("stdio")

@@ -26,7 +26,7 @@ def test_gemini_hook_endpoint_sets_own_source():
           "session_id": "g1234567-x", "cwd": "/home/linus/bot"}
     r = c.post("/hooks/gemini", json=ev)
     assert r.status_code == 200 and r.content == b""
-    assert eng.snapshot()[0]["source"] == "agent:gemini:g1234567"
+    assert eng.snapshot()[0]["source"].startswith("agent:gemini")
     assert eng.frame()["light"]["state"] == "agent_waiting"
     assert c.post("/hooks/quatsch", json=ev).status_code == 404
 

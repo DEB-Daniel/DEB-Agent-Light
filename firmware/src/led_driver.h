@@ -1,7 +1,7 @@
-// LED-Abstraktion: main.cpp kennt nur LedDriver. Welche Hardware, entscheidet ein Build-Flag.
+// LED-Abstraktion: main.cpp kennt nur LedDriver. Welche Hardware, steht in lampe.ini.
 #pragma once
 #include <Arduino.h>
-#include "settings.h"
+#include "hardware.h"
 
 class LedDriver {
  public:
@@ -33,15 +33,6 @@ class RgbPwmDriver : public LedDriver {
 
 #ifndef LED_RGB
 #include <Adafruit_NeoPixel.h>
-#ifndef LED_COUNT
-#define LED_COUNT 8
-#endif
-#ifndef STRIP_MAX_BRIGHTNESS
-#define STRIP_MAX_BRIGHTNESS 128   // Obergrenze 0–255: WS2812 sind sehr hell
-#endif
-#ifndef LED_MAX_MA
-#define LED_MAX_MA 700             // Strombudget der LEDs über USB, Rest bleibt für den ESP
-#endif
 #ifndef LED_MA_PER_CHANNEL
 #define LED_MA_PER_CHANNEL 16      // WS2812/WS2813 Mini: 16 mA je Farbkanal bei 255
 #endif
@@ -49,7 +40,7 @@ class RgbPwmDriver : public LedDriver {
 // Strombremse: Wäre ein Bild teurer als LED_MAX_MA, wird es als Ganzes gedimmt.
 // Farben bleiben so bei voller Helligkeit, nur viel Weiß auf vielen LEDs wird gebremst.
 class StripDriver : public LedDriver {
-  Adafruit_NeoPixel px{LED_COUNT, PIN_STRIP, NEO_GRB + NEO_KHZ800};
+  Adafruit_NeoPixel px{LED_COUNT, PIN_STRIP, FARBFOLGE + NEO_KHZ800};
   uint8_t buf[LED_COUNT][3] = {};
  public:
   void begin() override { px.begin(); px.setBrightness(STRIP_MAX_BRIGHTNESS); px.clear(); px.show(); }
