@@ -5,6 +5,7 @@
     python -m agent_light.install_hooks --remove     # wieder austragen
     python -m agent_light.install_hooks --dry-run    # nur zeigen, nichts schreiben
     python -m agent_light.install_hooks --gemini     # für Gemini CLI: ~/.gemini/settings.json
+    python -m agent_light.install_hooks --codex      # für Codex CLI (ChatGPT): ~/.codex/hooks.json
 
 Vorhandene Einstellungen und fremde Hooks bleiben erhalten. Vor dem Schreiben
 wird eine Sicherung (.bak) angelegt. Mehrmals ausführen schadet nicht.
@@ -19,7 +20,7 @@ import shutil
 import sys
 from pathlib import Path
 
-from .sources import gemini_hooks
+from .sources import codex_hooks, gemini_hooks
 from .sources.claude_hooks import MAP
 
 URL = "http://127.0.0.1:8787/hooks/claude"
@@ -80,29 +81,58 @@ def gemini_hook(url: str = URL, python: str | None = None, windows: bool | None 
 
 
 def _ours_gemini(h: dict, url: str = "") -> bool:
-    return h.get("type") == "command" and "gemini_relay.py" in h.get("command", "")
+    cmd = h.get("command", "")
+    return h.get("type") == "command" and "gemini_relay.py" in cmd and "/hooks/codex" not in cmd
 
 
-def install(settings: dict, url: str = URL, gemini: bool = False) -> tuple[dict, int]:
+# ---------- Codex CLI (OpenAI, ChatGPT-Konto): auch nur Befehls-Hooks, gleiches Relay ----------
+def codex_url(url: str = URL) -> str:
+    return gemini_url(url).replace("/hooks/gemini", "/hooks/codex")
+
+
+def codex_hook(url: str = URL, python: str | None = None) -> dict:
+    py = python or sys.executable
+    # Für Windows gibt es "commandWindows": Ein Befehl ohne Anführungszeichen am Anfang läuft in
+    # cmd, PowerShell und ohne Shell gleich. Steckt ein Leerzeichen im Python-Pfad, nehmen wir den
+    # Python-Starter "py" (das Relay braucht nur die Standardbibliothek).
+    first = py if " " not in py else "py -3"
+    args = f'"{RELAY}" "{codex_url(url)}"'
+    # timeout in Sekunden; SessionEnd und Interrupt erlauben höchstens 3
+    return {"type": "command", "command": f'"{py}" {args}', "commandWindows": f"{first} {args}", "timeout": 3}
+
+
+def _ours_codex(h: dict, url: str = "") -> bool:
+    return h.get("type") == "command" and "/hooks/codex" in h.get("command", "")
+
+
+def _kind(gemini: bool, codex: bool):
+    """(Events, eigener Hook?, Hook für ein Event) je nach Agent."""
+    if codex:
+        return codex_hooks.EVENTS, _ours_codex, lambda url, ev: codex_hook(url)
+    if gemini:
+        return gemini_hooks.EVENTS, _ours_gemini, lambda url, ev: gemini_hook(url)
+    return events(), _ours, hook
+
+
+def install(settings: dict, url: str = URL, gemini: bool = False, codex: bool = False) -> tuple[dict, int]:
     """Trägt fehlende Hooks ein. Gibt (neue Einstellungen, Anzahl neu) zurück."""
     s = json.loads(json.dumps(settings))  # tiefe Kopie
     hooks = s.setdefault("hooks", {})
-    evs = gemini_hooks.EVENTS if gemini else events()
-    ours = _ours_gemini if gemini else _ours
-    want = {ev: gemini_hook(url) if gemini else hook(url, ev) for ev in evs}
+    evs, ours, make = _kind(gemini, codex)
+    want = {ev: make(url, ev) for ev in evs}
     present = {ev: [h for g in groups for h in g.get("hooks", []) if ours(h, url)] for ev, groups in hooks.items()}
     if {ev: hs for ev, hs in present.items() if hs} == {ev: [h] for ev, h in want.items()}:
         return s, 0
-    s, _ = remove(s, url, gemini)      # veraltete Einträge ersetzen
+    s, _ = remove(s, url, gemini, codex)      # veraltete Einträge ersetzen
     hooks = s.setdefault("hooks", {})
     for ev, h in want.items():
         hooks.setdefault(ev, []).append({"hooks": [h]})
     return s, len(want)
 
 
-def remove(settings: dict, url: str = URL, gemini: bool = False) -> tuple[dict, int]:
+def remove(settings: dict, url: str = URL, gemini: bool = False, codex: bool = False) -> tuple[dict, int]:
     s = json.loads(json.dumps(settings))
-    ours = _ours_gemini if gemini else _ours
+    ours = _kind(gemini, codex)[1]
     hooks, removed = s.get("hooks", {}), 0
     for ev in list(hooks):
         for g in hooks[ev]:
@@ -136,21 +166,26 @@ def read_settings(path: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> None:
-    ap = argparse.ArgumentParser(description="Agent-Light-Hooks in Claude Code (oder Gemini CLI) eintragen")
+    ap = argparse.ArgumentParser(description="Agent-Light-Hooks in Claude Code, Gemini CLI oder Codex CLI eintragen")
     ap.add_argument("--project", metavar="ORDNER", help="nur für dieses Projekt (.claude/settings.local.json)")
     ap.add_argument("--remove", action="store_true", help="Hooks wieder austragen")
     ap.add_argument("--dry-run", action="store_true", help="nichts schreiben, nur zeigen")
     ap.add_argument("--url", default=URL, help=f"Adresse der Bridge (Standard: {URL})")
     ap.add_argument("--gemini", action="store_true", help="für Gemini CLI statt Claude Code")
+    ap.add_argument("--codex", action="store_true", help="für Codex CLI (ChatGPT) statt Claude Code")
     a = ap.parse_args(argv)
 
-    if a.gemini:
+    if a.codex:
+        # Projekt: .codex/hooks.json (Codex lädt es nur in vertrauenswürdigen Projekten), sonst $CODEX_HOME
+        home = Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex")
+        path = (Path(a.project) / ".codex" if a.project else home) / "hooks.json"
+    elif a.gemini:
         path = (Path(a.project) if a.project else Path.home()) / ".gemini" / "settings.json"
     else:
         path = (Path(a.project) / ".claude" / "settings.local.json" if a.project
                 else Path.home() / ".claude" / "settings.json")
     old = read_settings(path)
-    new, n = remove(old, a.url, a.gemini) if a.remove else install(old, a.url, a.gemini)
+    new, n = remove(old, a.url, a.gemini, a.codex) if a.remove else install(old, a.url, a.gemini, a.codex)
     verb = "entfernt" if a.remove else "eingetragen"
     if n == 0:
         print(f"Nichts zu tun: {path} ist schon aktuell.")
@@ -164,7 +199,10 @@ def main(argv: list[str] | None = None) -> None:
         shutil.copy2(path, path.with_suffix(path.suffix + ".bak"))
     path.write_text(json.dumps(new, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(f"{n} Hooks {verb}: {path}")
-    if a.gemini and not a.remove:
+    if a.codex and not a.remove:
+        print("Codex neu starten und einmal /hooks eingeben: Dort die Agent-Light-Hooks freigeben.")
+        print("Codex führt neue Hooks erst aus, wenn du ihnen vertraust.")
+    elif a.gemini and not a.remove:
         print("Gemini CLI neu starten, dann reagiert das Licht.")
     elif not a.remove:
         print("Reagiert das Licht nicht sofort: die Claude-Sitzung einmal neu starten.")

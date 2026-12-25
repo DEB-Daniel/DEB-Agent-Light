@@ -26,6 +26,8 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 
 Danach ein **neues** Terminal öffnen und prüfen: `uv --version`.
 
+**Git** brauchst du fürs Speichern auf GitHub und für die Abschlussaufgabe. Windows: `winget install Git.Git`, macOS: beim ersten `git` im Terminal fragt der Mac selbst, ob er es installieren soll. Danach wieder ein neues Terminal und prüfen: `git --version`.
+
 ## 2. Forken und klonen
 
 1. Auf GitHub oben rechts **Fork** klicken. Jetzt gibt es `github.com/DEIN-NAME/DEB-Agent-Light`.
@@ -37,7 +39,7 @@ git clone https://github.com/DEIN-NAME/DEB-Agent-Light
 cd DEB-Agent-Light
 ```
 
-Kein Git? Auf deinem Fork **Code → Download ZIP**, entpacken. Der Ordner heißt dann `DEB-Agent-Light-main`. Dann fehlt dir nur das Hochladen am Ende, das kannst du später nachholen.
+Kein Git? Auf deinem Fork **Code → Download ZIP**, entpacken. Der Ordner heißt dann `DEB-Agent-Light-main`. Damit gehen alle Notebooks. Für Fortschritt auf GitHub und die Abschlussaufgabe in Notebook 8 brauchst du später aber Git, dann klonst du deinen Fork einfach noch mal richtig.
 
 **Ein Terminal im richtigen Ordner öffnen:** Unter Windows den Ordner im Explorer öffnen, oben in die Adresszeile `cmd` tippen und Enter drücken. Unter macOS Rechtsklick auf den Ordner → **Dienste → Neues Terminal beim Ordner**. Alle Befehle ab hier tippst du in dieses Terminal.
 

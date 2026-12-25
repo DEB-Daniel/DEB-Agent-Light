@@ -59,6 +59,8 @@ def main() -> None:
         print(f"Im WLAN unter {local_ip()}:{port}. Gerät mit config.h: BRIDGE_TOKEN \"{token}\"")
         print("Windows fragt evtl. nach der Firewall: „Private Netzwerke“ erlauben.\n")
     os.environ.setdefault("AGENT_LIGHT_DEVICES", "devices.json")
+    os.environ.setdefault("AGENT_LIGHT_SETTINGS", "settings.json")
+    print(f"Helligkeit und Nachtmodus: http://localhost:{port}/einstellen (dort auch der QR-Code fürs Handy)")
     if "--open" in sys.argv:
         threading.Timer(1.5, webbrowser.open, [f"http://localhost:{port}"]).start()
     uvicorn.run(create_app(token=token, announce_port=port if lan else None,
