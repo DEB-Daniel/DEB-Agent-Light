@@ -34,7 +34,7 @@ from .ai.history import History
 from .engine import Engine
 from .pairing import Pairing
 from .settings import Settings
-from .sources import claude_hooks, codex_hooks, gemini_hooks
+from .sources import claude_hooks, cloud, codex_hooks, gemini_hooks
 from .sources.github_poll import GitHubPoller, Run, fetch_failed_log
 
 log_ = logging.getLogger("agent_light")
@@ -141,7 +141,8 @@ def _own_page(origin: str) -> bool:
 def create_app(engine: Engine | None = None, token: str | None = None,
                tick_s: float = 0.5, provider="env", repos: list[str] | None = None,
                pairing: Pairing | None = None, announce_port: int | None = None,
-               serial_port: str = "off", settings: Settings | None = None) -> FastAPI:
+               serial_port: str = "off", settings: Settings | None = None,
+               cloud_topic: str = "") -> FastAPI:
     engine = engine or Engine()
     settings = settings or Settings(os.environ.get("AGENT_LIGHT_SETTINGS") or None)
     engine.dim = settings.factor
@@ -188,6 +189,9 @@ def create_app(engine: Engine | None = None, token: str | None = None,
             tasks.append(asyncio.create_task(poller.run_forever()))
         if serial_port and serial_port != "off":
             tasks.append(asyncio.create_task(sinks_serial.SerialLamp(hub, serial_port).run_forever()))
+        if cloud_topic:
+            server = os.environ.get("AGENT_LIGHT_NTFY_SERVER") or "https://ntfy.sh"
+            tasks.append(asyncio.create_task(cloud.CloudListener(engine, hub.push, cloud_topic, server).run_forever()))
         stop_announce = await discovery.announce(announce_port) if announce_port else None
         yield
         for t in tasks:
@@ -231,6 +235,16 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         # Wichtig: leerer Body. Claude Code wertet einen JSON-Body als Hook-Entscheidung
         # aus; wir wollen Claude nur beobachten, nie beeinflussen.
         return Response(status_code=200)
+
+    @app.post("/shutdown")
+    async def shutdown(request: Request, authorization: str | None = Header(None)):
+        """Bridge beenden (stop.bat). Mit Autostart läuft sie ohne Fenster, das man schließen könnte."""
+        check(authorization, request)
+        stop = getattr(app.state, "stop", None)
+        if stop is None:
+            raise HTTPException(501, "nicht über agent-light gestartet")
+        stop()
+        return {"ok": True}
 
     @app.post("/events")
     async def event(ev: EventIn, request: Request, authorization: str | None = Header(None)):

@@ -131,6 +131,7 @@ def test_aus_dem_internet_gesperrt():
 
 
 def test_qr_nur_am_pc(monkeypatch):
+    monkeypatch.delenv("AGENT_LIGHT_HOST", raising=False)
     monkeypatch.setattr("agent_light.settings_page.local_ip", lambda: "192.168.1.10")
     a = app()
     q = am_pc(a).get("/settings/qr").json()
@@ -141,6 +142,13 @@ def test_qr_nur_am_pc(monkeypatch):
     fremd = am_pc(a)
     assert fremd.get("/settings/qr", headers={"Origin": "https://boese.example"}).status_code == 403
     assert TestClient(a, client=PC, base_url="http://rebind.example:8787").get("/settings/qr").status_code == 403
+
+
+def test_kein_qr_wenn_bridge_nur_lokal_lauscht(monkeypatch):
+    monkeypatch.setattr("agent_light.settings_page.local_ip", lambda: "192.168.1.10")
+    monkeypatch.setenv("AGENT_LIGHT_HOST", "127.0.0.1")
+    q = am_pc(app()).get("/settings/qr").json()
+    assert q["lan"] is False and q["svg"] == ""
 
 
 def test_ungueltige_werte_abgelehnt():

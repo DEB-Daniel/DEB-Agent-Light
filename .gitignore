@@ -9,4 +9,6 @@ venv/
 test_improv
 devices.json
 .ipynb_checkpoints/
+agent_light.log
+cloud-einrichtung.txt
 settings.json
