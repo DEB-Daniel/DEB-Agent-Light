@@ -100,7 +100,7 @@ Das Repo ist aufgebaut wie unsere Projekte im Studium: **uv** für Python, **Tes
 
 ## Und dann?
 
-Dein Fork zeigt, was du gebaut hast. Bring deine Lampe zum [Studieninfotag](https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag) mit oder schick uns den Link, und frag uns, wie es im Studium weitergeht. Du willst dein Hobby zum Beruf machen? DEB ist zulassungsfrei, du [schreibst dich direkt ein](https://www.hs-esslingen.de/studium/studienangebot/zulassungsfreie-studienangebote-nc-frei). Einen Vorteil bringt das Projekt dabei nicht, es zeigt dir aber, ob DEB zu dir passt. Alles zum Studiengang: [Digital Engineering (B.Eng.)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng).
+Dein Fork zeigt, was du gebaut hast. Bring deine Lampe zum [Studieninfotag](https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag) mit oder schick uns den Link, und frag uns, wie es im Studium weitergeht. Du willst dein Hobby zum Beruf machen? DEB ist zulassungsfrei, du [schreibst dich direkt ein](https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben), ohne NC und ohne Auswahlverfahren. Der Bausatz zeigt dir vorher, ob DEB zu dir passt. Alles zum Studiengang: [Digital Engineering (B.Eng.)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng).
 
 Fragen oder einen Fehler gefunden? [Issue aufmachen](https://github.com/DEB-Daniel/DEB-Agent-Light/issues), wir antworten.
 
