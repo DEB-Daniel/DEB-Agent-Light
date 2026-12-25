@@ -11,7 +11,7 @@ Lila atmen heißt „Claude wartet auf dich“, Rot blitzen heißt „Build kapu
 
 Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng)** an der Hochschule Esslingen, Campus Göppingen. Die Aufgaben sind so aufgebaut wie bei uns im Studium: Theorie kurz erklärt, dann selbst rechnen und programmieren, am Ende ein offenes Projekt.
 
-**[Simulator im Browser](https://deb-daniel.github.io/agent-tower/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Fertige Lösung](https://github.com/DEB-Daniel/agent-tower)**
+**[Simulator im Browser](https://deb-daniel.github.io/Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Fertige Lösung](https://github.com/DEB-Daniel/Agent-Light)**
 
 ## In 5 Minuten starten
 

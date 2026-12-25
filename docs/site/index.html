@@ -7,7 +7,7 @@
 <meta property="og:title" content="Agent Light · Digital Engineering · DEB">
 <meta property="og:description" content="Die Lampe neben deinem Monitor, die zeigt, wann dein KI-Agent dich braucht. Ein Bausatz aus dem Studiengang Digital Engineering der HS Esslingen.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://deb-daniel.github.io/agent-tower/logo/social.png">
+<meta property="og:image" content="https://deb-daniel.github.io/Agent-Light/logo/social.png">
 <style>
 /* Projektseite. Gleiche Formensprache wie die NFC-Seite (nfc/) und der Simulator:
    dunkel, D-DIN, ein LED-Ring als einziges Leuchten, Links als Zeilen, kleine Abschnittstitel.
@@ -104,8 +104,8 @@ section>p{max-width:64ch}
 <nav class="links" aria-label="Loslegen">
 <a class="l pri" href="simulator/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Live-Demo<small>Lichtsprache im Browser ausprobieren, ohne Installation</small></span></a>
 <a class="l" href="flash/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Firmware flashen<small>ESP per USB-C, im Browser</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/agent-tower/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Druck, Zusammenbau</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/agent-tower"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Tests</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Druck, Zusammenbau</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Tests</small></span></a>
 <a class="l" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Lern-Bausatz<small>Ohne Vorwissen, Schritt für Schritt in drei Stufen</small></span></a>
 </nav>
 
@@ -141,7 +141,7 @@ section>p{max-width:64ch}
 <section aria-labelledby="h-bau">
 <h2 id="h-bau">Selbst bauen</h2>
 <ol class="weg">
-<li><div><a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installieren (holt sich Python selbst), dann das Repo als <a href="https://github.com/DEB-Daniel/agent-tower/archive/refs/heads/main.zip">ZIP</a> laden und entpacken.</div></li>
+<li><div><a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installieren (holt sich Python selbst), dann das Repo als <a href="https://github.com/DEB-Daniel/Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden und entpacken.</div></li>
 <li><div><b>Windows:</b> <code>start.bat</code> doppelklicken. <b>Linux/macOS:</b> <code>sh start.sh</code>. Der Simulator öffnet sich.</div></li>
 <li><div>Optional, Claude Code verbinden: Terminal im Ordner <code>bridge</code> öffnen und eintippen:<pre class="cmd"><code>uv run python -m agent_light.install_hooks</code></pre>Ab jetzt leuchtet der Simulator, sobald Claude arbeitet. Ohne Abo geht es mit der kostenlosen Gemini CLI: <code>--gemini</code> anhängen.</div></li>
 <li><div>ESP per USB-C anstecken, auf der <a href="flash/">Flash-Seite</a> Firmware aufspielen und WLAN eintragen.</div></li>
@@ -172,7 +172,7 @@ section>p{max-width:64ch}
 <a class="l" href="https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Studieninfotag<small>Campus und Labore ansehen</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/netzwerke/schuelerinnen-und-schueler/schnuppervorlesung"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18V6l8 4 8-4v12M12 10v10"/></svg><span>Schnuppervorlesung<small>Einfach mal reinhören</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg><span>Bewerben<small>Online-Bewerbung, dort „Digital Engineering“ wählen</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/agent-tower/issues"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Frag uns<small>Zum Bausatz oder zum Studium, auf GitHub (kostenloses Konto)</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/issues"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Frag uns<small>Zum Bausatz oder zum Studium, auf GitHub (kostenloses Konto)</small></span></a>
 </div>
 </section>
 

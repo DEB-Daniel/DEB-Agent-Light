@@ -75,7 +75,7 @@ Es öffnet sich ein Terminal-Fenster und der Browser mit http://127.0.0.1:8787. 
 
 Im Browser steht oben „mit Bridge verbunden“. Klick auf **Demo abspielen** und schau dir alle Zustände an. In Notebook 6 lässt du das Licht dann selbst klingeln.
 
-Nur mal schauen, ohne etwas zu installieren: der [Simulator online](https://deb-daniel.github.io/agent-tower/simulator/).
+Nur mal schauen, ohne etwas zu installieren: der [Simulator online](https://deb-daniel.github.io/Agent-Light/simulator/).
 
 ## 6. Fortschritt speichern
 
