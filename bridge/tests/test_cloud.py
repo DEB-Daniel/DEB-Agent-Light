@@ -2,6 +2,7 @@
 import asyncio
 import json
 import time
+import zipfile
 
 import httpx
 
@@ -11,13 +12,19 @@ from agent_light.sources import cloud
 
 
 def run(monkeypatch, tmp_path, *events):
-    """Spielt Hook-Ereignisse durch und gibt zurück, was verschickt würde."""
+    """Spielt Hook-Ereignisse durch, danach ist Ruhe. Gibt zurück, was verschickt würde."""
     monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
-    sent = []
+    sent, runs, clock = [], [], [time.time()]
     for e in events:
         e = {"session_id": "geheime-sitzung", **e}
         cloud_hook.report(e["session_id"], lambda st, e=e: cloud_hook.step(st, e),
-                          sender=lambda word, nr: sent.append((word, nr)) or True)
+                          sender=lambda word, nr: sent.append((word, nr)) or True, later=lambda *a: runs.append(a))
+
+    def sleep(s):
+        clock[0] += s
+    for r in runs:
+        cloud_hook.retry(*r, sender=lambda word, nr: sent.append((word, nr)) or True,
+                         sleep=sleep, clock=lambda: clock[0])
     return sent
 
 
@@ -34,7 +41,7 @@ def test_normal_turn_sends_only_changes(monkeypatch, tmp_path):
                ev("PostToolUse", tool_name="Bash"), ev("PostToolUse", tool_name="Read"),
                ev("PermissionRequest", tool_name="Bash"),
                ev("PostToolUse", tool_name="Bash"), ev("Stop"), ev("SessionEnd"))
-    assert words(sent) == ["arbeitet", "wartet", "arbeitet", "fertig", "aus"]
+    assert words(sent) == ["arbeitet", "wartet", "arbeitet", "fertig"]
     assert len({nr for _, nr in sent}) == 1
     assert all(cloud.FORM.fullmatch(f"{w} {nr}") for w, nr in sent)
 
@@ -47,6 +54,17 @@ def test_open_card_keeps_waiting_until_you_write(monkeypatch, tmp_path):
     assert words(sent) == ["arbeitet", "wartet"]
     sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt='<wake><message trust="principal">ja'), ev("Stop"))
     assert words(sent) == ["arbeitet", "fertig"]
+
+
+def test_short_turns_in_a_row_send_one_done(monkeypatch, tmp_path):
+    turn = ev("UserPromptSubmit", prompt="los"), ev("Stop")
+    assert words(run(monkeypatch, tmp_path, *turn * 10)) == ["arbeitet", "fertig"]
+
+
+def test_waiting_does_not_wait_for_calm(monkeypatch, tmp_path):
+    sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt="los"), ev("Stop"),
+               ev("PermissionRequest", tool_name="Bash"))
+    assert words(sent) == ["arbeitet", "wartet"]
 
 
 def test_subagents_only_count_when_they_need_you(monkeypatch, tmp_path):
@@ -114,19 +132,6 @@ def test_no_topic_no_request(monkeypatch):
     assert cloud_hook.send("wartet", "00000000") is None
 
 
-def test_install_keeps_foreign_hooks_and_is_repeatable(tmp_path):
-    path = tmp_path / ".claude" / "settings.json"
-    path.parent.mkdir()
-    foreign = {"hooks": [{"type": "command", "command": "~/.claude/stop-hook.sh"}]}
-    path.write_text(json.dumps({"model": "x", "hooks": {"Stop": [foreign]}}))
-    cloud_hook.install(tmp_path)
-    cloud_hook.install(tmp_path)
-    s = json.loads(path.read_text())
-    assert s["model"] == "x" and s["hooks"]["Stop"][0] == foreign and len(s["hooks"]["Stop"]) == 2
-    assert set(s["hooks"]) == set(cloud_hook.EVENTS)
-    assert (tmp_path / ".agent-light" / "cloud_hook.py").exists()
-
-
 def test_bridge_accepts_only_the_exact_form():
     e = Engine()
     for bad in ("wartet", "wartet 3fa9c1d2 mehr", "kaputt 3fa9c1d2", "wartet 3FA9C1D2", "wartet 3fa9c1d2\n"):
@@ -179,3 +184,15 @@ def test_setup_keeps_env_and_topic(tmp_path):
     env = (tmp_path / ".env").read_text(encoding="utf-8")
     assert env.startswith("AGENT_LIGHT_PORT=8787\n") and env.count("NTFY_TOPIC") == 1
     assert cloud.setup(tmp_path).read_text(encoding="utf-8") == first
+
+
+def test_plugin_has_every_hook_and_no_topic(tmp_path):
+    cloud.setup(tmp_path)
+    topic = (tmp_path / ".env").read_text(encoding="utf-8").split("=")[1].strip()
+    with zipfile.ZipFile(tmp_path / "agent-light-cloud.zip") as z:
+        files = {n: z.read(n).decode() for n in z.namelist()}
+    assert set(files) == {".claude-plugin/plugin.json", "hooks/hooks.json", "cloud_hook.py"}
+    assert topic not in "".join(files.values())
+    hooks = json.loads(files["hooks/hooks.json"])["hooks"]
+    assert set(hooks) == set(cloud_hook.EVENTS)
+    assert all(g[0]["hooks"][0]["command"].startswith('[ -z "$AGENT_LIGHT_NTFY_TOPIC" ] ||') for g in hooks.values())

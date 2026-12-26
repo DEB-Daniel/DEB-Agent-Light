@@ -131,7 +131,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <section aria-labelledby="h-weg">
 <h2 id="h-weg">So funktioniert es</h2>
 <ol class="weg">
-<li><div><h3>Die KI meldet sich</h3><p>Claude Code, Gemini CLI oder Codex CLI schicken bei jedem Schritt eine kurze Nachricht an ein Programm auf deinem PC. So eine automatische Meldung nennt man Hook. Außerdem fragt dein PC regelmäßig bei GitHub nach, ob der Build grün ist.</p></div></li>
+<li><div><h3>Die KI meldet sich</h3><p>Claude Code, Codex (ChatGPT) oder Antigravity (Gemini) schicken bei jedem Schritt eine kurze Nachricht an ein Programm auf deinem PC. So eine automatische Meldung nennt man Hook. Außerdem fragt dein PC regelmäßig bei GitHub nach, ob der Build grün ist.</p></div></li>
 <li><div><h3>Dein PC entscheidet</h3><p>Ein kleines Python-Programm, die Bridge, sammelt alle Meldungen und sucht die wichtigste aus. Geht ein Test schief, erklärt eine KI auf deinem eigenen Rechner (Ollama, kostenlos) in einem Satz, warum.</p></div></li>
 <li><div><h3>Die Lampe leuchtet</h3><p>Im Sockel steckt ein ESP32, ein Mini-Computer für ein paar Euro. Er findet deinen PC im WLAN von selbst und steuert den LED-Ring. API-Schlüssel und alle Entscheidungen bleiben auf dem PC. Auf der Lampe liegt nur dein WLAN-Zugang.</p></div></li>
 </ol>
@@ -159,7 +159,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <ol class="weg">
 <li><div><a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installieren (holt sich Python selbst), dann das Repo als <a href="https://github.com/DEB-Daniel/Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden und entpacken.</div></li>
 <li><div><b>Windows:</b> <code>start.bat</code> doppelklicken. <b>Linux/macOS:</b> <code>sh start.sh</code>. Der Simulator öffnet sich.</div></li>
-<li><div>Optional, Claude Code verbinden: Terminal im Ordner <code>bridge</code> öffnen und eintippen:<pre class="cmd"><code>uv run python -m agent_light.install_hooks</code></pre>Ab jetzt leuchtet der Simulator, sobald Claude arbeitet. Ohne Abo geht es mit der kostenlosen Gemini CLI: <code>--gemini</code> anhängen.</div></li>
+<li><div>Optional, dein KI-Tool verbinden: im entpackten Ordner auf <code>verbinden.bat</code> doppelklicken (Linux/macOS: <code>sh verbinden.sh</code>). Das findet Claude Code, Codex (ChatGPT) und Antigravity (Gemini, kostenlos mit Google-Konto). Ab jetzt leuchtet der Simulator, sobald dein Agent arbeitet. <a href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md#2-einen-agenten-verbinden-optional">Schritt für Schritt für jedes Tool</a></div></li>
 <li><div>ESP per USB-C anstecken, auf der <a href="flash/">Flash-Seite</a> Firmware aufspielen und WLAN eintragen.</div></li>
 <li><div>Im Simulator auf <b>Erlauben</b> klicken. Fertig, die Lampe zeigt dasselbe.</div></li>
 </ol>
@@ -167,7 +167,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <tr><td>Nur ausprobieren: Simulator und Notebooks (Übungen mit Code zum Ausführen)</td><td>0 €</td></tr>
 <tr><td>Echte Lampe: ESP32 und LED-Ring</td><td>ca. 15 bis 30 €</td></tr>
 <tr><td>KI-Fehleranalyse mit Ollama</td><td>0 €</td></tr>
-<tr><td>Claude Code (Gemini CLI geht kostenlos)</td><td>optional</td></tr>
+<tr><td>Claude Code, Codex oder Antigravity (kostenlos)</td><td>optional</td></tr>
 </table>
 <p class="hinweis">Die Druckdateien fürs Gehäuse kommen, sobald es fertig getestet ist. Bis dahin reicht ein Blatt Papier über dem Ring als Diffusor.</p>
 </section>

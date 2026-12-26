@@ -11,4 +11,5 @@ devices.json
 .ipynb_checkpoints/
 agent_light.log
 cloud-einrichtung.txt
+agent-light-cloud.zip
 settings.json
