@@ -13,7 +13,7 @@ Legende: **Muss** = ohne geht es nicht · **Empfohlen** = macht es deutlich leic
 | GitHub-Konto | forken, Fortschritt sehen, Projekt zeigen | Empfohlen | 0 € |
 | [VS Code](https://code.visualstudio.com/) mit Python- und Jupyter-Erweiterung | Notebooks und Code bearbeiten | Empfohlen (Jupyter Lab im Browser geht auch) | 0 € |
 | Google Chrome oder Microsoft Edge | Firmware im Browser aufs Board spielen (Web Serial) | Muss, wenn du Hardware flashst | 0 € |
-| [Claude Code](https://claude.com/claude-code) oder [Gemini CLI](https://github.com/google-gemini/gemini-cli) | damit ein echter Agent das Licht steuert | Optional | Claude: Abo · Gemini CLI: kostenlos |
+| [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) (ChatGPT) oder [Antigravity](https://antigravity.google) (Gemini) | damit ein echter Agent das Licht steuert | Optional | Claude und ChatGPT: Abo · Antigravity: kostenlos |
 | [Ollama](https://ollama.com) | lokale KI für Notebook 7 und die Fehleranalyse | Optional | 0 €, 2 bis 5 GB Download |
 
 Betriebssystem: Windows 10/11, macOS oder Linux. Python musst du nicht selbst installieren, das macht uv.

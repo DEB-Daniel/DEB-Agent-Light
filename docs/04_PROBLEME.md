@@ -20,7 +20,7 @@
 | Licht blinkt weiß | Kein WLAN. Name und Passwort auf der Flash-Seite neu eingeben, nur 2,4 GHz geht. Oder per USB-Kabel betreiben. |
 | Licht atmet weiß | WLAN ok, aber keine Bridge. Läuft sie? Gleiches WLAN? Im Simulator auf „Erlauben“ geklickt? |
 | Farben vertauscht | Ring oder Band: in `firmware/lampe.ini` `farbfolge = RGB` statt `GRB` (Notebook 3 erklärt, warum). RGB-LED: `pin_rot`, `pin_gruen`, `pin_blau` tauschen. Alles verkehrt herum hell? `langes_bein = plus`. |
-| Claude ändert das Licht nicht | Nach `install_hooks` Claude Code neu starten. Bridge muss laufen. |
+| Dein KI-Tool ändert das Licht nicht | Nach `verbinden.bat` das KI-Tool neu starten, bei Codex die Hooks mit `/hooks` freigeben. Bridge muss laufen. |
 | Ollama: „läuft nicht“ | Ollama-App starten, dann `ollama pull qwen2.5:3b`. Notebook 7 klappt auch ohne. |
 
 Nicht dabei? [Issue aufmachen](https://github.com/DEB-Daniel/DEB-Agent-Light/issues) mit Fehlermeldung (kopiert, kein Foto) und Betriebssystem.
