@@ -45,7 +45,8 @@ class Gemini:
 
     def __init__(self):
         self.key = os.environ["GEMINI_API_KEY"]
-        self.model = os.environ.get("GEMINI_MODEL", "gemini-2.5-flash")
+        # Nachfolger von 2.5 Flash (abgekündigt, seit 1.12.2026 umgeleitet). Stärker und auch gratis: gemini-helium
+        self.model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
 
     async def complete(self, system, prompt, schema):
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{self.model}:generateContent"
@@ -53,7 +54,8 @@ class Gemini:
             r = await c.post(url, headers={"x-goog-api-key": self.key}, json={
                 "systemInstruction": {"parts": [{"text": system}]},
                 "contents": [{"role": "user", "parts": [{"text": prompt}]}],
-                "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
+                # ohne temperature: ab Gemini 3.5 veraltet, neue Modelle dürfen sie ablehnen
+                "generationConfig": {"responseMimeType": "application/json"}})
             r.raise_for_status()
             return r.json()["candidates"][0]["content"]["parts"][0]["text"]
 

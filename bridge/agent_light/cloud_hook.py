@@ -25,6 +25,9 @@ from pathlib import Path
 HOME = Path.home() / ".agent-light"
 WORDS = ("arbeitet", "wartet", "fertig", "aus")
 REFRESH_S = 1200   # lange Arbeit alle 20 min neu melden, sonst läuft sie an der Lampe ab
+# ntfy lehnt ab (z. B. 429, weil sich viele Cloud-Sitzungen eine IP-Adresse teilen): so lange warten wir
+PAUSES = (30, 60, 120, 300, 600, 900)
+GRACE_S = 20       # so viel Vorsprung hat der Nachholer vor den Hooks
 
 # Eine Karte im Projekt wartet auf dich, auch wenn die Sitzung danach weiterarbeitet oder endet
 CARD, CARD_CLOSED = re.compile(r"^mcp__.+__request_decision$"), re.compile(r"^mcp__.+__close_decision$")
@@ -75,31 +78,92 @@ def step(st: dict, p: dict) -> str | None:
     return None
 
 
-def send(word: str, number: str) -> bool:
+def send(word: str, number: str) -> bool | None:
+    """True = angekommen, False = später nochmal, None = kein Kanal eingerichtet."""
     topic = os.environ.get("AGENT_LIGHT_NTFY_TOPIC", "").strip()
     server = os.environ.get("AGENT_LIGHT_NTFY_SERVER", "https://ntfy.sh").rstrip("/")
     if not re.fullmatch(r"[-_A-Za-z0-9]{16,64}", topic):
-        return False
+        return None
     r = subprocess.run(["curl", "-sf", "-m", "4", "-o", os.devnull, "-H", "Firebase: no",
                         "--data-binary", f"{word} {number}", f"{server}/{topic}"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return r.returncode == 0
 
 
-def report(session: str, change, now: float | None = None, sender=send) -> str | None:
+def state_file(session: str) -> Path:
+    return HOME / (re.sub(r"[^\w-]", "", session)[:64] + ".json")
+
+
+def load(session: str) -> dict:
+    try:
+        return json.loads(state_file(session).read_text())
+    except (OSError, ValueError):
+        return {"nr": secrets.token_hex(4)}   # zufällig, nicht aus der Sitzung ableitbar
+
+
+def save(session: str, st: dict) -> None:
+    path = state_file(session)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(f".{secrets.token_hex(3)}.tmp")   # nie eine halbe Datei: Hooks laufen parallel
+    tmp.write_text(json.dumps(st))
+    tmp.replace(path)
+
+
+def settle(st: dict, word: str, ok: bool | None, now: float) -> None:
+    """Merkt sich, ob die Meldung ankam. Wenn nicht, wird die Pause bis zum nächsten Versuch länger."""
+    if ok:
+        st.update(word=word, at=now)
+        st.pop("next", None)
+        st.pop("fails", None)
+    elif ok is False:
+        st["fails"] = st.get("fails", 0) + 1
+        st["next"] = now + PAUSES[min(st["fails"], len(PAUSES)) - 1]
+
+
+def start_retry(session: str, run: str) -> None:
+    subprocess.Popen([sys.executable, os.path.abspath(__file__), "--retry", session, run], start_new_session=True,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def retry(session: str, run: str, sender=send, sleep=time.sleep, clock=time.time) -> None:
+    """Holt eine abgelehnte Meldung nach, auch wenn die Sitzung wartet und kein Hook mehr kommt.
+    Verschickt wird immer nur der neueste Stand. Nach der letzten Pause ist Schluss."""
+    while True:
+        st = load(session)
+        if st.get("run") != run or "next" not in st:
+            return
+        if (wait := st["next"] - clock()) > 0:
+            sleep(wait)
+            continue
+        word = st["want"]
+        ok = sender(word, st["nr"])
+        st = load(session)      # während des Sendens kann ein Hook weitergeschrieben haben
+        settle(st, word, ok, clock())
+        if ok and st.get("want") != word:
+            st["next"] = clock()
+        save(session, st)
+        if not ok and st.get("fails", 0) > len(PAUSES):
+            return
+
+
+def report(session: str, change, now: float | None = None, sender=send, later=start_retry) -> str | None:
     """Zustand laden, weiterrechnen, bei einer Änderung melden, merken."""
     now = time.time() if now is None else now
-    HOME.mkdir(parents=True, exist_ok=True)
-    path = HOME / (re.sub(r"[^\w-]", "", session)[:64] + ".json")
-    try:
-        st = json.loads(path.read_text())
-    except (OSError, ValueError):
-        st = {"nr": secrets.token_hex(4)}   # zufällig, nicht aus der Sitzung ableitbar
-    word = change(st)
-    sent = None
-    if word and (word != st.get("word") or now - st.get("at", 0) > REFRESH_S) and sender(word, st["nr"]):
-        st["word"], st["at"], sent = word, now, word
-    path.write_text(json.dumps(st))
+    st, sent, run = load(session), None, None
+    if word := change(st):
+        st["want"] = word
+        if word == st.get("word") and now - st.get("at", 0) <= REFRESH_S:
+            st.pop("next", None)      # die Lampe zeigt schon das Richtige
+        elif "next" not in st or now > st["next"] + GRACE_S:
+            ok = sender(word, st["nr"])
+            settle(st, word, ok, now)
+            if ok:
+                sent = word
+            elif ok is False and st["fails"] <= len(PAUSES):
+                st["run"] = run = secrets.token_hex(4)
+    save(session, st)
+    if run:
+        later(session, run)
     return sent
 
 
@@ -127,13 +191,16 @@ def main(argv: list[str]) -> None:
     if argv[:1] == ["--install"]:
         install()
         return
+    if argv[:1] == ["--retry"] and len(argv) == 3:
+        retry(argv[1], argv[2])
+        return
     if argv[:1] == ["--set"] and len(argv) == 2 and argv[1] in WORDS:
         def by_hand(st):
             st["cards"] = 1 if argv[1] == "wartet" else 0   # bleibt, bis du wieder schreibst
             st.pop("word", None)
             return argv[1]
         ok = report(os.environ.get("CLAUDE_CODE_SESSION_ID") or "hand", by_hand)
-        print("gemeldet" if ok else "nicht gemeldet (Kanalname gesetzt? ntfy.sh in den erlaubten Domains?)")
+        print("gemeldet" if ok else "noch nicht gemeldet, kommt später (Kanalname gesetzt? ntfy.sh erlaubt?)")
         return
     if argv:
         sys.exit(__doc__)

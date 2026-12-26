@@ -3,7 +3,7 @@
 <title>Agent Light</title>
 <meta name="description" content="Agent Light: eine Lampe neben dem Monitor, die zeigt, wann dein KI-Agent dich braucht. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der Hochschule Esslingen.">
 <meta name="theme-color" content="#141316">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='#141316'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='#46424E' stroke-width='8'/%3E%3Cpath d='M35.75 12.35A20 20 0 0 1 51.65 28.25' fill='none' stroke='#B57CF2' stroke-width='8' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%23141316'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2346424E' stroke-width='7'/%3E%3Cpath d='M39.54 11.33A22 22 0 1 1 11.08 38.80' fill='none' stroke='%23B57CF2' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M25.62 20.5V43.5H31.78C33.74 43.5 35.33 42.94 36.55 41.82C37.77 40.69 38.38 39.06 38.38 36.9V27.1C38.38 24.92 37.8 23.28 36.63 22.17C35.47 21.06 33.92 20.5 31.98 20.5ZM31.88 39.83H29.68V24.2H31.88C32.68 24.2 33.28 24.51 33.68 25.12C34.08 25.73 34.28 26.62 34.28 27.8V36.43C34.28 37.5 34.08 38.33 33.67 38.93C33.26 39.53 32.66 39.83 31.88 39.83Z' fill='%23F2F1F4'/%3E%3C/svg%3E">
 <meta property="og:title" content="Agent Light · Digital Engineering · DEB">
 <meta property="og:description" content="Die Lampe neben deinem Monitor, die zeigt, wann dein KI-Agent dich braucht. Ein Bausatz aus dem Studiengang Digital Engineering der HS Esslingen.">
 <meta name="twitter:card" content="summary_large_image">
@@ -30,6 +30,7 @@ h3{font-size:19px;margin:0 0 .2em}
 .ring{position:relative;width:min(220px,46vw);aspect-ratio:1;margin:0 auto 22px}
 .ring i{position:absolute;left:50%;top:50%;width:8.5%;aspect-ratio:1;border-radius:50%;background:var(--aus);translate:-50% -50%}
 .ring b{position:absolute;inset:24%;border-radius:50%;opacity:0;transition:opacity .2s}
+.deb{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink)}
 /* Unterzeile wie im Logo (docs/brand/logo) */
 .marke{font:400 14px/1 "D-DIN",Arial,sans-serif;letter-spacing:.22em;color:var(--mut);margin:12px 0 0}
 .claim{font-size:clamp(19px,3.4vw,23px);line-height:1.35;max-width:30ch;margin:14px auto 6px;text-wrap:balance}
@@ -93,7 +94,7 @@ section>p{max-width:64ch}
 </style></head><body><main>
 
 <header class="kopf">
-  <div class="ring" id="ring" aria-hidden="true"><b></b></div>
+  <div class="ring" id="ring" aria-hidden="true"><b></b><svg class="deb" viewBox="0 0 128 128"><path d="M34.73 48.5V79.5H43.04C45.68 79.5 47.82 78.74 49.47 77.23C51.11 75.72 51.94 73.51 51.94 70.6V57.4C51.94 54.46 51.15 52.24 49.58 50.75C48.01 49.25 45.92 48.5 43.31 48.5ZM43.18 74.56H40.21V53.49H43.18C44.25 53.49 45.06 53.9 45.6 54.72C46.14 55.55 46.41 56.75 46.41 58.34V69.98C46.41 71.41 46.13 72.54 45.58 73.34C45.02 74.15 44.22 74.56 43.18 74.56ZM63.01 53.49H71.37V48.5H57.53V79.5H71.37V74.56H63.01V66.2H70.2V61.26H63.01ZM92.55 65.89C92.07 64.72 91.16 63.84 89.81 63.24C91.04 62.67 91.91 61.84 92.42 60.77C92.93 59.69 93.18 58.38 93.18 56.86C93.18 53.95 92.54 51.83 91.25 50.5C89.96 49.17 87.8 48.5 84.78 48.5H76.38V79.5H84.78C87.86 79.5 90.05 78.79 91.34 77.37C92.63 75.94 93.27 73.66 93.27 70.51C93.27 68.6 93.03 67.06 92.55 65.89ZM81.86 53.44H84.2C85.48 53.44 86.38 53.73 86.89 54.3C87.4 54.86 87.66 55.84 87.66 57.22C87.66 58.53 87.4 59.48 86.89 60.07C86.38 60.65 85.48 60.94 84.2 60.94H81.86ZM86.98 73.55C86.47 74.22 85.53 74.56 84.15 74.56H81.86V65.71H84.15C85.44 65.71 86.36 66.05 86.91 66.74C87.47 67.43 87.74 68.55 87.74 70.11C87.74 71.73 87.49 72.87 86.98 73.55Z"/></svg></div>
   <h1>AGENT LIGHT</h1>
   <p class="marke">DIGITAL ENGINEERING · DEB</p>
   <p class="claim">Die Lampe neben deinem Monitor, die zeigt, wann dein KI-Agent dich braucht.</p>

@@ -55,16 +55,63 @@ def test_subagents_only_count_when_they_need_you(monkeypatch, tmp_path):
     assert words(sent) == ["wartet"]
 
 
-def test_failed_send_is_retried(monkeypatch, tmp_path):
+def test_rejected_waiting_is_caught_up_without_another_hook(monkeypatch, tmp_path):
     monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
-    assert cloud_hook.report("s", lambda st: "wartet", sender=lambda w, n: False) is None
-    assert cloud_hook.report("s", lambda st: "wartet", sender=lambda w, n: True) == "wartet"
+    clock, tries, runs = [1000.0], [], []
+
+    def sender(word, nr):
+        tries.append((clock[0], word))
+        return len(tries) > 3                    # ntfy lehnt dreimal ab (429)
+
+    def sleep(s):
+        clock[0] += s
+    assert cloud_hook.report("s", lambda st: "wartet", 1000, sender, lambda *a: runs.append(a)) is None
+    assert len(runs) == 1
+    cloud_hook.retry(*runs[0], sender=sender, sleep=sleep, clock=lambda: clock[0])
+    assert tries == [(1000, "wartet"), (1030, "wartet"), (1090, "wartet"), (1210, "wartet")]
+    assert cloud_hook.load("s")["word"] == "wartet" and "next" not in cloud_hook.load("s")
+
+
+def test_many_hooks_do_not_flood_ntfy_and_newest_state_wins(monkeypatch, tmp_path):
+    monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
+    tries, runs, clock = [], [], [1000.0]
+
+    def no(word, nr):
+        tries.append(word)
+        return False
+    for i in range(20):
+        cloud_hook.report("s", lambda st: "arbeitet", 1000 + i, no, lambda *a: runs.append(a))
+    cloud_hook.report("s", lambda st: "fertig", 1021, no, lambda *a: runs.append(a))
+    assert tries == ["arbeitet"] and len(runs) == 1
+
+    def sleep(s):
+        clock[0] += s
+    sent = []
+    cloud_hook.retry(*runs[0], sender=lambda w, n: sent.append(w) or True, sleep=sleep, clock=lambda: clock[0])
+    assert sent == ["fertig"]
+
+
+def test_retry_gives_up_and_old_runner_stops(monkeypatch, tmp_path):
+    monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
+    tries, runs, clock = [], [], [1000.0]
+
+    def no(word, nr):
+        tries.append(word)
+        return False
+
+    def sleep(s):
+        clock[0] += s
+    cloud_hook.report("s", lambda st: "wartet", 1000, no, lambda *a: runs.append(a))
+    cloud_hook.retry("s", "alter", sender=no, sleep=sleep, clock=lambda: clock[0])
+    assert len(tries) == 1
+    cloud_hook.retry(*runs[0], sender=no, sleep=sleep, clock=lambda: clock[0])
+    assert len(tries) == 1 + len(cloud_hook.PAUSES)
 
 
 def test_no_topic_no_request(monkeypatch):
     monkeypatch.delenv("AGENT_LIGHT_NTFY_TOPIC", raising=False)
     monkeypatch.setattr(cloud_hook.subprocess, "run", lambda *a, **k: 1 / 0)
-    assert cloud_hook.send("wartet", "00000000") is False
+    assert cloud_hook.send("wartet", "00000000") is None
 
 
 def test_install_keeps_foreign_hooks_and_is_repeatable(tmp_path):

@@ -46,8 +46,9 @@ def qr_svg(text: str) -> str:
     import segno
     buf = io.BytesIO()
     # hell auf dunkel lesen viele Handys schlecht: QR klassisch dunkel auf weiß
-    segno.make(text, error="m").save(buf, kind="svg", scale=6, border=3, dark="#141316",
-                                     light="#ffffff", xmldecl=False, svgns=True)
+    # omitsize: nur viewBox, keine feste Breite. Sonst schneidet CSS den Code ab, statt ihn zu skalieren.
+    segno.make(text, error="m").save(buf, kind="svg", border=4, dark="#141316", light="#ffffff",
+                                     xmldecl=False, svgns=True, omitsize=True)
     return buf.getvalue().decode()
 
 
