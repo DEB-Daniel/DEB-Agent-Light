@@ -166,3 +166,10 @@ def test_seite_wird_ausgeliefert():
 
 def test_neues_token_macht_alten_qr_ungueltig():
     assert phone_key("a") != phone_key("b") and len(phone_key("a")) == 24
+
+
+def test_qr_skaliert_mit_der_seite():
+    """Feste width/height im SVG schnitten den Code im Browser ab (nur Eckmuster sichtbar)."""
+    from agent_light.settings_page import qr_svg
+    kopf = qr_svg("http://192.168.1.10:8787/einstellen#k=abc").split(">", 1)[0]
+    assert "viewBox=" in kopf and "width=" not in kopf and "height=" not in kopf
