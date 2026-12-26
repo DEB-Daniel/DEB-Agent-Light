@@ -9,8 +9,7 @@ VER=$(sed -n 's/^#define FW_VERSION "\(.*\)"/\1/p' src/main.cpp)
 mkdir -p "$OUT"
 for led in ring rgb; do
   flags=""; [ "$led" = rgb ] && flags="-DLED_RGB"
-  envs="esp32c3 esp8266"; [ "$led" = ring ] && envs="$envs esp32"  # klassischer ESP32 nur mit 20er-Ring
-  for env in $envs; do
+  for env in esp32 esp32c3 esp8266; do
     pio run -e "$env" -t clean > /dev/null
     PLATFORMIO_BUILD_FLAGS="$flags" pio run -e "$env"
     d="$OUT/$led/$env"; mkdir -p "$d"

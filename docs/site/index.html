@@ -22,7 +22,7 @@ p{margin:.3em 0 .9em}
 .mut{color:var(--mut)}
 code{font:.88em ui-monospace,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
 h1{font:700 clamp(40px,8vw,56px)/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;margin:0}
-h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:48px 4px 14px}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:48px 0 14px;scroll-margin-top:20px}
 h3{font-size:19px;margin:0 0 .2em}
 
 /* Kopf mit Ring */
@@ -34,9 +34,13 @@ h3{font-size:19px;margin:0 0 .2em}
 /* Unterzeile wie im Logo (docs/brand/logo) */
 .marke{font:400 14px/1 "D-DIN",Arial,sans-serif;letter-spacing:.22em;color:var(--mut);margin:12px 0 0}
 .claim{font-size:clamp(19px,3.4vw,23px);line-height:1.35;max-width:30ch;margin:14px auto 6px;text-wrap:balance}
-.unter{color:var(--mut);font-size:15px;margin:0}
-#jetzt{margin:22px auto 0;min-height:3.2em;max-width:36ch}
-#jetzt b{display:block;font-size:19px}#jetzt span{color:var(--mut);font-size:15px}
+.unter{color:var(--mut);font-size:15px;margin:0 auto;max-width:46ch;text-wrap:balance}
+#jetzt{margin:-8px auto 22px;min-height:1.5em;color:var(--mut);font-size:15px}
+/* Lampe im Bild: Clip aus dem Rendering, Text liegt schon im Bild */
+.film{margin:28px 0 0}.film video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:10px;background:#000}
+.film figcaption{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:4px;color:var(--mut);font-size:14px}
+.film button{all:unset;cursor:pointer;color:var(--l2);text-decoration:underline;text-underline-offset:3px;padding:10px 0}.film button:focus-visible{outline:2px solid var(--l2);outline-offset:2px}
+.wozu{margin:14px 0 0}
 
 /* Links als Zeilen, wie auf der NFC-Seite */
 .links{margin-top:28px}
@@ -49,16 +53,16 @@ a.l::after{content:"›";font-size:24px;color:var(--mut)}a.l.pri::after{color:#f
 
 /* Lichtsprache: Zeilen zum Antippen, der Ring oben zeigt das Licht */
 /* kleiner Ring, bleibt beim Scrollen über der Liste stehen */
-.mini{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:10px 6px;background:var(--bg)}
+.mini{position:sticky;top:0;z-index:1;display:flex;align-items:center;gap:12px;padding:10px 0;background:var(--bg)}
 .mini .ring{width:40px;margin:0}.mini .ring i{width:15%}
 .mini b{font-size:16px}
 #licht li.sonder{margin-top:14px;border-top:1px solid var(--line)}
-#licht li.sonder::before{content:"Sonderfall";display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:12px 6px 0}
+#licht li.sonder::before{content:"Sonderfall";display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);padding:12px 0 0}
 #licht{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-#licht button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;width:100%;padding:13px 6px;border-bottom:1px solid var(--line);cursor:pointer}
+#licht button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:4px 14px;align-items:baseline;width:100%;padding:13px 0;border-bottom:1px solid var(--line);cursor:pointer}
 #licht button:focus-visible{outline:2px solid var(--l2);outline-offset:-2px}
 #licht button:hover .n,#licht button[aria-pressed=true] .n{color:#fff}
-#licht button[aria-pressed=true]{background:var(--pan)}
+#licht button[aria-pressed=true]{background:var(--pan);box-shadow:-10px 0 0 var(--pan),10px 0 0 var(--pan)}
 #licht .p{width:12px;height:12px;border-radius:50%;align-self:center}
 #licht .n{font-weight:700}
 #licht .m{grid-column:2/4;color:var(--mut);font-size:15px}
@@ -71,47 +75,54 @@ ol.weg li{counter-increment:s;display:grid;grid-template-columns:52px minmax(0,1
 ol.weg li:first-child{border-top:1px solid var(--line)}
 ol.weg li::before{content:counter(s,decimal-leading-zero);font:700 30px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;color:var(--l2);padding-top:2px}
 ol.weg p{margin:0;color:var(--mut)}
-#h-bau+ol.weg li{padding:11px 0}#h-bau+ol.weg li::before{font-size:24px}
+.film+ol.weg li{padding:11px 0}.film+ol.weg li::before{font-size:24px}
 
 /* Selbst bauen */
 table{border-collapse:collapse;width:100%;font-size:15px;margin-top:18px}
-td{padding:10px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;white-space:nowrap;color:var(--mut)}
+td{padding:10px 0;border-bottom:1px solid var(--line);vertical-align:top}td:last-child{padding-left:16px;text-align:right;white-space:nowrap;color:var(--mut)}
 tr:first-child td{border-top:1px solid var(--line)}
 
 /* Studium */
 .fach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-top:1px solid var(--line);margin:18px 0 26px}
-.fach div{padding:11px 6px;border-bottom:1px solid var(--line);font-size:15px}
+.fach div{padding:11px 12px 11px 0;border-bottom:1px solid var(--line);font-size:15px}
 .fach div:nth-child(odd){color:var(--mut)}
+.fach small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
 .fach .k{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
 
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px}
 @media(max-width:560px){#licht .a{display:none}#licht .m::before{content:attr(data-a) " · "}}
-@media(max-height:700px){.kopf>.ring{width:min(150px,38vw);margin-bottom:14px}#jetzt{margin-top:14px}}
-section>p{max-width:64ch}
-.cmd{margin:8px 0 0;padding:10px 12px;background:var(--pan);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.cmd code{overflow-wrap:normal;white-space:pre}
+@media(max-height:700px){.kopf>.ring{width:min(150px,38vw);margin-bottom:18px}#jetzt{margin-bottom:14px}}
+.cmd{margin:8px 0 10px;padding:10px 12px;background:var(--pan);border:1px solid var(--line);border-radius:10px;overflow-x:auto}.cmd code{overflow-wrap:normal;white-space:pre}
 .stufen{grid-template-columns:8.5em minmax(0,1fr)}.stufen div:nth-child(odd):not(.k){color:var(--ink);font-weight:700}
 .stufen i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--aus);margin-right:3px;vertical-align:1px}.stufen i.an{background:var(--lila)}
 </style></head><body><main>
 
 <header class="kopf">
   <div class="ring" id="ring" aria-hidden="true"><b></b><svg class="deb" viewBox="0 0 128 128"><path d="M34.73 48.5V79.5H43.04C45.68 79.5 47.82 78.74 49.47 77.23C51.11 75.72 51.94 73.51 51.94 70.6V57.4C51.94 54.46 51.15 52.24 49.58 50.75C48.01 49.25 45.92 48.5 43.31 48.5ZM43.18 74.56H40.21V53.49H43.18C44.25 53.49 45.06 53.9 45.6 54.72C46.14 55.55 46.41 56.75 46.41 58.34V69.98C46.41 71.41 46.13 72.54 45.58 73.34C45.02 74.15 44.22 74.56 43.18 74.56ZM63.01 53.49H71.37V48.5H57.53V79.5H71.37V74.56H63.01V66.2H70.2V61.26H63.01ZM92.55 65.89C92.07 64.72 91.16 63.84 89.81 63.24C91.04 62.67 91.91 61.84 92.42 60.77C92.93 59.69 93.18 58.38 93.18 56.86C93.18 53.95 92.54 51.83 91.25 50.5C89.96 49.17 87.8 48.5 84.78 48.5H76.38V79.5H84.78C87.86 79.5 90.05 78.79 91.34 77.37C92.63 75.94 93.27 73.66 93.27 70.51C93.27 68.6 93.03 67.06 92.55 65.89ZM81.86 53.44H84.2C85.48 53.44 86.38 53.73 86.89 54.3C87.4 54.86 87.66 55.84 87.66 57.22C87.66 58.53 87.4 59.48 86.89 60.07C86.38 60.65 85.48 60.94 84.2 60.94H81.86ZM86.98 73.55C86.47 74.22 85.53 74.56 84.15 74.56H81.86V65.71H84.15C85.44 65.71 86.36 66.05 86.91 66.74C87.47 67.43 87.74 68.55 87.74 70.11C87.74 71.73 87.49 72.87 86.98 73.55Z"/></svg></div>
+  <p id="jetzt"></p>
   <h1>AGENT LIGHT</h1>
   <p class="marke">DIGITAL ENGINEERING · DEB</p>
   <p class="claim">Die Lampe neben deinem Monitor, die zeigt, wann dein KI-Agent dich braucht.</p>
-  <p class="unter">KI-Assistenten programmieren heute selbstständig und brauchen dich nur ab und zu. Statt ständig auf den Bildschirm zu schauen, siehst du es am Licht.</p>
-  <p id="jetzt"><b></b><span></span></p>
+  <p class="unter">Gebaut von Studierenden im Studiengang <a href="#h-deb">Digital Engineering (DEB)</a>, Hochschule Esslingen, Campus Göppingen.</p>
 </header>
+
+<figure class="film">
+  <video id="lampe" src="media/lampe.mp4" poster="media/lampe.jpg" width="1280" height="720" muted loop playsinline preload="metadata" aria-label="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></video>
+  <figcaption><span>Aus unseren CAD-Daten gerendert</span><button type="button" id="halt">Abspielen</button></figcaption>
+</figure>
+<p class="wozu">KI-Agenten programmieren heute selbstständig und brauchen dich nur ab und zu. Statt ständig auf den Bildschirm zu schauen, siehst du es am Licht.</p>
 
 <nav class="links" aria-label="Loslegen">
 <a class="l pri" href="simulator/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Live-Demo<small>Lichtsprache im Browser ausprobieren, ohne Installation</small></span></a>
-<a class="l" href="flash/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Firmware flashen<small>ESP per USB-C, im Browser</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Druck, Zusammenbau</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Tests</small></span></a>
 <a class="l" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Lern-Bausatz<small>Ohne Vorwissen, Schritt für Schritt in drei Stufen</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Verkabeln, Flashen</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Tests</small></span></a>
+<a class="l" href="#h-deb"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>Und was hat das mit einem Studium zu tun?<small>Was du hier baust und in welchem Fach es drankommt</small></span></a>
 </nav>
 
 <section aria-labelledby="h-licht">
 <h2 id="h-licht">Lichtsprache</h2>
+<p>Ein <b>Agent</b> ist eine KI, die für dich programmiert, zum Beispiel Claude Code. Ein <b>Build</b> ist der automatische Test deines Codes auf GitHub. Tipp eine Zeile an, der Ring zeigt das Licht.</p>
 <div class="mini" aria-hidden="true"><div class="ring" id="ring2"></div><b id="mini-n"></b></div>
 <ul id="licht"></ul>
 <p class="hinweis">Passiert mehreres gleichzeitig, gewinnt das oberste. Ohne Verbindung zeigt die Lampe nur Weiß. Lila gehört nur dem Agenten. Bewegung heißt „läuft“, ruhiges Licht heißt „Ergebnis“, und jedes Licht hat ein eigenes Muster, damit man es auch mit Rot-Grün-Schwäche erkennt.</p>
@@ -120,27 +131,31 @@ section>p{max-width:64ch}
 <section aria-labelledby="h-weg">
 <h2 id="h-weg">So funktioniert es</h2>
 <ol class="weg">
-<li><div><h3>Die KI meldet sich</h3><p>Claude Code ist ein KI-Assistent, der für dich programmiert. Bei jedem Schritt schickt er eine kurze Nachricht an ein Programm auf deinem PC. So eine automatische Meldung nennt man Hook. Außerdem fragt dein PC regelmäßig bei GitHub nach, ob dein Code alle automatischen Tests besteht (der „Build“).</p></div></li>
+<li><div><h3>Die KI meldet sich</h3><p>Claude Code, Gemini CLI oder Codex CLI schicken bei jedem Schritt eine kurze Nachricht an ein Programm auf deinem PC. So eine automatische Meldung nennt man Hook. Außerdem fragt dein PC regelmäßig bei GitHub nach, ob der Build grün ist.</p></div></li>
 <li><div><h3>Dein PC entscheidet</h3><p>Ein kleines Python-Programm, die Bridge, sammelt alle Meldungen und sucht die wichtigste aus. Geht ein Test schief, erklärt eine KI auf deinem eigenen Rechner (Ollama, kostenlos) in einem Satz, warum.</p></div></li>
-<li><div><h3>Die Lampe leuchtet</h3><p>Im Sockel steckt ein ESP32, ein Mini-Computer für ein paar Euro. Er findet deinen PC im WLAN von selbst und steuert den LED-Ring. Passwörter und alle Entscheidungen bleiben auf dem PC, die Lampe zeigt nur an.</p></div></li>
+<li><div><h3>Die Lampe leuchtet</h3><p>Im Sockel steckt ein ESP32, ein Mini-Computer für ein paar Euro. Er findet deinen PC im WLAN von selbst und steuert den LED-Ring. API-Schlüssel und alle Entscheidungen bleiben auf dem PC. Auf der Lampe liegt nur dein WLAN-Zugang.</p></div></li>
 </ol>
 </section>
 
 <section aria-labelledby="h-lern">
 <h2 id="h-lern">Selbst lernen</h2>
-<p>Noch nie programmiert? Passt. Der Lern-Bausatz nimmt dich an die Hand: kurze Theorie, dann ein Schritt nach dem anderen, bis die Lampe genau das macht, was du willst. Jede Stufe hat dieselben neun Übungen, nur die Hilfe wird weniger.</p>
+<p>Zehn angefangene Projekte auf der Platte? Hier ist eins, das fertig wird. Der Lern-Bausatz geht Schritt für Schritt: kurze Theorie, dann selbst ausprobieren, auch wenn du noch nie programmiert hast. Jede Stufe hat dieselben neun Übungen, nur die Hilfe wird weniger.</p>
 <div class="fach stufen">
 <div class="k">Stufe</div><div class="k">Für wen</div>
 <div><i class="an"></i><i></i><i></i> Einfach</div><div>Noch nie programmiert: Du füllst Lücken, Tipps stehen dabei</div>
 <div><i class="an"></i><i class="an"></i><i></i> Normal</div><div>Ein paar kleine Projekte gemacht: gleiche Lücken, Tipps erst auf Klick</div>
 <div><i class="an"></i><i class="an"></i><i class="an"></i> Schwer</div><div>Du programmierst gern: Du schreibst ganze Funktionen selbst</div>
 </div>
-<p class="mut">Die offene Aufgabe am Ende ist dein eigenes Projekt. Zeig es her: Bring deine Lampe zum Studieninfotag mit oder schick uns den Link zu deinem Repo.</p>
+<p class="mut">Die offene Aufgabe am Ende ist dein eigenes Projekt. Zeig es her: Bring deine Lampe zum Studieninfotag mit oder poste den Link als <a href="https://github.com/DEB-Daniel/Agent-Light/issues">Issue auf GitHub</a>.</p>
 <nav class="links" aria-label="Lern-Bausatz"><a class="l" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Zum Lern-Bausatz<small>Auf GitHub, kostenlos, ohne Anmeldung lesbar</small></span></a></nav>
 </section>
 
 <section aria-labelledby="h-bau">
 <h2 id="h-bau">Selbst bauen</h2>
+<figure class="film" style="margin:0 0 22px">
+  <video src="media/aufbau.mp4" poster="media/aufbau.jpg" width="1280" height="720" controls playsinline preload="none" aria-label="Film: So ist die Lampe gebaut. Sieben Teile, keine Schraube."></video>
+  <figcaption><span>So ist die Lampe gebaut, in 20 Sekunden</span></figcaption>
+</figure>
 <ol class="weg">
 <li><div><a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installieren (holt sich Python selbst), dann das Repo als <a href="https://github.com/DEB-Daniel/Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden und entpacken.</div></li>
 <li><div><b>Windows:</b> <code>start.bat</code> doppelklicken. <b>Linux/macOS:</b> <code>sh start.sh</code>. Der Simulator öffnet sich.</div></li>
@@ -150,35 +165,38 @@ section>p{max-width:64ch}
 </ol>
 <table>
 <tr><td>Nur ausprobieren: Simulator und Notebooks (Übungen mit Code zum Ausführen)</td><td>0 €</td></tr>
-<tr><td>Echte Lampe: ESP32 und LED-Ring, dazu etwas Filament</td><td>ca. 15 bis 30 €</td></tr>
+<tr><td>Echte Lampe: ESP32 und LED-Ring</td><td>ca. 15 bis 30 €</td></tr>
 <tr><td>KI-Fehleranalyse mit Ollama</td><td>0 €</td></tr>
 <tr><td>Claude Code (Gemini CLI geht kostenlos)</td><td>optional</td></tr>
 </table>
+<p class="hinweis">Die Druckdateien fürs Gehäuse kommen, sobald es fertig getestet ist. Bis dahin reicht ein Blatt Papier über dem Ring als Diffusor.</p>
 </section>
 
 <section aria-labelledby="h-deb">
 <h2 id="h-deb">Das ist Digital Engineering</h2>
-<p>Wer Agent Light baut, druckt ein Gehäuse, programmiert eine Firmware, schreibt Tests und bindet eine KI an. Genau diese Mischung ist der Studiengang <b>Digital Engineering (B.Eng.)</b> an der Hochschule Esslingen: Mechatronik, Informatik und Elektrotechnik in einem, mit Vertiefung in Informatik, Robotik oder Medizintechnik.</p>
+<p>Du programmierst gern, willst aber auch, dass am Ende etwas auf dem Tisch steht? Dafür ist <b>Digital Engineering (B.Eng.)</b> an der Hochschule Esslingen da: Informatik, Elektrotechnik und Mechatronik in einem Studium, mit Vertiefung in Informatik, Robotik oder Medizintechnik. Agent Light ist in der Vorlesung NutzerInnenverhalten entstanden. Vieles, was drinsteckt, kommt im Studium dran:</p>
 <div class="fach">
 <div class="k">Im Bausatz</div><div class="k">Im Studium</div>
-<div>ESP32, LED-Ring, Schaltplan</div><div>Elektrotechnik 1 und 2, Elektronik, Technische Informatik</div>
-<div>Bridge in Python, Tests, CI</div><div>Informatik 1 und 2, Produktentwicklung 1</div>
-<div>KI erklärt Build-Fehler</div><div>KI &amp; Data Analytics 1, KI-Systeme</div>
-<div>Gehäuse in CAD, 3D-Druck</div><div>Konstruieren und Entwerfen 1 und 2</div>
-<div>Lichtsprache, Farben, Bedienung</div><div>NutzerInnenverhalten</div>
+<div>20 LEDs, Widerstände, Schaltplan</div><div>Strom und Spannung berechnen, Schaltungen verstehen<small>Elektrotechnik 1 und 2, 1. und 2. Semester</small></div>
+<div>Bridge in Python, Tests, Pull Requests</div><div>Programmieren, testen, mit GitHub im Team arbeiten<small>Informatik 1 und 2, Produktentwicklung 1, ab dem 1. Semester</small></div>
+<div>ESP32 spricht über WLAN mit dem PC</div><div>Geräte vernetzen, Daten austauschen<small>Technische Informatik, 3. Semester</small></div>
+<div>Gehäuse in CAD, 3D-Druck</div><div>Bauteile konstruieren<small>Konstruieren und Entwerfen 1 und 2, 2. und 3. Semester</small></div>
+<div>KI erklärt Build-Fehler, 20 Testfälle</div><div>KI einsetzen, testen und überwachen<small>KI &amp; Data Analytics 1, KI-Systeme, 5. und 6. Semester</small></div>
+<div>Lichtsprache, Farben, Bedienung</div><div>Technik so gestalten, dass Menschen sie verstehen<small>NutzerInnenverhalten, 5. Semester</small></div>
 </div>
-<p>Du willst dein Hobby zum Beruf machen? DEB ist zulassungsfrei, du schreibst dich direkt ein, ohne NC und ohne Auswahlverfahren. Der Bausatz zeigt dir vorher, ob DEB zu dir passt.</p>
-<p class="mut">7 Semester mit Praxissemester, Campus Göppingen in der Region Stuttgart. Einschreibung fürs Wintersemester ab Ende April, die genauen Fristen stehen auf der Studiengangsseite.</p>
+<p>Mathe und Physik gehören auch dazu, das sagen wir lieber gleich. Dafür gibt es im 5. und 6. Semester eigene digitale Projekte und davor ein ganzes Praxissemester.</p>
+<p class="mut">7 Semester, Campus Göppingen in der Region Stuttgart. Kein NC, kein Auswahlverfahren: Du schreibst dich direkt ein, fürs Wintersemester ab Ende April. Die genauen Fristen stehen auf der Studiengangsseite.</p>
 <div class="links">
 <a class="l pri" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>Studiengang DEB<small>Inhalte, Studienmodelle, Einschreibung</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Studieninfotag<small>Campus und Labore ansehen</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/netzwerke/schuelerinnen-und-schueler/schnuppervorlesung"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18V6l8 4 8-4v12M12 10v10"/></svg><span>Schnuppervorlesung<small>Einfach mal reinhören</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg><span>Einschreiben<small>Ohne NC, fürs Wintersemester ab Ende April</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/issues"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Frag uns<small>Zum Bausatz oder zum Studium, auf GitHub (kostenloses Konto)</small></span></a>
+<a class="l" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/studienorientierung/studienberatung"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg><span>Studienberatung<small>Fragen zum Studium, direkt bei der Fakultät</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/issues"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z"/></svg><span>Frag uns<small>Zum Bausatz, auf GitHub (kostenloses Konto)</small></span></a>
 </div>
 </section>
 
-<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · Digital Engineering (B.Eng.) · HS Esslingen, Campus Göppingen<br>Gebaut mit Claude Code · Lizenz MIT</footer>
+<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br>Gebaut mit Claude Code · Lizenz MIT</footer>
 </main>
 <script>{
 /* Lichtsprache wie in bridge/agent_light/states.py, nach Priorität */
@@ -199,14 +217,14 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t0=performance.now(),auto=true,last=0;
 function pick(k,byUser){cur=k;t0=performance.now()-(L[k][2]==='breathe'?L[k][3]/2:0);if(byUser){auto=false;jetzt.setAttribute('aria-live','polite')}miniN.textContent=L[k][4];
  list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
- jetzt.firstChild.textContent=L[k][4];jetzt.lastChild.textContent=L[k][5]}
+ jetzt.textContent=L[k][4]}
 function rgba(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
 function level(s,t,n){const p=(t%s[3])/s[3];
  switch(s[2]){
   case 'breathe':return .12+.88*(.5-.5*Math.cos(2*Math.PI*p));
-  case 'double_flash':return (p<.07||(p>.14&&p<.21))?1:.08;
+  case 'double_flash':return (p<.08||(p>.16&&p<.24))?1:p<.4?.1:.6;
   case 'chase':{const head=p*N,d=(head-n+N)%N;const k=d<5?1-d/5:0;return (s[0]==='agent_working'?.55:1)*(.06+.94*k)}
-  case 'flash_then_dim':return t<500?1:.35;
+  case 'flash_then_dim':return t<2000?1:.35;
   case 'blink':return p<.5?.8:.04;
   default:return .18}}
 /* reduzierte Bewegung: ein stehendes Bild je Zustand */
@@ -218,6 +236,11 @@ function draw(now){const s=L[cur],t=now-t0;let sum=0;
  if(auto&&!reduce&&now-last>4200){last=now;pick((cur+1)%L.length)}
  requestAnimationFrame(draw)}
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.k,true)});
+/* Clip der Lampe: läuft nur, wenn man ihn sieht, und lässt sich anhalten */
+const v=document.getElementById('lampe'),halt=document.getElementById('halt');let will=!reduce;
+const zeig=()=>halt.textContent=v.paused?'Abspielen':'Anhalten';v.addEventListener('play',zeig);v.addEventListener('pause',zeig);
+halt.addEventListener('click',()=>{will=v.paused;will?v.play():v.pause()});
+new IntersectionObserver(e=>{if(e[0].isIntersecting){if(will)v.play().catch(()=>{})}else v.pause()},{threshold:.3}).observe(v);
 pick(0);last=performance.now();requestAnimationFrame(draw);
 }</script>
 </body></html>

@@ -4,6 +4,7 @@
 <meta name="description" content="Firmware für Agent Light direkt im Browser auf den ESP spielen. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
 <meta name="theme-color" content="#141316">
 <meta property="og:title" content="Agent Light · Firmware flashen">
+<meta property="og:description" content="Board per USB-C anstecken, klicken, WLAN eintragen: Agent Light ohne Installation flashen. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
 <meta property="og:image" content="https://deb-daniel.github.io/Agent-Light/logo/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%23141316'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2346424E' stroke-width='7'/%3E%3Cpath d='M39.54 11.33A22 22 0 1 1 11.08 38.80' fill='none' stroke='%23B57CF2' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M25.62 20.5V43.5H31.78C33.74 43.5 35.33 42.94 36.55 41.82C37.77 40.69 38.38 39.06 38.38 36.9V27.1C38.38 24.92 37.8 23.28 36.63 22.17C35.47 21.06 33.92 20.5 31.98 20.5ZM31.88 39.83H29.68V24.2H31.88C32.68 24.2 33.28 24.51 33.68 25.12C34.08 25.73 34.28 26.62 34.28 27.8V36.43C34.28 37.5 34.08 38.33 33.67 38.93C33.26 39.53 32.66 39.83 31.88 39.83Z' fill='%23F2F1F4'/%3E%3C/svg%3E">
@@ -24,7 +25,7 @@ p{margin:.3em 0 .9em}.mut{color:var(--mut)}
 .logo small{display:block;font-size:11px;letter-spacing:.22em;color:var(--mut);margin-top:4px}
 .logo:hover b,.logo:focus-visible b{color:var(--l2)}
 h1{font:700 clamp(36px,7vw,50px)/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;text-transform:uppercase;margin:36px 0 12px}
-h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:48px 4px 14px}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:48px 0 14px}
 .lead{font-size:19px;max-width:40ch}
 .wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .opt{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:10px;background:var(--pan);padding:16px}
@@ -38,7 +39,7 @@ ol.weg li{counter-increment:s;display:grid;grid-template-columns:44px minmax(0,1
 ol.weg li:first-child{border-top:1px solid var(--line)}
 ol.weg li::before{content:counter(s,decimal-leading-zero);font:700 26px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;color:var(--l2);padding-top:2px}
 .licht{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-.licht li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 6px;border-bottom:1px solid var(--line)}
+.licht li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
 .licht .ring{position:relative;width:32px;aspect-ratio:1;align-self:center}.licht .ring i{position:absolute;width:15%;aspect-ratio:1;border-radius:50%;translate:-50% -50%;background:var(--aus)}
 .licht span{color:var(--mut);font-size:15px}
 ul.hilfe{margin:0;padding-left:1.2em}ul.hilfe li{margin-bottom:10px}
@@ -58,7 +59,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
   <esp-web-install-button manifest="manifest-ring.json"><button slot="activate" class="btn">Auf das Board spielen</button>
   <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
   <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
- <div class="opt"><b>Einzelne RGB-LED</b><small>Gemeinsame Kathode, Rot/Grün/Blau an GPIO 3/4/5 oder D6/D7/D5</small>
+ <div class="opt"><b>Einzelne RGB-LED</b><small>Minimal-Variante, längstes Bein an GND. Rot, Grün, Blau an GPIO 25, 26, 27 (ESP32 DevKit), 3, 4, 5 (ESP32-C3) oder D6, D7, D5 (ESP8266).</small>
   <esp-web-install-button manifest="manifest-rgb.json"><button slot="activate" class="btn">Auf das Board spielen</button>
   <span slot="unsupported">Dein Browser kann das nicht. Bitte Chrome oder Edge am Computer nehmen.</span>
   <span slot="not-allowed">Das geht nur über https.</span></esp-web-install-button></div>
@@ -93,6 +94,6 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 const R=[...document.querySelectorAll('.licht .ring')].map(el=>{const d=[];for(let n=0;n<20;n++){const i=document.createElement('i'),a=n/20*2*Math.PI;i.style.left=50+42*Math.sin(a)+'%';i.style.top=50-42*Math.cos(a)+'%';el.append(i);d.push(i)}return [d,el.dataset.c,el.dataset.a]});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
 function hex(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
-function draw(now){const t=now-t0;for(const [d,c,a] of R){let k=a==='blink'?((t%2000)<1000?1:.15):a==='breathe'?.2+.8*(.5-.5*Math.cos(2*Math.PI*(t%3000)/3000)):.35;if(reduce)k=a==='solid'?.35:.9;d.forEach(i=>i.style.background=hex(c,k))}if(!reduce)requestAnimationFrame(draw)}
+function draw(now){const t=now-t0;for(const [d,c,a] of R){let k=a==='blink'?((t%5000)<2500?1:.15):a==='breathe'?.2+.8*(.5-.5*Math.cos(2*Math.PI*(t%3000)/3000)):.35;if(reduce)k=a==='solid'?.35:.9;d.forEach(i=>i.style.background=hex(c,k))}if(!reduce)requestAnimationFrame(draw)}
 requestAnimationFrame(draw)}</script>
 </body></html>

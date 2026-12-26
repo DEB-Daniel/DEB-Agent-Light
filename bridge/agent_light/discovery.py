@@ -6,6 +6,7 @@ gesperrt, dann hilft weiter die feste IP in config.h.
 """
 from __future__ import annotations
 
+import asyncio
 import logging
 import socket
 
@@ -21,6 +22,12 @@ def local_ip() -> str:
             return s.getsockname()[0]
         except OSError:
             return "127.0.0.1"
+
+
+async def wait_for_network(pause_s: float = 3) -> None:
+    """Beim Autostart läuft die Bridge oft schon, bevor das WLAN verbunden ist."""
+    while local_ip().startswith("127."):
+        await asyncio.sleep(pause_s)
 
 
 async def announce(port: int):

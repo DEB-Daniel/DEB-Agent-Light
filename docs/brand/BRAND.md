@@ -60,7 +60,7 @@ Farbe und Muster gehören zusammen, damit man die Zustände auch mit Rot-Grün-S
 
 ## Formensprache
 
-Die [NFC-Seite](../site/nfc/index.html) ist das Vorbild, Projektseite und Flash-Seite folgen ihr.
+Die [NFC-Seite](../site/nfc/index.html) ist das Vorbild, Projektseite, Flash-Seite und Einstellseite folgen ihr. Der Simulator hat dieselben Farben, Zeilen und Knöpfe, darf aber breiter sein, weil Lampe und Zustände nebeneinander stehen.
 
 - Eine Spalte, ruhig, viel Abstand. Breite höchstens 720 px.
 - Abschnittstitel klein: D-DIN Bold, 13 px, VERSALIEN, gesperrt, leiser Text.
@@ -68,7 +68,9 @@ Die [NFC-Seite](../site/nfc/index.html) ist das Vorbild, Projektseite und Flash-
 - Abstand zwischen Abschnitten 48 px. Ausnahme NFC-Seite: dort muss die Farbübersicht am Handy ohne Scrollen passen.
 - Fußzeile überall gleich: Haarlinie, 13 px, „Ein Projekt aus der Vorlesung NutzerInnenverhalten · Digital Engineering (B.Eng.) · HS Esslingen, Campus Göppingen“.
 - Listen und Tabellen mit Haarlinien statt Kästen. Schritte mit großer Nummer in D-DIN Condensed (`01`, `02`).
-- Der LED-Ring (20 Punkte) ist das einzige Bild, das leuchtet. Er zeigt echte Zustände, keine Deko.
+- Leuchten dürfen nur der LED-Ring (20 Punkte) und die Lampe selbst: gezeichnet im Simulator, gerendert als Clip auf Projektseite und README. Beide zeigen echte Zustände, keine Deko.
+- Lampenbilder kommen aus den CAD-Daten und sind als Rendering beschriftet.
+- Schaltpläne: Fläche `--bg`, D-DIN, Leitungen in den Lichtfarben, GND in `--aus`.
 - Keine Kachel-Raster, keine Icon-Kreise, keine Verläufe, keine Emojis auf Seiten.
 
 ## Druck

@@ -12,15 +12,15 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "D-DIN",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:460px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 40px}
-.kopf{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;color:var(--ink);text-decoration:none}
+.kopf{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none}
 .kopf:hover h1,.kopf:focus-visible h1{color:var(--l2)}
 .ring{position:relative;width:40px;aspect-ratio:1;flex:none}
 .ring i{position:absolute;width:11.5%;aspect-ratio:1;border-radius:50%;background:var(--aus);translate:-50% -50%}
 h1{font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;margin:0}
 .marke{font:400 11px/1 "D-DIN",Arial,sans-serif;letter-spacing:.22em;color:var(--mut);margin:4px 0 0}
-h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:32px 4px 10px}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:32px 0 10px}
 /* Vorschau: großer Ring, leuchtet so hell wie eingestellt */
-.vorschau{display:flex;align-items:center;gap:18px;margin-top:22px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
+.vorschau{display:flex;align-items:center;gap:18px;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
 .vorschau .ring{width:84px}.vorschau .ring i{width:12%;transition:background .2s}
 .vorschau b{display:block;font:700 40px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif}
 .vorschau span{display:block;color:var(--mut);font-size:15px;margin-top:4px}
@@ -40,20 +40,21 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 #nachtfelder[hidden]{display:none}
 button{font:inherit;color:var(--ink);background:none;border:1px solid var(--line);border-radius:10px;min-height:48px;width:100%;cursor:pointer}
 button:hover{border-color:var(--lila)}
-#status{min-height:1.45em;color:var(--mut);font-size:15px;margin:12px 4px 0}
-#status.fehler{color:#ff8a8a}
+#status{min-height:1.45em;color:var(--mut);font-size:15px;margin:12px 0 0}
+#status.fehler{color:var(--ink);font-weight:700}
 .qr{display:grid;grid-template-columns:minmax(0,200px) 1fr;gap:16px;align-items:center;padding:16px;border:1px solid var(--line);border-radius:10px;background:var(--pan)}
 .qr svg{width:100%;height:auto;aspect-ratio:1;display:block;border-radius:6px}
 @media (max-width:420px){.qr{grid-template-columns:1fr}.qr svg{max-width:240px;margin:0 auto}}
 .qr p{margin:0 0 6px}.qr small{color:var(--mut);font-size:13px;overflow-wrap:anywhere}
-footer{margin-top:36px;color:var(--mut);font-size:14px;text-align:center}
+footer{margin-top:40px;padding-top:18px;border-top:1px solid var(--line);color:var(--mut);font-size:13px;text-align:center}
 footer a{color:var(--l2)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style></head>
 <body><main>
 <header><a class="kopf" href="/" aria-label="Agent Light, zum Simulator">
  <svg viewBox="0 0 128 128" width="40" height="40" aria-hidden="true"><circle cx="64.00" cy="10.00" r="6.60" fill="#46424E"/><circle cx="80.69" cy="12.64" r="6.60" fill="#B57CF2"/><circle cx="95.74" cy="20.31" r="6.60" fill="#B57CF2"/><circle cx="107.69" cy="32.26" r="6.60" fill="#B57CF2"/><circle cx="115.36" cy="47.31" r="6.60" fill="#B57CF2"/><circle cx="118.00" cy="64.00" r="6.60" fill="#B57CF2"/><circle cx="115.36" cy="80.69" r="6.60" fill="#B57CF2"/><circle cx="107.69" cy="95.74" r="6.60" fill="#B57CF2"/><circle cx="95.74" cy="107.69" r="6.60" fill="#B57CF2"/><circle cx="80.69" cy="115.36" r="6.60" fill="#B57CF2"/><circle cx="64.00" cy="118.00" r="6.60" fill="#B57CF2"/><circle cx="47.31" cy="115.36" r="6.60" fill="#B57CF2"/><circle cx="32.26" cy="107.69" r="6.60" fill="#B57CF2"/><circle cx="20.31" cy="95.74" r="6.60" fill="#B57CF2"/><circle cx="12.64" cy="80.69" r="6.60" fill="#B57CF2"/><circle cx="10.00" cy="64.00" r="6.60" fill="#46424E"/><circle cx="12.64" cy="47.31" r="6.60" fill="#46424E"/><circle cx="20.31" cy="32.26" r="6.60" fill="#46424E"/><circle cx="32.26" cy="20.31" r="6.60" fill="#46424E"/><circle cx="47.31" cy="12.64" r="6.60" fill="#46424E"/><path d="M34.73 48.5V79.5H43.04C45.68 79.5 47.82 78.74 49.47 77.23C51.11 75.72 51.94 73.51 51.94 70.6V57.4C51.94 54.46 51.15 52.24 49.58 50.75C48.01 49.25 45.92 48.5 43.31 48.5ZM43.18 74.56H40.21V53.49H43.18C44.25 53.49 45.06 53.9 45.6 54.72C46.14 55.55 46.41 56.75 46.41 58.34V69.98C46.41 71.41 46.13 72.54 45.58 73.34C45.02 74.15 44.22 74.56 43.18 74.56ZM63.01 53.49H71.37V48.5H57.53V79.5H71.37V74.56H63.01V66.2H70.2V61.26H63.01ZM92.55 65.89C92.07 64.72 91.16 63.84 89.81 63.24C91.04 62.67 91.91 61.84 92.42 60.77C92.93 59.69 93.18 58.38 93.18 56.86C93.18 53.95 92.54 51.83 91.25 50.5C89.96 49.17 87.8 48.5 84.78 48.5H76.38V79.5H84.78C87.86 79.5 90.05 78.79 91.34 77.37C92.63 75.94 93.27 73.66 93.27 70.51C93.27 68.6 93.03 67.06 92.55 65.89ZM81.86 53.44H84.2C85.48 53.44 86.38 53.73 86.89 54.3C87.4 54.86 87.66 55.84 87.66 57.22C87.66 58.53 87.4 59.48 86.89 60.07C86.38 60.65 85.48 60.94 84.2 60.94H81.86ZM86.98 73.55C86.47 74.22 85.53 74.56 84.15 74.56H81.86V65.71H84.15C85.44 65.71 86.36 66.05 86.91 66.74C87.47 67.43 87.74 68.55 87.74 70.11C87.74 71.73 87.49 72.87 86.98 73.55Z" fill="#F2F1F4"/></svg>
- <div><h1>AGENT LIGHT</h1><p class="marke">EINSTELLEN</p></div></a></header>
+ <div><h1>AGENT LIGHT</h1><p class="marke">DIGITAL ENGINEERING · DEB</p></div></a></header>
+<h2 style="margin-top:26px">Lampe einstellen</h2>
 
 <div class="vorschau" aria-live="polite">
  <div class="ring" id="vring" aria-hidden="true"></div>
@@ -93,7 +94,7 @@ footer a{color:var(--l2)}
  <p class="hilfe">Gerade ist die Bridge nur an diesem PC erreichbar, deshalb gibt es keinen QR-Code. Fürs Handy in <code>bridge/.env</code> die Zeile <code>AGENT_LIGHT_HOST=0.0.0.0</code> eintragen und die Bridge neu starten. Dann erscheint hier der QR-Code.</p>
 </section>
 
-<footer><a href="/">Zum Simulator</a> · Ein Bausatz aus <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (DEB)</a>, HS Esslingen</footer>
+<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br><a href="/">Zum Simulator</a></footer>
 </main>
 <script>
 const $=id=>document.getElementById(id);
@@ -142,7 +143,7 @@ $('zurueck').addEventListener('click',()=>{clearTimeout(timer);zeigen({...STANDA
 
 (async()=>{
  try{const d=await antwort(await fetch('/settings',{headers:hdr}));if(d)zeigen(d)}
- catch(e){status('Bridge nicht erreichbar. Läuft sie am PC?',true)}
+ catch(e){$('vwert').textContent='–';$('vtext').textContent='keine Verbindung';status('Bridge nicht erreichbar. Läuft sie am PC?',true)}
  /* QR-Code gibt es nur am PC */
  try{const r=await fetch('/settings/qr');if(r.ok){const q=await r.json();
   if(q.lan){$('qr').innerHTML=q.svg;$('qrbox').hidden=false}else $('nurpc').hidden=false}}catch(e){}

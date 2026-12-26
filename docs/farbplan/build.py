@@ -71,14 +71,14 @@ def ring(state: str) -> str:
 SLIDE = [
     ("Du bist dran", "100 %", [("agent_waiting", "Agent wartet", "Lila, atmet", 0.75),
                                ("ci_failed", "Build kaputt", "Rot, blitzt doppelt", 0.1)]),
-    ("Fertig", "blitzt, dann ruhig", [("agent_done", "Alles gut", "Grün, blitzt einmal", 0.5)]),
+    ("Geschafft", "blitzt, dann ruhig", [("agent_done", "Fertig", "Grün, blitzt einmal", 0.5)]),
     ("Läuft noch", "25 bis 30 %", [("ci_running", "Build läuft", "Gelb, Lauflicht", 0.2),
                                    ("agent_working", "Agent arbeitet", "Lila, Lauflicht", 0.25)]),
-    ("Ruhe", "5 %", [("idle", "Nichts zu tun", "Blau, steht still", 0)]),
+    ("Nichts zu tun", "5 %", [("idle", "Ruhe", "Blau, steht still", 0)]),
 ]
 
 PAGE = """<!doctype html>
-<html lang="de"><head><meta charset="utf-8"><title>Agent Light: Farbplan</title>
+<html lang="de"><head><meta charset="utf-8"><title>Agent Light · Farbplan</title>
 <!-- Gebaut von build.py, nicht von Hand ändern. Im Browser öffnen, F11 für Vollbild. -->
 <style>
 @font-face{font-family:"D-DIN";src:url("../site/fonts/D-DIN.otf");font-weight:400}
@@ -103,7 +103,7 @@ footer{font-size:3rem;color:#a29fae}
 <h1>Je heller, desto wichtiger</h1>
 <main>
 %s</main>
-<footer>Weiß blinkt: Die Lampe hat keine Verbindung.</footer>
+<footer>Weiß blinkt oder atmet: Die Lampe hat keine Verbindung.</footer>
 <script>
 // ?still oder "weniger Bewegung" im System: Standbild mit typischem Moment je Muster
 if(location.search==="?still"||matchMedia("(prefers-reduced-motion:reduce)").matches)
