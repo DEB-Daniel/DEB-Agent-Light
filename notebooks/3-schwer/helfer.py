@@ -26,7 +26,7 @@ from agent_light.states import LOOKS  # noqa: E402
 HG = "#141316"     # Hintergrund wie auf allen Agent-Light-Seiten
 LINIE = "#3a3740"
 TEXT = "#d9d6de"
-LILA = "#8B2BE2"   # gehört dem Agent, sonst niemandem
+LILA = "#8B2BE2"   # gehört dem Agenten, sonst niemandem
 
 
 def _html(code: str) -> bool:

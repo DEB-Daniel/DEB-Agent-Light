@@ -17,7 +17,7 @@
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.45 "D-DIN",Arial,sans-serif;-webkit-font-smoothing:antialiased}
 main{max-width:460px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) 18px 40px}
 /* Kopf: Logo quer, damit die Farben ohne Scrollen sichtbar sind */
-.kopf{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 4px;color:var(--ink);text-decoration:none}
+.kopf{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none}
 .kopf:hover h1,.kopf:focus-visible h1{color:var(--l2)}
 .ring{position:relative;width:40px;aspect-ratio:1;flex:none}
 .ring i{position:absolute;width:11.5%;aspect-ratio:1;border-radius:50%;background:var(--aus);translate:-50% -50%}
@@ -25,14 +25,14 @@ h1{font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04
 .marke{font:400 11px/1 "D-DIN",Arial,sans-serif;letter-spacing:.22em;color:var(--mut);margin:4px 0 0}
 /* Was die Farbe heißt: jede Zeile zeigt das Muster als kleinen Ring */
 #farben{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
-#farben li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:center;padding:6px 4px;border-bottom:1px solid var(--line)}
+#farben li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 14px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
 #farben .ring{width:32px}#farben .ring i{width:15%}
 #farben b{display:block;font-size:16px;line-height:1.2}
 #farben span{display:block;color:var(--mut);font-size:14px;line-height:1.3}
 #farben li.sonder{border-top:1px solid var(--line);margin-top:8px}
-.regel{color:var(--mut);font-size:14px;margin:10px 4px 0}
-.unter{color:var(--mut);font-size:15px;margin:0 4px}
-h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:32px 4px 10px}
+.regel{color:var(--mut);font-size:14px;margin:10px 0 0}
+.unter{color:var(--mut);font-size:15px;margin:0}
+h2{font:700 13px/1 "D-DIN",Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:32px 0 10px}
 header+h2{margin-top:16px}
 a.l{display:flex;align-items:center;gap:14px;min-height:60px;padding:12px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:10px;background:var(--pan);color:var(--ink);text-decoration:none;transition:border-color .15s,transform .15s}
 a.l:active{transform:scale(.985)}a.l:hover{border-color:var(--lila)}a.l:focus-visible{outline:2px solid var(--l2);outline-offset:2px}
@@ -41,7 +41,7 @@ a.l svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-wi
 a.l span{flex:1}a.l small{display:block;color:var(--mut);font-size:14px}a.l.pri small{color:#f3ebff}
 a.l::after{content:"›";font-size:24px;color:var(--mut)}a.l.pri::after{color:#fff}
 .folgen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.folgen a{display:flex;align-items:center;min-height:44px;padding:0 12px 0 4px;color:var(--ink);text-decoration:none}
+.folgen a{display:flex;align-items:center;min-height:44px;padding:0 12px 0 0;color:var(--ink);text-decoration:none}
 .folgen a:hover{color:var(--l2)}.folgen a:focus-visible{outline:2px solid var(--l2);outline-offset:-2px}
 .folgen li+li a::before{content:"·";color:var(--mut);margin-right:12px}
 details{margin-top:28px;border-top:1px solid var(--line);padding-top:14px;color:var(--mut);font-size:15px}
@@ -60,17 +60,17 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 
 <h2>Was die Farbe heißt</h2>
 <ul id="farben"></ul>
-<p class="regel">Passiert mehreres gleichzeitig, zeigt die Lampe das oberste. Agent heißt: ein KI-Assistent wie Claude Code, der für dich programmiert. Build heißt: der automatische Test deines Codes auf GitHub.</p>
+<p class="regel">Passiert mehreres gleichzeitig, zeigt die Lampe das oberste. Agent heißt: eine KI wie Claude Code, die für dich programmiert. Build heißt: der automatische Test deines Codes auf GitHub.</p>
 
 <h2>Deine Lampe</h2>
-<p class="unter" style="margin-bottom:12px">Ein Bausatz aus dem Studiengang Digital Engineering der Hochschule Esslingen, Campus Göppingen.</p>
+<p class="unter" style="margin-bottom:12px">Sie zeigt, wann ein KI-Agent dich braucht. Gebaut von Studierenden im Studiengang Digital Engineering der Hochschule Esslingen, Campus Göppingen.</p>
 <a class="l pri" href="../simulator/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Live-Demo<small>Lichtsprache im Browser ausprobieren</small></span></a>
-<a class="l" href="../flash/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>Firmware flashen<small>ESP per USB-C, direkt im Browser</small></span></a>
-<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Druck, Zusammenbau</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Lern-Bausatz<small>Ohne Vorwissen, in drei Stufen</small></span></a>
+<a class="l" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Verkabeln, Flashen</small></span></a>
 <a class="l" href="https://github.com/DEB-Daniel/Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Notebooks</small></span></a>
 
 <h2>Digital Engineering studieren</h2>
-<a class="l" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>Studiengang DEB<small>Bachelor in Göppingen</small></span></a>
+<a class="l" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>Studiengang DEB<small>Hochschule Esslingen, Campus Göppingen</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg><span>Studieninfotag<small>Campus und Labore ansehen</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/netzwerke/schuelerinnen-und-schueler/schnuppervorlesung"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 18V6l8 4 8-4v12M12 10v10"/></svg><span>Schnuppervorlesung<small>Einfach mal reinhören</small></span></a>
 <a class="l" href="https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12l5 5L20 7"/></svg><span>Einschreiben<small>Ohne NC, fürs Wintersemester ab Ende April</small></span></a>
@@ -90,7 +90,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <p>Passende Tags: NTAG213, NTAG215 oder NTAG216.</p>
 </details>
 
-<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · Digital Engineering (B.Eng.) · HS Esslingen, Campus Göppingen</footer>
+<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen</footer>
 </main>
 <script>
 /* Lichtsprache wie bridge/agent_light/states.py */
@@ -110,7 +110,7 @@ F.forEach((f,k)=>{const li=document.createElement('li');if(k===F.length-1)li.cla
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
 function lvl(f,t,n){const p=(t%f[2])/f[2];switch(f[1]){
  case 'breathe':return .15+.85*(.5-.5*Math.cos(2*Math.PI*p));
- case 'double_flash':return (p<.08||(p>.16&&p<.24))?1:.06;
+ case 'double_flash':return (p<.08||(p>.16&&p<.24))?1:p<.4?.06:.6;
  case 'chase':{const d=(p*N-n+N)%N;return d<5?1-d/5:0}
  case 'flash_then_dim':return p<.25?1:.35;
  case 'blink':return p<.5?1:0;
