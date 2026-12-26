@@ -71,7 +71,7 @@ Warum gerade 350 mA für USB 2.0? Das rechnest du in [Notebook 2](../notebooks/1
 
 ## 5. Firmware aufspielen
 
-**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf das Board spielen“. Keine Installation nötig. Das geht für die Standard-Bausätze. Hast du etwas in `lampe.ini` geändert, nimm den zweiten Weg.
+**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf das Board spielen“. Keine Installation nötig. Es gibt fertige Varianten für Ring oder Band und für die einzelne RGB-LED an den Standard-Pins (die RGB-Variante ist noch nicht auf echter Hardware getestet). Hast du etwas in `lampe.ini` geändert, nimm den zweiten Weg.
 
 **Selbst bauen** (mit deiner `lampe.ini`, und für die Abschlussaufgabe): Im Hauptordner deines Forks einmal
 

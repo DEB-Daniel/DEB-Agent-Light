@@ -1,10 +1,12 @@
 """Autostart, Beenden ohne Fenster und Schutz vor einer zweiten Bridge."""
+import asyncio
 from pathlib import Path
 
+import pytest
 from fastapi.testclient import TestClient
 
 import agent_light.__main__ as entry
-from agent_light import autostart
+from agent_light import autostart, discovery
 from agent_light.server import create_app
 
 
@@ -35,3 +37,41 @@ def test_second_start_only_opens_the_simulator(monkeypatch):
     monkeypatch.setattr(entry.uvicorn, "Server", lambda *a: 1 / 0)
     entry.main()
     assert opened
+
+
+@pytest.fixture
+def windows(monkeypatch, tmp_path):
+    """So tun, als wäre es Windows, ohne wirklich etwas einzurichten."""
+    monkeypatch.setattr(autostart, "WINDOWS", True)
+    monkeypatch.setenv("APPDATA", str(tmp_path))
+    monkeypatch.setattr(autostart, "link_path", lambda appdata: tmp_path / "Agent Light.lnk")
+    monkeypatch.setattr(autostart, "pythonw", lambda exe: tmp_path)
+    (tmp_path / "Agent Light.lnk").write_text("alt")
+    return tmp_path / "Agent Light.lnk"
+
+
+def test_task_replaces_the_old_shortcut(windows, monkeypatch):
+    calls = []
+    monkeypatch.setattr(autostart, "powershell", lambda script, env=None: calls.append(script) or True)
+    autostart.main([])
+    assert calls == [autostart.TASK] and not windows.exists()
+
+
+def test_shortcut_stays_when_the_task_is_refused(windows, monkeypatch):
+    monkeypatch.setattr(autostart, "powershell", lambda script, env=None: script != autostart.TASK)
+    autostart.main([])
+    assert windows.exists()
+
+
+def test_remove_deletes_task_and_shortcut(windows, monkeypatch):
+    calls = []
+    monkeypatch.setattr(autostart, "powershell", lambda script, env=None: calls.append(script) or True)
+    autostart.main(["--remove"])
+    assert calls == [autostart.UNTASK] and not windows.exists()
+
+
+def test_announcement_waits_for_the_network(monkeypatch):
+    ips = iter(["127.0.0.1", "127.0.0.1", "192.168.1.5"])
+    monkeypatch.setattr(discovery, "local_ip", lambda: next(ips))
+    asyncio.run(discovery.wait_for_network(0))
+    assert next(ips, None) is None

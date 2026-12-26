@@ -192,7 +192,15 @@ def create_app(engine: Engine | None = None, token: str | None = None,
         if cloud_topic:
             server = os.environ.get("AGENT_LIGHT_NTFY_SERVER") or "https://ntfy.sh"
             tasks.append(asyncio.create_task(cloud.CloudListener(engine, hub.push, cloud_topic, server).run_forever()))
-        stop_announce = await discovery.announce(announce_port) if announce_port else None
+        stop_announce = None
+
+        async def announce():
+            nonlocal stop_announce
+            await discovery.wait_for_network()
+            stop_announce = await discovery.announce(announce_port)
+
+        if announce_port:   # im Hintergrund, damit Lampe und Seite nicht aufs Netz warten
+            tasks.append(asyncio.create_task(announce()))
         yield
         for t in tasks:
             t.cancel()

@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Agent Light Simulator</title>
+<title>Agent Light · Simulator</title>
+<meta name="description" content="Probier aus, was dein KI-Agent mit Licht sagen würde: Die Demo von Agent Light läuft direkt im Browser. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
+<meta name="theme-color" content="#141316">
 <meta name="color-scheme" content="dark">
+<meta property="og:title" content="Agent Light · Simulator">
+<meta property="og:description" content="Probier aus, was dein KI-Agent mit Licht sagen würde: Die Demo von Agent Light läuft direkt im Browser. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
+<meta property="og:image" content="https://deb-daniel.github.io/Agent-Light/logo/social.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%23141316'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2346424E' stroke-width='7'/%3E%3Cpath d='M39.54 11.33A22 22 0 1 1 11.08 38.80' fill='none' stroke='%23B57CF2' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M25.62 20.5V43.5H31.78C33.74 43.5 35.33 42.94 36.55 41.82C37.77 40.69 38.38 39.06 38.38 36.9V27.1C38.38 24.92 37.8 23.28 36.63 22.17C35.47 21.06 33.92 20.5 31.98 20.5ZM31.88 39.83H29.68V24.2H31.88C32.68 24.2 33.28 24.51 33.68 25.12C34.08 25.73 34.28 26.62 34.28 27.8V36.43C34.28 37.5 34.08 38.33 33.67 38.93C33.26 39.53 32.66 39.83 31.88 39.83Z' fill='%23F2F1F4'/%3E%3C/svg%3E">
 <style>
 /* Gestaltung (Fach NutzerInnenverhalten):
@@ -17,7 +23,7 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0;background:var(--room);color:var(--ink);font:16px/1.55 "D-DIN",Arial,sans-serif}
 
-a{color:var(--ink);text-underline-offset:3px}
+a{color:var(--l2);text-underline-offset:3px}
 code,pre,kbd{font-family:var(--mono)}
 kbd{font-size:12px;padding:0 5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;color:var(--mut)}
 .w{max-width:1180px;margin:0 auto}
@@ -30,16 +36,17 @@ header{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center}
 .logo:hover b,.logo:focus-visible b{color:var(--l2)}
 h1{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 header nav{margin-left:auto;display:flex;gap:18px;font-size:15px}
-#banner{display:none;margin:6px 0 0;color:var(--dim);font-size:14px}
-#pair{display:none;margin-top:14px;padding:10px 14px;border-radius:8px;border:2px solid var(--white);font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
+#banner{display:none;margin:10px 0 0;color:var(--dim);font-size:14px}
+.lead{font-size:19px;line-height:1.4;max-width:62ch;margin:22px 0 0}
+#pair{display:none;margin-top:14px;padding:10px 14px;border-radius:10px;border:2px solid var(--white);font-size:15px;align-items:center;gap:12px;flex-wrap:wrap}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
-.pri{min-height:48px;padding:10px 20px;border:0;border-radius:8px;background:var(--white);color:var(--bg);font-weight:700}
+.pri{min-height:48px;padding:10px 20px;border:0;border-radius:10px;background:var(--lila);color:#fff;font-weight:700}
 /* Einstieg */
 .start{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
 .start p{margin:0;color:var(--mut)}
 #prog{flex-basis:100%;height:3px;background:var(--line);border-radius:2px;overflow:hidden;visibility:hidden}
-#prog i{display:block;height:100%;width:0;background:var(--white)}
+#prog i{display:block;height:100%;width:0;background:var(--l2)}
 /* Bühne: Build | Lampe | Agent */
 .stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:22px}
 .grp.b{order:1}.lampcol{order:2}.grp.a{order:3}
@@ -47,24 +54,26 @@ button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
 .grp p{margin:0 0 12px;font-size:14px;color:var(--mut)}
 .grp .keys{display:grid;gap:8px}
 .grp.b{text-align:right}.grp.b .keys button{flex-direction:row-reverse;text-align:right}
-.keys button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:8px;border:1px solid var(--line);background:var(--pan);text-align:left}
+.keys button{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pan);text-align:left}
 .keys button:hover{border-color:var(--mut)}
 .keys button.down,.keys button:active{transform:translateY(1px);border-color:var(--ink)}
 .keys button.last{border-color:var(--ink)}
 .keys b{width:12px;height:12px;border-radius:50%;flex:none}
 .keys span{flex:1}
 .lampcol{display:grid;justify-items:center;gap:6px}
-.lamp{position:relative;width:min(300px,74vw);aspect-ratio:1}
+.lamp{position:relative;width:min(300px,74vw);aspect-ratio:1;margin:-20px 0 -14px}
 .lamp>*{position:absolute}
 .lamp .pool{left:-25%;right:-25%;top:78%;height:30%;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--glow) 55%,transparent),transparent)}
-.lamp .base{left:13%;right:13%;top:56%;height:34%;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:var(--druck-schwarz)}
-.lamp .bot{left:13%;right:13%;top:84%;height:11%;border-radius:50%;background:var(--druck-schwarz)}
-.lamp .usb{left:46%;width:8%;top:72%;height:6%;border-radius:4px;background:var(--bg);border:1px solid var(--line)}
+.lamp .base{left:13%;right:13%;top:50%;height:33%;clip-path:polygon(2.4% 0,97.6% 0,100% 100%,0 100%);background:var(--druck-schwarz)}
+.lamp .bot{left:13%;right:13%;top:77.5%;height:11%;border-radius:50%;background:var(--druck-schwarz)}
+/* Beschriftung wie gedruckt: AGENT LIGHT vorne, DEB scheint oben durch */
+.lamp .name{left:0;right:0;top:66%;text-align:center;font:700 24px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;color:var(--ink)}
+.lamp .oben{left:0;right:0;top:12%;height:20%;display:grid;place-items:center;font:700 50px/1 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.04em;color:var(--druck-schwarz);opacity:.42;transform:scaleY(.36)}
 /* Diffusor: weißer Zylinder, leuchtet in der Farbe des Rings */
-.lamp .diff{left:14.5%;right:14.5%;top:16%;height:46%;border-radius:0 0 50% 50%/0 0 16% 16%;background:color-mix(in srgb,var(--glow) 78%,var(--mut))}
-.lamp .cap{left:14.5%;right:14.5%;top:6%;height:20%;border-radius:50%;background:color-mix(in srgb,var(--glow) 60%,var(--mut))}
+.lamp .diff{left:14.5%;right:14.5%;top:22%;height:35%;border-radius:0 0 50% 50%/0 0 16% 16%;background:color-mix(in srgb,var(--glow) 78%,var(--mut))}
+.lamp .cap{left:14.5%;right:14.5%;top:12%;height:20%;border-radius:50%;background:color-mix(in srgb,var(--glow) 60%,var(--mut))}
 /* LED-Ring von schräg oben durch die Kappe gesehen: 20 LEDs wie der echte Ring */
-#strip{left:20%;right:20%;top:9.5%;height:14%}
+#strip{left:20%;right:20%;top:15%;height:14%}
 #strip i{position:absolute;width:7%;height:24%;border-radius:50%;transform:translate(-50%,-50%);filter:blur(1.5px)}
 /* Zustand: was heißt das, was tun */
 .read{text-align:center;max-width:36ch;min-height:10.5em} /* feste Höhe: Knöpfe springen nicht */
@@ -84,23 +93,28 @@ button:focus-visible{outline:3px solid var(--white);outline-offset:3px}
 #legend span{color:var(--mut);grid-column:2;font-size:13px}
 /* Verlauf + Hardware */
 .tools{margin-top:30px}
-#log{list-style:none;margin:0;padding:10px 14px;height:168px;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:8px;font:13px/1.6 var(--mono);color:var(--ink)}
+#log{list-style:none;margin:0;padding:10px 14px;height:168px;overflow:auto;background:var(--pan);border:1px solid var(--line);border-radius:10px;font:13px/1.6 var(--mono);color:var(--ink)}
 #log li{display:grid;grid-template-columns:auto 9px minmax(0,1fr);gap:10px;align-items:baseline}
 #log time{color:var(--dim);font-variant-numeric:tabular-nums}#log b{width:9px;height:9px;border-radius:50%;align-self:center}
 #log:empty::before{content:"Noch nichts passiert.";color:var(--dim)}
 .conn{margin-top:10px;font-size:14px;color:var(--dim);display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
-.conn button{min-height:40px;padding:6px 12px;border-radius:8px;border:1px solid var(--line);background:var(--pan);font-size:14px}
+.conn button{min-height:40px;padding:6px 12px;border-radius:10px;border:1px solid var(--line);background:var(--pan);font-size:14px}
 .conn button:hover{border-color:var(--mut)}
-.conn a{color:var(--l2);min-height:40px;display:inline-flex;align-items:center}
+.conn a{min-height:40px;display:inline-flex;align-items:center}.conn a[hidden]{display:none}
 .keyhint{margin-top:22px;font-size:14px;color:var(--dim)}
 /* Studium */
 .deb{padding:44px max(4vw,16px) 52px;background:var(--pan);border-top:1px solid var(--line)}
 .deb .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:start}
 .deb h2{margin:0 0 10px;font:700 clamp(28px,3.6vw,40px)/1.05 "D-DIN Condensed","D-DIN",Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .deb p{margin:0 0 12px;max-width:56ch}
-.deb pre{margin:4px 0 0;padding:18px 20px;border-radius:8px;background:var(--bg);font-size:14px;line-height:1.7;color:var(--ink);overflow-x:auto}
+.deb .mut{color:var(--mut)}
+/* Links als Zeilen wie auf Projektseite und NFC-Seite */
+a.l{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;margin-top:10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);text-decoration:none}
+a.l:hover{border-color:var(--lila)}a.l:focus-visible{outline:2px solid var(--l2);outline-offset:2px}a.l.pri{background:var(--lila);border-color:var(--lila);color:#fff;font-weight:400}
+a.l span{flex:1}a.l small{display:block;color:var(--mut);font-size:14px}a.l.pri small{color:#f3ebff}a.l::after{content:"›";font-size:24px;color:var(--mut)}a.l.pri::after{color:#fff}
+.deb pre{margin:4px 0 0;padding:18px 20px;border-radius:10px;background:var(--bg);font-size:14px;line-height:1.7;color:var(--ink);overflow-x:auto}
 .deb pre b{color:var(--druck-weiss);font-weight:700}.deb pre i{font-style:normal;color:var(--dim)}
-footer{padding:16px max(4vw,16px);font-size:13px;color:var(--dim);background:var(--pan);border-top:1px solid var(--line)}
+footer{padding:18px max(4vw,16px) 28px;text-align:center;font-size:13px;color:var(--dim);background:var(--pan);border-top:1px solid var(--line)}
 @media(max-width:900px){#legend{grid-template-columns:repeat(2,minmax(0,1fr))}.deb .w{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.lampcol{grid-column:1/-1;order:0}.stage{align-items:start}.grp.b{text-align:left}.grp.b .keys button{flex-direction:row;text-align:left}}
 @media(hover:none){.keys kbd,.keyhint{display:none}}
@@ -108,18 +122,17 @@ footer{padding:16px max(4vw,16px);font-size:13px;color:var(--dim);background:var
 <div class="room"><div class="w">
 <header><a class="logo" href="https://deb-daniel.github.io/Agent-Light/" aria-label="Agent Light, zur Projektseite"><svg viewBox="0 0 128 128" width="40" height="40" aria-hidden="true"><circle cx="64.00" cy="10.00" r="6.60" fill="#46424E"/><circle cx="80.69" cy="12.64" r="6.60" fill="#B57CF2"/><circle cx="95.74" cy="20.31" r="6.60" fill="#B57CF2"/><circle cx="107.69" cy="32.26" r="6.60" fill="#B57CF2"/><circle cx="115.36" cy="47.31" r="6.60" fill="#B57CF2"/><circle cx="118.00" cy="64.00" r="6.60" fill="#B57CF2"/><circle cx="115.36" cy="80.69" r="6.60" fill="#B57CF2"/><circle cx="107.69" cy="95.74" r="6.60" fill="#B57CF2"/><circle cx="95.74" cy="107.69" r="6.60" fill="#B57CF2"/><circle cx="80.69" cy="115.36" r="6.60" fill="#B57CF2"/><circle cx="64.00" cy="118.00" r="6.60" fill="#B57CF2"/><circle cx="47.31" cy="115.36" r="6.60" fill="#B57CF2"/><circle cx="32.26" cy="107.69" r="6.60" fill="#B57CF2"/><circle cx="20.31" cy="95.74" r="6.60" fill="#B57CF2"/><circle cx="12.64" cy="80.69" r="6.60" fill="#B57CF2"/><circle cx="10.00" cy="64.00" r="6.60" fill="#46424E"/><circle cx="12.64" cy="47.31" r="6.60" fill="#46424E"/><circle cx="20.31" cy="32.26" r="6.60" fill="#46424E"/><circle cx="32.26" cy="20.31" r="6.60" fill="#46424E"/><circle cx="47.31" cy="12.64" r="6.60" fill="#46424E"/><path d="M34.73 48.5V79.5H43.04C45.68 79.5 47.82 78.74 49.47 77.23C51.11 75.72 51.94 73.51 51.94 70.6V57.4C51.94 54.46 51.15 52.24 49.58 50.75C48.01 49.25 45.92 48.5 43.31 48.5ZM43.18 74.56H40.21V53.49H43.18C44.25 53.49 45.06 53.9 45.6 54.72C46.14 55.55 46.41 56.75 46.41 58.34V69.98C46.41 71.41 46.13 72.54 45.58 73.34C45.02 74.15 44.22 74.56 43.18 74.56ZM63.01 53.49H71.37V48.5H57.53V79.5H71.37V74.56H63.01V66.2H70.2V61.26H63.01ZM92.55 65.89C92.07 64.72 91.16 63.84 89.81 63.24C91.04 62.67 91.91 61.84 92.42 60.77C92.93 59.69 93.18 58.38 93.18 56.86C93.18 53.95 92.54 51.83 91.25 50.5C89.96 49.17 87.8 48.5 84.78 48.5H76.38V79.5H84.78C87.86 79.5 90.05 78.79 91.34 77.37C92.63 75.94 93.27 73.66 93.27 70.51C93.27 68.6 93.03 67.06 92.55 65.89ZM81.86 53.44H84.2C85.48 53.44 86.38 53.73 86.89 54.3C87.4 54.86 87.66 55.84 87.66 57.22C87.66 58.53 87.4 59.48 86.89 60.07C86.38 60.65 85.48 60.94 84.2 60.94H81.86ZM86.98 73.55C86.47 74.22 85.53 74.56 84.15 74.56H81.86V65.71H84.15C85.44 65.71 86.36 66.05 86.91 66.74C87.47 67.43 87.74 68.55 87.74 70.11C87.74 71.73 87.49 72.87 86.98 73.55Z" fill="#F2F1F4"/></svg><span><b>AGENT LIGHT</b><small>DIGITAL ENGINEERING · DEB</small></span></a><h1>Agent Light Simulator</h1>
  <nav><a href="https://github.com/DEB-Daniel/Agent-Light">GitHub</a><a href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md">Bauanleitung</a></nav></header>
-<p id="banner">Läuft ohne Bridge, die Lichtlogik rechnet hier im Browser. Für echte Claude-Code-Sitzungen <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/Agent-Light#schnellstart">Schnellstart</a>.</p>
 <div id="pair" role="status"></div>
-
+<p class="lead">Diese Lampe zeigt, was dein KI-Agent gerade macht und wann er dich braucht. Agent heißt: eine KI, die für dich programmiert. Build heißt: der automatische Test deines Codes auf GitHub.</p>
 <div class="start"><button id="demoBtn" class="pri" aria-keyshortcuts="D">Demo abspielen</button>
- <p>Eine kurze Claude-Code-Sitzung mit kaputtem Build. Oder probier selbst einzelne Zustände aus.</p>
+ <p>Eine kurze Sitzung mit Claude Code, inklusive kaputtem Build. Oder klick selbst auf einen Zustand.</p>
  <div id="prog" aria-hidden="true"><i></i></div></div>
 
 <div class="stage" id="demo">
  <section class="grp a" aria-labelledby="ha"><h2 id="ha">Agent</h2><p>Claude Code</p><div class="keys" id="agentKeys"></div></section>
  <section class="grp b" aria-labelledby="hb"><h2 id="hb">Build</h2><p>GitHub Actions</p><div class="keys" id="buildKeys"></div></section>
  <div class="lampcol">
-  <div class="lamp" aria-hidden="true"><div class="pool"></div><div class="base"></div><div class="bot"></div><div class="usb"></div><div class="diff"></div><div class="cap"></div><div id="strip"></div>
+  <div class="lamp" aria-hidden="true"><div class="pool"></div><div class="base"></div><div class="bot"></div><div class="name">AGENT LIGHT</div><div class="diff"></div><div class="cap"></div><div id="strip"></div><div class="oben">DEB</div>
    </div>
   <div class="read" aria-live="polite"><div id="state"></div><p id="meaning"></p><div id="todo"></div><div id="reason"></div><div id="hidden"></div></div>
  </div>
@@ -131,22 +144,24 @@ footer{padding:16px max(4vw,16px);font-size:13px;color:var(--dim);background:var
  <h2 id="hv">Verlauf</h2><ul id="log" aria-labelledby="hv"></ul>
  <div class="conn"><span>Status: <span id="conn" role="status">verbinde…</span></span><button id="resetBtn" aria-keyshortcuts="0">Licht zurücksetzen</button><button id="soundBtn" aria-pressed="false">Ton aus</button><a id="setLink" href="/einstellen" hidden>Helligkeit &amp; Handy</a></div>
 </div>
+<p id="banner">Hier rechnet dein Browser. Für echte Sitzungen mit Claude Code <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/Agent-Light#schnellstart">Schnellstart</a>.</p>
 <p class="keyhint">Für die Tastatur: <kbd>D</kbd> Demo · <kbd>1</kbd>–<kbd>6</kbd> Zustände · <kbd>0</kbd> zurücksetzen</p>
 </div></div>
 
 <section class="deb" aria-labelledby="debh"><div class="w">
  <div><h2 id="debh">Gebaut im Studium</h2>
-  <p>Agent Light ist ein Bausatz von Studierenden aus <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> an der Hochschule Esslingen, Campus Göppingen.</p>
-  <p>Software, Elektronik und ein gedrucktes Gehäuse in einem Projekt, mit Tests, CI und Code-Review wie im echten Team. Genau diese Mischung ist der Studiengang.</p>
-  <p style="color:var(--mut)">Du hast schon zehn angefangene Projekte auf der Platte? Im Studium wird eins davon fertig.</p></div>
- <pre aria-label="Aufbau des Projekts"><b>agent-light/</b>
+  <p>Agent Light kommt von Studierenden aus dem Studiengang Digital Engineering (B.Eng.) an der Hochschule Esslingen, Campus Göppingen. Software, Elektronik, Konstruktion und KI: Was hier drinsteckt, kommt dort im Studium vor.</p>
+  <p class="mut">Zehn angefangene Projekte auf der Platte? Hier ist eins, das fertig wird.</p>
+  <a class="l pri" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng"><span>Studiengang DEB<small>Inhalte, Studienmodelle, Einschreibung</small></span></a>
+  <a class="l" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><span>Lern-Bausatz<small>Ohne Vorwissen, Schritt für Schritt in drei Stufen</small></span></a></div>
+ <pre aria-label="Aufbau des Projekts"><b>Agent-Light/</b>
 ├── <b>bridge/</b>     <i>Python, Webserver, lokale KI mit Ollama</i>
 ├── <b>firmware/</b>   <i>C++ auf dem ESP32, WLAN, Animationen</i>
 ├── <b>simulator/</b>  <i>diese Seite</i>
 ├── <b>notebooks/</b>  <i>zum Nachbauen und Verstehen</i>
 └── <b>docs/</b>       <i>Bauanleitung, Farbplan, Projektseite</i></pre>
 </div></section>
-<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen · <a href="https://github.com/DEB-Daniel/Agent-Light">Code auf GitHub</a></footer>
+<footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen</footer>
 
 <!-- Lichtsprache und Demo-Geschichte: Kopie aus bridge/agent_light/states.py und demo.py (ein Test prüft den Gleichstand) -->
 <script id="looks" type="application/json">{"agent_waiting": {"priority": 100, "color": "#8B2BE2", "anim": "breathe", "period_ms": 1500, "brightness": 1.0, "ttl_s": 7200, "kind": "agent", "sound": "chirp"}, "ci_failed": {"priority": 90, "color": "#FF1E1E", "anim": "double_flash", "period_ms": 3000, "brightness": 1.0, "ttl_s": 900, "kind": "ci", "sound": "alarm"}, "ci_running": {"priority": 60, "color": "#FFB000", "anim": "chase", "period_ms": 1600, "brightness": 0.3, "ttl_s": 3600, "kind": "ci", "sound": "none"}, "agent_working": {"priority": 50, "color": "#8B2BE2", "anim": "chase", "period_ms": 2000, "brightness": 0.25, "ttl_s": 1800, "kind": "agent", "sound": "none"}, "agent_done": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 8, "kind": "agent", "sound": "none"}, "ci_passed": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 20, "kind": "ci", "sound": "none"}, "idle": {"priority": 0, "color": "#2F6FD6", "anim": "solid", "period_ms": 1000, "brightness": 0.05, "ttl_s": null, "kind": "none", "sound": "none"}, "offline": {"priority": -1, "color": "#FFFFFF", "anim": "blink", "period_ms": 5000, "brightness": 0.3, "ttl_s": null, "kind": "none", "sound": "none"}}</script>
@@ -160,14 +175,14 @@ const NAMES={agent_waiting:'Agent wartet auf dich',ci_failed:'Build kaputt',ci_r
 const HOOKS={UserPromptSubmit:'agent_working',PreToolUse:'agent_working',PostToolUse:'agent_working',PermissionRequest:'agent_waiting',Stop:'agent_done',StopFailure:'agent_waiting',SessionEnd:null};
 // Was heißt das, was tun? (NutzerInnenverhalten: jeder Zustand gibt eine klare Handlung vor)
 const HELP={agent_waiting:['Claude fragt dich etwas, will einen Befehl ausführen oder ist abgebrochen.','Ins Terminal wechseln und antworten'],
- ci_failed:['Ein Test oder der Build ist auf GitHub rot.','Fehler lesen, die KI-Analyse hilft'],
+ ci_failed:['Ein automatischer Test auf GitHub ist rot.','Fehler lesen, die KI-Analyse hilft'],
  ci_running:['GitHub Actions baut und testet deinen Code.','Nichts, weiterarbeiten'],
  agent_working:['Claude arbeitet gerade für dich.','Nichts, Kaffee holen'],
  agent_done:['Claude ist fertig.','Ergebnis ansehen'],
  ci_passed:['Der Build ist durch, alle Tests sind grün.','Nichts, freuen'],
  idle:['Gerade läuft nichts.','Nichts'],
  offline:['Keine Verbindung zur Bridge.','start.sh bzw. start.bat starten']};
-const PATTERN={breathe:'atmet langsam',blink:'blinkt',double_flash:'blitzt doppelt',chase:'läuft im Kreis',flash_then_dim:'blitzt einmal, dann ruhig',solid:'ganz schwach, ruhig'};
+const PATTERN={agent_waiting:'atmet',ci_failed:'blitzt doppelt',agent_done:'blitzt einmal, dann ruhig',ci_running:'Lauflicht',agent_working:'dunkles Lauflicht',idle:'steht still',offline:'blinkt oder atmet'};
 const strip=$('strip'),N=20; // wie der echte Ring (Grove, 20 LEDs)
 
 strip.innerHTML='<i></i>'.repeat(N);
@@ -234,7 +249,7 @@ function draw(){const t=performance.now()-t0,f=frame||OFF;
  requestAnimationFrame(draw)}
 // Lichtsprache: alle Zustände, nach Wichtigkeit
 const ORDER=Object.keys(LOOKS).sort((a,b)=>LOOKS[b].priority-LOOKS[a].priority).filter((s,i,a)=>a.findIndex(x=>NAMES[x]===NAMES[s])===i);
-$('legend').innerHTML=ORDER.map(s=>`<li data-s="${s}"><b></b>${NAMES[s]}<span>${PATTERN[LOOKS[s].anim]||''}</span></li>`).join('');
+$('legend').innerHTML=ORDER.map(s=>`<li data-s="${s}"><b></b>${NAMES[s]}<span>${PATTERN[s]||''}</span></li>`).join('');
 const legendEls=[...$('legend').children];
 const same=s=>ORDER.find(x=>NAMES[x]===NAMES[s]);
 let demoStart=0;const DEMO_MS=STORY.reduce((a,s)=>a+s[0],0)*1000;
