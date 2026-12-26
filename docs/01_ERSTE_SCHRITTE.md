@@ -100,15 +100,16 @@ Beim ersten `git push` öffnet sich ein Fenster zum Anmelden bei GitHub. Danach 
 
 Auf GitHub unter **Actions → Fortschritt** siehst du dann, wie viele Prüfungen grün sind. Was Commit und Push genau sind: [So arbeiten wir](03_SO_ARBEITEN_WIR.md).
 
-## Claude Code verbinden (optional)
+## Dein KI-Tool verbinden (optional)
 
-Hast du [Claude Code](https://claude.com/claude-code), trägt ein Befehl die Hooks ein, und das Licht reagiert ab sofort auf deinen echten Agenten:
+Hast du Claude Code, Codex (ChatGPT) oder Antigravity (Gemini, mit Google-Konto kostenlos)? Dann reagiert das Licht auf deinen echten Agenten:
 
-```bash
-uv run python -m agent_light.install_hooks
-```
+1. KI-Tool installieren und einmal anmelden. Die Befehle für jedes Tool stehen in [Dein KI-Tool verbinden](05_KI_VERBINDEN.md).
+2. `start.bat` doppelklicken und offen lassen (Linux/macOS: `sh start.sh`).
+3. `verbinden.bat` doppelklicken (Linux/macOS: `sh verbinden.sh`). Es findet dein Tool und trägt die Hooks ein.
+4. KI-Tool neu starten. Nur bei Codex: einmal `/hooks` eingeben und die Hooks freigeben.
 
-Für die kostenlose [Gemini CLI](https://github.com/google-gemini/gemini-cli): `--gemini` anhängen. Deine bisherigen Einstellungen bleiben erhalten, eine Sicherung `.bak` wird angelegt. Wie das intern funktioniert, baust du in Notebook 6 selbst nach.
+Deine bisherigen Einstellungen bleiben erhalten, eine Sicherung `.bak` wird angelegt. Wie das intern funktioniert, baust du in Notebook 6 selbst nach.
 
 Hakt etwas? [Probleme und Lösungen](04_PROBLEME.md)
 

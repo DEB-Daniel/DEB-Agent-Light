@@ -65,7 +65,7 @@ Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Muster
 | Notebooks und Simulator | nur deinen PC | 0 € |
 | Echtes Licht | ESP32-Board, LED-Ring, USB-Kabel | ca. 15 bis 30 € |
 | Mit Gehäuse | Zugang zu einem 3D-Drucker | ca. 2 € Filament |
-| Agent wartet auf dich | [Claude Code](https://claude.com/claude-code) (Abo) oder [Gemini CLI](https://github.com/google-gemini/gemini-cli) (kostenlos) | optional |
+| Agent wartet auf dich | [Claude Code](https://claude.com/claude-code) (Abo), [Codex](https://developers.openai.com/codex/cli) (ChatGPT-Abo) oder [Antigravity](https://antigravity.google) (Gemini, kostenlos), [so verbindest du es](docs/05_KI_VERBINDEN.md) | optional |
 
 Genaue Liste mit Links: [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md). Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 

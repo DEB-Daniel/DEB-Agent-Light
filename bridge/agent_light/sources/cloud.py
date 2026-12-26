@@ -3,7 +3,7 @@
 Nachrichten haben genau die Form "<arbeitet|wartet|fertig|aus> <8 Hexziffern>", alles andere wird ignoriert.
 Den Gegenpart in der Cloud macht cloud_hook.py.
 
-    python -m agent_light.sources.cloud    # geheimen Kanal anlegen und Anleitung für die Cloud schreiben
+    python -m agent_light.sources.cloud    # geheimen Kanal, Plugin und Anleitung für die Cloud anlegen
 """
 from __future__ import annotations
 
@@ -13,9 +13,12 @@ import logging
 import re
 import secrets
 import time
+import zipfile
 from pathlib import Path
 
 import httpx
+
+from .. import cloud_hook
 
 log = logging.getLogger("agent_light")
 FORM = re.compile(r"(arbeitet|wartet|fertig|aus) ([0-9a-f]{8})")
@@ -84,7 +87,7 @@ class CloudListener:
 GUIDE = """Agent Light: Cloud-Sitzungen mit der Lampe verbinden
 Diese Datei enthält den geheimen Kanalnamen. Nicht weitergeben, nicht in ein Repo legen.
 
-Auf claude.ai/code die Cloud-Umgebung öffnen, die auch das Projekt nutzt, und eintragen:
+A) Auf claude.ai/code die Cloud-Umgebung öffnen, die auch das Projekt nutzt, und eintragen:
 
 1) Environment variables (Zeile ergänzen):
 AGENT_LIGHT_NTFY_TOPIC={topic}
@@ -93,16 +96,34 @@ AGENT_LIGHT_NTFY_TOPIC={topic}
    eine Zeile ergänzen und den Rest so lassen:
 ntfy.sh
 
-3) Setup script (Zeile unten anhängen):
-{setup}
+Speichern.
 
-Speichern. Es gilt für neue Threads.
-Noch ein Versuch: Ob die Hooks in jeder Cloud-Sitzung laufen, zeigt erst der Test dort.
+B) Auf https://claude.ai/customize/plugins "Add" und dann "Upload plugin" wählen und diese Datei hochladen:
+{plugin}
+
+Beides gilt für neue Threads. Im Plugin steht kein Kanalname. Ohne die Variable aus A) tut es nichts.
 Fragen, die nur im Text stehen (ohne Auswahlkarte), erkennt die Lampe nicht.
-Abschalten: die drei Einträge wieder löschen.
+Abschalten: die Einträge wieder löschen und das Plugin entfernen.
 """
-RAW = "https://raw.githubusercontent.com/DEB-Daniel/Agent-Light/main/bridge/agent_light/cloud_hook.py"
-SETUP = f"curl -fsSL {RAW} -o /tmp/agent_light_hook.py && python3 /tmp/agent_light_hook.py --install || true"
+PLUGIN = {"name": "agent-light-cloud", "version": "1.0.0",
+          "description": "Meldet den Zustand von Claude-Cloud-Sitzungen an die Lampe Agent Light. "
+                         "Ohne die Variable AGENT_LIGHT_NTFY_TOPIC tut es nichts."}
+# Das Plugin lädt auch auf dem eigenen PC. Dort fehlt die Variable, und der Hook endet sofort.
+COMMAND = '[ -z "$AGENT_LIGHT_NTFY_TOPIC" ] || python3 "${CLAUDE_PLUGIN_ROOT}/cloud_hook.py" || true'
+
+
+def build_plugin(folder: Path = BRIDGE) -> Path:
+    """Packt cloud_hook.py als Claude-Code-Plugin. Projekt-Threads laden Hooks weder aus Repos noch vom PC."""
+    hooks = {}
+    for ev, matcher in cloud_hook.EVENTS.items():
+        entry = {"hooks": [{"type": "command", "timeout": 8, "command": COMMAND}]}
+        hooks[ev] = [{"matcher": matcher, **entry} if matcher else entry]
+    path = folder / "agent-light-cloud.zip"
+    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr(".claude-plugin/plugin.json", json.dumps(PLUGIN, indent=2, ensure_ascii=False))
+        z.writestr("hooks/hooks.json", json.dumps({"hooks": hooks}, indent=2))
+        z.writestr("cloud_hook.py", Path(cloud_hook.__file__).read_text(encoding="utf-8"))
+    return path
 
 
 def setup(folder: Path = BRIDGE) -> Path:
@@ -113,7 +134,7 @@ def setup(folder: Path = BRIDGE) -> Path:
     if not found:
         lines = [ln for ln in lines if not ln.strip().startswith("AGENT_LIGHT_NTFY_TOPIC=")]
         env.write_text("\n".join([*lines, f"AGENT_LIGHT_NTFY_TOPIC={topic}"]) + "\n", encoding="utf-8")
-    guide.write_text(GUIDE.format(topic=topic, setup=SETUP), encoding="utf-8")
+    guide.write_text(GUIDE.format(topic=topic, plugin=build_plugin(folder)), encoding="utf-8")
     return guide
 
 

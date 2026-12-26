@@ -1,7 +1,7 @@
 """HTTP/WebSocket-Server der Bridge.
 
 Endpunkte
-  POST /hooks/claude   rohes Claude-Code-Hook-JSON (/hooks/gemini für Gemini CLI, /hooks/codex für Codex CLI)
+  POST /hooks/claude   rohes Claude-Code-Hook-JSON (/hooks/codex, /hooks/antigravity und /hooks/gemini für die anderen)
   POST /events         generisches Event {"source","state","detail"} (z.B. aus Skripten/CI)
   POST /demo           Messe-Demo abspielen
   POST /reset          Licht zurücksetzen (alle Zustände vergessen)
@@ -34,7 +34,7 @@ from .ai.history import History
 from .engine import Engine
 from .pairing import Pairing
 from .settings import Settings
-from .sources import claude_hooks, cloud, codex_hooks, gemini_hooks
+from .sources import antigravity_hooks, claude_hooks, cloud, codex_hooks, gemini_hooks
 from .sources.github_poll import GitHubPoller, Run, fetch_failed_log
 
 log_ = logging.getLogger("agent_light")
@@ -233,9 +233,12 @@ def create_app(engine: Engine | None = None, token: str | None = None,
     @app.post("/hooks/{tool}")
     async def agent_hook(tool: str, payload: dict, request: Request, authorization: str | None = Header(None)):
         check(authorization, request)
-        mapper = {"claude": claude_hooks, "gemini": gemini_hooks, "codex": codex_hooks}.get(tool)
+        mapper = {"claude": claude_hooks, "gemini": gemini_hooks, "codex": codex_hooks,
+                  "antigravity": antigravity_hooks}.get(tool)
         if mapper is None:
             raise HTTPException(404, "unbekannter Agent")
+        if mapper is antigravity_hooks:
+            payload = mapper.normalize(payload)
         state, known = mapper.to_state(payload)
         if known:
             claude_hooks.apply(engine, payload, tool, state, ended)

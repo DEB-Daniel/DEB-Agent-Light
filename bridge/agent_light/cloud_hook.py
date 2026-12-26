@@ -4,9 +4,9 @@
 Verschickt wird nur ein Wort und eine Zufallsnummer, z. B. "wartet 3fa9c1d2".
 Texte, Titel, Projekt- und Dateinamen verlassen die Sitzung nicht.
 
-    python3 cloud_hook.py --install       # Hooks eintragen (macht das Setup-Skript der Cloud-Umgebung)
     python3 cloud_hook.py --set wartet    # von Hand melden: arbeitet | wartet | fertig | aus
 
+Die Hooks trägt das Plugin ein, das sources/cloud.py packt.
 Der geheime Kanalname steht in der Umgebungsvariable AGENT_LIGHT_NTFY_TOPIC. Fehlt sie, passiert nichts.
 Die Datei braucht nur Python und curl, damit sie in der Cloud allein lauffähig ist.
 """
@@ -16,7 +16,6 @@ import json
 import os
 import re
 import secrets
-import shutil
 import subprocess
 import sys
 import time
@@ -27,6 +26,7 @@ WORDS = ("arbeitet", "wartet", "fertig", "aus")
 REFRESH_S = 1200   # lange Arbeit alle 20 min neu melden, sonst läuft sie an der Lampe ab
 # ntfy lehnt ab (z. B. 429, weil sich viele Cloud-Sitzungen eine IP-Adresse teilen): so lange warten wir
 PAUSES = (30, 60, 120, 300, 600, 900)
+CALM_S = 30        # „fertig“ erst nach so viel Ruhe: kurze Züge hintereinander kosten sonst je zwei Meldungen
 GRACE_S = 20       # so viel Vorsprung hat der Nachholer vor den Hooks
 
 # Eine Karte im Projekt wartet auf dich, auch wenn die Sitzung danach weiterarbeitet oder endet
@@ -137,6 +137,8 @@ def retry(session: str, run: str, sender=send, sleep=time.sleep, clock=time.time
             continue
         word = st["want"]
         ok = sender(word, st["nr"])
+        if ok is None:
+            return
         st = load(session)      # während des Sendens kann ein Hook weitergeschrieben haben
         settle(st, word, ok, clock())
         if ok and st.get("want") != word:
@@ -151,10 +153,15 @@ def report(session: str, change, now: float | None = None, sender=send, later=st
     now = time.time() if now is None else now
     st, sent, run = load(session), None, None
     if word := change(st):
+        calm = "next" in st and not st.get("fails")   # „fertig“ wartet noch auf Ruhe
+        if calm and word == "aus":
+            word = "fertig"           # die Sitzung endet gleich, also jetzt melden. An der Lampe erlischt es von selbst
         st["want"] = word
         if word == st.get("word") and now - st.get("at", 0) <= REFRESH_S:
             st.pop("next", None)      # die Lampe zeigt schon das Richtige
-        elif "next" not in st or now > st["next"] + GRACE_S:
+        elif word == "fertig" and "next" not in st:
+            st.update(next=now + CALM_S, run=(run := secrets.token_hex(4)))
+        elif "next" not in st or calm or now > st["next"] + GRACE_S:
             ok = sender(word, st["nr"])
             settle(st, word, ok, now)
             if ok:
@@ -167,30 +174,7 @@ def report(session: str, change, now: float | None = None, sender=send, later=st
     return sent
 
 
-def install(home: Path | None = None) -> None:
-    """Hooks ergänzen. Was die Cloud-Umgebung selbst schon eingetragen hat, bleibt stehen."""
-    home = home or Path.home()
-    target = home / ".agent-light" / "cloud_hook.py"
-    target.parent.mkdir(parents=True, exist_ok=True)
-    if Path(__file__).resolve() != target.resolve():
-        shutil.copyfile(__file__, target)
-    path = home / ".claude" / "settings.json"
-    text = path.read_text(encoding="utf-8") if path.exists() else ""
-    s = json.loads(text) if text.strip() else {}
-    hooks = s.setdefault("hooks", {})
-    for ev, matcher in EVENTS.items():
-        groups = [g for g in hooks.get(ev, []) if "cloud_hook.py" not in json.dumps(g)]
-        entry = {"hooks": [{"type": "command", "timeout": 8, "command": f'python3 "{target.as_posix()}" || true'}]}
-        hooks[ev] = groups + [{"matcher": matcher, **entry} if matcher else entry]
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(s, indent=2) + "\n", encoding="utf-8")
-    print(f"Agent Light: {len(EVENTS)} Hooks eingetragen in {path}")
-
-
 def main(argv: list[str]) -> None:
-    if argv[:1] == ["--install"]:
-        install()
-        return
     if argv[:1] == ["--retry"] and len(argv) == 3:
         retry(argv[1], argv[2])
         return
