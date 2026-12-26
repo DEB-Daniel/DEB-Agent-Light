@@ -106,3 +106,23 @@ def test_rule_used_when_model_unreachable():
 
     a = asyncio.run(analyze(Down(), "ModuleNotFoundError: No module named 'x'"))
     assert a.category == "dependency" and "nicht erreichbar" in a.root_cause
+
+
+def test_gemini_fragt_aktuelles_modell_ohne_temperature(monkeypatch):
+    import httpx
+
+    from agent_light.ai.providers import Gemini
+
+    gesendet = {}
+
+    def antwort(request):
+        gesendet["url"], gesendet["body"] = str(request.url), json.loads(request.content)
+        return httpx.Response(200, json={"candidates": [{"content": {"parts": [{"text": GOOD}]}}]})
+
+    echt = httpx.AsyncClient
+    monkeypatch.setattr(httpx, "AsyncClient", lambda **k: echt(transport=httpx.MockTransport(antwort), **k))
+    monkeypatch.setenv("GEMINI_API_KEY", "test")
+    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    assert asyncio.run(Gemini().complete("s", "p", {})) == GOOD
+    assert "/models/gemini-3.5-flash-lite:generateContent" in gesendet["url"]
+    assert gesendet["body"]["generationConfig"] == {"responseMimeType": "application/json"}

@@ -6,18 +6,18 @@ Agent Light sieht aus wie die Lampe selbst: schwarzer Sockel, weißer Diffusor, 
 
 ![Logo](logo/logo-dunkel.svg)
 
-Das Zeichen ist der LED-Ring der Lampe: 20 Punkte, vier davon leuchten lila wie das Lauflicht, wenn der Agent arbeitet. Daneben die Wortmarke AGENT LIGHT in D-DIN Condensed Bold und darunter immer **DIGITAL ENGINEERING · DEB**, damit überall klar ist, woher der Bausatz kommt.
+Das Zeichen ist der Blick von oben auf die Lampe: ein Ring aus 20 LEDs, 14 davon leuchten lila und laufen im Kreis, in der Mitte steht **DEB** in D-DIN Condensed Bold. Es bleiben immer 20 Punkte, weil der echte Ring 20 LEDs hat. Daneben die Wortmarke AGENT LIGHT in D-DIN Condensed Bold und darunter immer **DIGITAL ENGINEERING · DEB**, damit überall klar ist, woher der Bausatz kommt.
 
 | Datei | Wofür |
 | --- | --- |
 | [`logo-dunkel.svg`](logo/logo-dunkel.svg), [`logo-hell.svg`](logo/logo-hell.svg) | Logo quer, für dunklen bzw. hellen Grund (Seiten, README, Folien) |
 | [`logo-dunkel.png`](logo/logo-dunkel.png), [`logo-hell.png`](logo/logo-hell.png) | dasselbe als Bild für PowerPoint und Videos |
-| [`zeichen-dunkel.svg`](logo/zeichen-dunkel.svg), [`zeichen-hell.svg`](logo/zeichen-hell.svg) | nur der Ring, z. B. als Profilbild oder Sticker |
-| Logo hoch (nur Projektseite, als HTML) | Großer bewegter Ring, darunter AGENT LIGHT und DIGITAL ENGINEERING · DEB. Alle anderen Seiten (NFC, Flash, Simulator) haben das Logo quer als Kopf: Ring 40 px, Wortmarke 24 px, Unterzeile 11 px, verlinkt zur Projektseite. |
-| [`favicon.svg`](logo/favicon.svg) | Tab-Symbol der Seiten (vereinfacht, damit es auch in 16 px erkennbar ist) |
+| [`zeichen-dunkel.svg`](logo/zeichen-dunkel.svg), [`zeichen-hell.svg`](logo/zeichen-hell.svg) | nur der Ring mit DEB, z. B. als Profilbild oder Sticker |
+| Logo hoch (nur Projektseite, als HTML) | Großer bewegter Ring mit DEB in der Mitte, darunter AGENT LIGHT und DIGITAL ENGINEERING · DEB. Alle anderen Seiten (NFC, Flash, Simulator) haben das Logo quer als Kopf: Ring 40 px, Wortmarke 24 px, Unterzeile 11 px, verlinkt zur Projektseite. |
+| [`favicon.svg`](logo/favicon.svg) | Tab-Symbol der Seiten (vereinfacht: Ring mit D, damit es auch in 16 px erkennbar ist) |
 | [`social.png`](logo/social.png) | Vorschaubild für GitHub (Settings → Social preview) und Links |
 
-Regeln: flach, ohne Verlauf und Schatten, höchstens zwei Farben. Einfarbig geht auch (alle Punkte weiß oder schwarz). Auf den Seiten darf der Ring sich bewegen und echte Zustände zeigen, im Logo steht er still. Das Logo kommt nicht vorne auf die Lampe. Die Schrift ist in den SVGs schon in Pfade umgewandelt, sie sehen also auch ohne installierte D-DIN richtig aus.
+Regeln: flach, ohne Verlauf und Schatten, Lila nur für die Lichter, DEB weiß auf Dunkel und schwarz auf Hell. Einfarbig geht auch (alle Punkte weiß oder schwarz). Auf den Seiten darf der Ring sich bewegen und echte Zustände zeigen, im Logo steht er still. Das Logo kommt nicht vorne auf die Lampe. Die Schrift ist in den SVGs schon in Pfade umgewandelt, sie sehen also auch ohne installierte D-DIN richtig aus.
 
 ## Grundsatz
 
