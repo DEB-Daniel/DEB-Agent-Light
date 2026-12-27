@@ -48,8 +48,8 @@ Die Farben kommen aus [`bridge/agent_light/states.py`](../../bridge/agent_light/
 
 | Zustand | Farbe | Muster |
 | --- | --- | --- |
-| Agent wartet auf dich | Lila `#8B2BE2` | atmet |
-| Build kaputt | Rot `#FF1E1E` | doppelt blitzen |
+| Agent wartet auf dich | Lila `#8B2BE2` | blitzt zweimal, dann Pause |
+| Build kaputt | Rot `#FF1E1E` | blinkt gleichmäßig |
 | Fertig / Build grün | Grün `#00E676` | einmal blitzen, dann ruhig |
 | Build läuft | Gelb `#FFB000` | Lauflicht |
 | Agent arbeitet | Lila `#8B2BE2` | Lauflicht, gedimmt |
@@ -66,6 +66,8 @@ Die [NFC-Seite](../site/nfc/index.html) ist das Vorbild, Projektseite, Flash-Sei
 - Abschnittstitel klein: D-DIN Bold, 13 px, VERSALIEN, gesperrt, leiser Text.
 - Links als Zeilen: Fläche `--pan`, Haarlinie `--line`, Pfeil `›` rechts, Radius 10 px. Der wichtigste Link eines Abschnitts darf lila gefüllt sein (Ausnahme von „Lila nur für den Agenten“, weil Knöpfe sonst nicht auffallen).
 - Abstand zwischen Abschnitten 48 px. Ausnahme NFC-Seite: dort muss die Farbübersicht am Handy ohne Scrollen passen.
+- Große Titel (D-DIN Condensed Bold, 38 px, VERSALIEN) auf der NFC-Seite für die Abschnitte unter der Farbübersicht. Je Abschnitt ein lila Knopf, die übrigen Links als Zeilen mit Haarlinie.
+- Social Media: Markenzeichen groß und einfarbig in `--ink`, nie in den Markenfarben. Zuerst das Konto des Studiengangs (@hse_digital_engineering), danach die Hochschule. Nur Konten verlinken, die auch hs-esslingen.de verlinkt.
 - Fußzeile überall gleich: Haarlinie, 13 px, „Ein Projekt aus der Vorlesung NutzerInnenverhalten · Digital Engineering (B.Eng.) · HS Esslingen, Campus Göppingen“.
 - Listen und Tabellen mit Haarlinien statt Kästen. Schritte mit großer Nummer in D-DIN Condensed (`01`, `02`).
 - Leuchten dürfen nur der LED-Ring (20 Punkte) und die Lampe selbst: gezeichnet im Simulator, gerendert als Clip auf Projektseite und README. Beide zeigen echte Zustände, keine Deko.

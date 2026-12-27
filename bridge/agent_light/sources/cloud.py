@@ -105,7 +105,7 @@ Beides gilt für neue Threads. Im Plugin steht kein Kanalname. Ohne die Variable
 Fragen, die nur im Text stehen (ohne Auswahlkarte), erkennt die Lampe nicht.
 Abschalten: die Einträge wieder löschen und das Plugin entfernen.
 """
-PLUGIN = {"name": "agent-light-cloud", "version": "1.0.0",
+PLUGIN = {"name": "agent-light-cloud", "version": "1.1.0",
           "description": "Meldet den Zustand von Claude-Cloud-Sitzungen an die Lampe Agent Light. "
                          "Ohne die Variable AGENT_LIGHT_NTFY_TOPIC tut es nichts."}
 # Das Plugin lädt auch auf dem eigenen PC. Dort fehlt die Variable, und der Hook endet sofort.

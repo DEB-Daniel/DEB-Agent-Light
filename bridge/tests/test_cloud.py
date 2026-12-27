@@ -1,10 +1,12 @@
 """Cloud-Sitzungen: der Hook in der Cloud, die Nachricht über ntfy und der Empfang in der Bridge."""
 import asyncio
 import json
+import re
 import time
 import zipfile
 
 import httpx
+import pytest
 
 from agent_light import cloud_hook
 from agent_light.engine import Engine
@@ -56,6 +58,26 @@ def test_open_card_keeps_waiting_until_you_write(monkeypatch, tmp_path):
     assert words(sent) == ["arbeitet", "fertig"]
 
 
+@pytest.mark.parametrize("tool", ["ask_decision", "request_decision"])
+def test_every_card_tool_waits_until_your_answer(monkeypatch, tmp_path, tool):
+    card = f"mcp__x__{tool}"
+    assert re.fullmatch(cloud_hook.EVENTS["PreToolUse"], card)   # sonst ruft Claude den Hook gar nicht auf
+    sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt="los"), ev("PreToolUse", tool_name=card),
+               ev("PostToolUse", tool_name=card), ev("Stop"),
+               ev("UserPromptSubmit", prompt="<project_claude_message><relay><note>Zwischenstand</note>"),
+               ev("UserPromptSubmit", prompt="<task-notification>fertig</task-notification>"), ev("Stop"))
+    assert words(sent) == ["arbeitet", "wartet"]
+    answer = '<coordinator-relay><relay from="coordinator"><cited id="c1" author="user" name="D">so lassen</cited>'
+    sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt=answer), ev("Stop"))
+    assert words(sent) == ["arbeitet", "fertig"]
+
+
+def test_withdrawn_card_stops_waiting(monkeypatch, tmp_path):
+    sent = run(monkeypatch, tmp_path, ev("PreToolUse", tool_name="mcp__x__ask_decision"),
+               ev("PreToolUse", tool_name="mcp__x__close_decision"))
+    assert words(sent) == ["wartet", "arbeitet"]
+
+
 def test_short_turns_in_a_row_send_one_done(monkeypatch, tmp_path):
     turn = ev("UserPromptSubmit", prompt="los"), ev("Stop")
     assert words(run(monkeypatch, tmp_path, *turn * 10)) == ["arbeitet", "fertig"]
@@ -86,7 +108,7 @@ def test_rejected_waiting_is_caught_up_without_another_hook(monkeypatch, tmp_pat
     assert cloud_hook.report("s", lambda st: "wartet", 1000, sender, lambda *a: runs.append(a)) is None
     assert len(runs) == 1
     cloud_hook.retry(*runs[0], sender=sender, sleep=sleep, clock=lambda: clock[0])
-    assert tries == [(1000, "wartet"), (1030, "wartet"), (1090, "wartet"), (1210, "wartet")]
+    assert tries == [(1000, "wartet"), (1003, "wartet"), (1008, "wartet"), (1018, "wartet")]
     assert cloud_hook.load("s")["word"] == "wartet" and "next" not in cloud_hook.load("s")
 
 
@@ -107,6 +129,16 @@ def test_many_hooks_do_not_flood_ntfy_and_newest_state_wins(monkeypatch, tmp_pat
     sent = []
     cloud_hook.retry(*runs[0], sender=lambda w, n: sent.append(w) or True, sleep=sleep, clock=lambda: clock[0])
     assert sent == ["fertig"]
+
+
+def test_waiting_overtakes_a_rejected_report(monkeypatch, tmp_path):
+    monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
+    for i in range(8):   # „arbeitet“ wird immer wieder abgelehnt, die Pause ist schon lang
+        cloud_hook.settle(st := cloud_hook.load("s"), "arbeitet", False, 1000 + i)
+        cloud_hook.save("s", {**st, "want": "arbeitet", "run": "alt"})
+    sent = []
+    cloud_hook.report("s", lambda st: "wartet", 1010, lambda w, n: sent.append(w) or True, lambda *a: None)
+    assert sent == ["wartet"] and "fails" not in cloud_hook.load("s")
 
 
 def test_retry_gives_up_and_old_runner_stops(monkeypatch, tmp_path):
