@@ -15,6 +15,18 @@ Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://
 
 **[Simulator im Browser](https://deb-daniel.github.io/Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Fertige Lösung](https://github.com/DEB-Daniel/Agent-Light)**
 
+## Das brauchst du
+
+Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für die echte Lampe kommt Folgendes dazu. Die vollständige Liste mit Kauflinks steht in [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md).
+
+| | Was | Gut zu wissen |
+|---|---|---|
+| **Hardware** | Ein Board (ESP32 30-Pin empfohlen, ESP32-C3 oder ESP8266 gehen auch), ein Licht (Grove-LED-Ring mit 20 LEDs, LED-Band oder eine einzelne RGB-LED), USB-C-Kabel, das Daten überträgt | ca. 15 bis 30 €. Löten musst du nur beim ESP8266 |
+| **Software** | PC mit Windows, Linux oder macOS, [uv](https://docs.astral.sh/uv/getting-started/installation/), Chrome oder Edge zum Flashen im Browser | Optional: ein KI-Agent wie [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) oder [Antigravity](https://antigravity.google) ([so verbindest du ihn](docs/05_KI_VERBINDEN.md)) und [Ollama](https://ollama.com) für die lokale KI |
+| **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
+
+Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse, und drei KI-Tools zur Auswahl. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
+
 ## Loslegen
 
 1. Oben rechts auf **Fork** klicken. Jetzt hast du deine eigene Kopie.
@@ -57,17 +69,6 @@ Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kann
 Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Musterlösungen liegen im Branch [`loesungen`](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen), erst selbst probieren.
 
 **Fortschritt:** Jedes Mal, wenn du in deinen Fork pushst, rechnet GitHub aus, wie viele Prüfungen schon grün sind (Tab **Actions → Fortschritt**). Lokal geht das mit `uv run python werkzeug/fortschritt.py notebooks/1-einfach` (oder deine Stufe).
-
-## Was du brauchst
-
-| Ziel | Hardware | Kosten |
-|---|---|---|
-| Notebooks und Simulator | nur deinen PC | 0 € |
-| Echtes Licht | ESP32-Board, LED-Ring, USB-Kabel | ca. 15 bis 30 € |
-| Mit Gehäuse | Zugang zu einem 3D-Drucker | ca. 2 € Filament |
-| Agent wartet auf dich | [Claude Code](https://claude.com/claude-code) (Abo), [Codex](https://developers.openai.com/codex/cli) (ChatGPT-Abo) oder [Antigravity](https://antigravity.google) (Gemini, kostenlos), [so verbindest du es](docs/05_KI_VERBINDEN.md) | optional |
-
-Genaue Liste mit Links: [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md). Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
 ## Lichtsprache
 
