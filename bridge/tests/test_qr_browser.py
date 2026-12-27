@@ -35,13 +35,16 @@ def bridge(monkeypatch_module):
         port = s.getsockname()[1]
     app = create_app(Engine(), token=TOKEN, tick_s=0, provider=None, repos=[], settings=Settings())
     server = uvicorn.Server(uvicorn.Config(app, host="127.0.0.1", port=port, log_level="warning"))
-    threading.Thread(target=server.run, daemon=True).start()
+    thread = threading.Thread(target=server.run, daemon=True)
+    thread.start()
     for _ in range(50):
         if server.started:
             break
         time.sleep(0.1)
     yield port
     server.should_exit = True
+    thread.join(10)   # sonst beendet sich Python, während uvloop noch läuft: Absturz (Code 139)
+    assert not thread.is_alive()
 
 
 @pytest.fixture(scope="module")

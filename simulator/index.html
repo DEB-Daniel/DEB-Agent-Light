@@ -144,7 +144,7 @@ footer{padding:18px max(4vw,16px) 28px;text-align:center;font-size:13px;color:va
  <h2 id="hv">Verlauf</h2><ul id="log" aria-labelledby="hv"></ul>
  <div class="conn"><span>Status: <span id="conn" role="status">verbinde…</span></span><button id="resetBtn" aria-keyshortcuts="0">Licht zurücksetzen</button><button id="soundBtn" aria-pressed="false">Ton aus</button><a id="setLink" href="/einstellen" hidden>Helligkeit &amp; Handy</a></div>
 </div>
-<p id="banner">Hier rechnet dein Browser. Für echte Sitzungen mit Claude Code <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/Agent-Light#schnellstart">Schnellstart</a>.</p>
+<p id="banner">Hier rechnet dein Browser. Für echte Sitzungen mit deinem KI-Tool <code>start.sh</code> bzw. <code>start.bat</code> starten, siehe <a href="https://github.com/DEB-Daniel/Agent-Light#schnellstart">Schnellstart</a>.</p>
 <p class="keyhint">Für die Tastatur: <kbd>D</kbd> Demo · <kbd>1</kbd>–<kbd>6</kbd> Zustände · <kbd>0</kbd> zurücksetzen</p>
 </div></div>
 
@@ -164,7 +164,7 @@ footer{padding:18px max(4vw,16px) 28px;text-align:center;font-size:13px;color:va
 <footer>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen</footer>
 
 <!-- Lichtsprache und Demo-Geschichte: Kopie aus bridge/agent_light/states.py und demo.py (ein Test prüft den Gleichstand) -->
-<script id="looks" type="application/json">{"agent_waiting": {"priority": 100, "color": "#8B2BE2", "anim": "breathe", "period_ms": 1500, "brightness": 1.0, "ttl_s": 7200, "kind": "agent", "sound": "chirp"}, "ci_failed": {"priority": 90, "color": "#FF1E1E", "anim": "double_flash", "period_ms": 3000, "brightness": 1.0, "ttl_s": 900, "kind": "ci", "sound": "alarm"}, "ci_running": {"priority": 60, "color": "#FFB000", "anim": "chase", "period_ms": 1600, "brightness": 0.3, "ttl_s": 3600, "kind": "ci", "sound": "none"}, "agent_working": {"priority": 50, "color": "#8B2BE2", "anim": "chase", "period_ms": 2000, "brightness": 0.25, "ttl_s": 1800, "kind": "agent", "sound": "none"}, "agent_done": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 8, "kind": "agent", "sound": "none"}, "ci_passed": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 20, "kind": "ci", "sound": "none"}, "idle": {"priority": 0, "color": "#2F6FD6", "anim": "solid", "period_ms": 1000, "brightness": 0.05, "ttl_s": null, "kind": "none", "sound": "none"}, "offline": {"priority": -1, "color": "#FFFFFF", "anim": "blink", "period_ms": 5000, "brightness": 0.3, "ttl_s": null, "kind": "none", "sound": "none"}}</script>
+<script id="looks" type="application/json">{"agent_waiting": {"priority": 100, "color": "#8B2BE2", "anim": "double_flash", "period_ms": 1500, "brightness": 1.0, "ttl_s": 7200, "kind": "agent", "sound": "chirp"}, "ci_failed": {"priority": 90, "color": "#FF1E1E", "anim": "blink", "period_ms": 1000, "brightness": 1.0, "ttl_s": 900, "kind": "ci", "sound": "alarm"}, "ci_running": {"priority": 60, "color": "#FFB000", "anim": "chase", "period_ms": 1600, "brightness": 0.3, "ttl_s": 3600, "kind": "ci", "sound": "none"}, "agent_working": {"priority": 50, "color": "#8B2BE2", "anim": "chase", "period_ms": 2000, "brightness": 0.25, "ttl_s": 1800, "kind": "agent", "sound": "none"}, "agent_done": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 8, "kind": "agent", "sound": "none"}, "ci_passed": {"priority": 70, "color": "#00E676", "anim": "flash_then_dim", "period_ms": 2000, "brightness": 1.0, "ttl_s": 20, "kind": "ci", "sound": "none"}, "idle": {"priority": 0, "color": "#2F6FD6", "anim": "solid", "period_ms": 1000, "brightness": 0.05, "ttl_s": null, "kind": "none", "sound": "none"}, "offline": {"priority": -1, "color": "#FFFFFF", "anim": "blink", "period_ms": 5000, "brightness": 0.3, "ttl_s": null, "kind": "none", "sound": "none"}}</script>
 <script id="story" type="application/json">[[3, "agent:demo", "agent_working", "Claude schreibt einen Test"], [5, "agent:demo", "agent_waiting", "Claude möchte `pytest` ausführen. Erlauben?"], [2, "agent:demo", "agent_working", "Claude pusht den Branch"], [4, "ci:demo/agent-light", "ci_running", "GitHub Actions läuft"], [6, "ci:demo/agent-light", "ci_failed", "KI: test_add erwartet 4, bekommt 3. Fehler in add()."], [0, "agent:demo", "idle", ""], [4, "ci:demo/agent-light", "ci_running", "Fix gepusht, GitHub Actions läuft erneut"], [3, "ci:demo/agent-light", "ci_passed", "Alle Tests grün"], [3, "agent:demo", "agent_done", "Fertig, Ergebnis ansehen"]]</script>
 <script>{
 const $=id=>document.getElementById(id);
@@ -182,7 +182,7 @@ const HELP={agent_waiting:['Claude fragt dich etwas, will einen Befehl ausführe
  ci_passed:['Der Build ist durch, alle Tests sind grün.','Nichts, freuen'],
  idle:['Gerade läuft nichts.','Nichts'],
  offline:['Keine Verbindung zur Bridge.','start.sh bzw. start.bat starten']};
-const PATTERN={agent_waiting:'atmet',ci_failed:'blitzt doppelt',agent_done:'blitzt einmal, dann ruhig',ci_running:'Lauflicht',agent_working:'dunkles Lauflicht',idle:'steht still',offline:'blinkt oder atmet'};
+const PATTERN={agent_waiting:'blitzt zweimal, dann Pause',ci_failed:'blinkt gleichmäßig',agent_done:'blitzt einmal, dann ruhig',ci_running:'Lauflicht',agent_working:'dunkles Lauflicht',idle:'steht still',offline:'blinkt oder atmet'};
 const strip=$('strip'),N=20; // wie der echte Ring (Grove, 20 LEDs)
 
 strip.innerHTML='<i></i>'.repeat(N);
@@ -227,7 +227,7 @@ const since={};
 function level(Ls,t,key,i=0,n=1){const p=(t%Ls.period_ms)/Ls.period_ms;
  switch(Ls.anim){case'breathe':return .15+.85*(.5-.5*Math.cos(2*Math.PI*p));
   case'blink':return p<.5?1:.15;
-  case'double_flash':return(p<.08||(p>.16&&p<.24))?1:(p<.4?.1:.6);
+  case'double_flash':return p<.1||(p>=.2&&p<.3)?1:.03;
   case'chase':{if(n===1)return .6+.4*Math.sin(2*Math.PI*p);const pos=p*n,d=Math.min(Math.abs(i-pos),n-Math.abs(i-pos));return Math.max(.15,1-d/2)}
   case'flash_then_dim':{const k=key+':'+Ls.state;if(!(k in since)){for(const x in since)if(x.startsWith(key+':'))delete since[x];since[k]=t}return(t-since[k])<Ls.period_ms?1:.3}
   default:return 1}}

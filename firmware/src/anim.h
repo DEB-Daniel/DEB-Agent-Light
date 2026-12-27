@@ -29,7 +29,7 @@ inline float level(const Light& L, uint32_t t, int i = 0, int n = 1) {
   switch (L.anim) {
     case BREATHE: return 0.15f + 0.85f * (0.5f - 0.5f * cosf(2 * PI * p));
     case BLINK: return p < 0.5f ? 1.f : 0.15f;
-    case DOUBLE_FLASH: return (p < 0.08f || (p > 0.16f && p < 0.24f)) ? 1.f : (p < 0.4f ? 0.1f : 0.6f);
+    case DOUBLE_FLASH: return (p < 0.1f || (p >= 0.2f && p < 0.3f)) ? 1.f : 0.03f;
     case CHASE: {
       if (n == 1) return 0.6f + 0.4f * sinf(2 * PI * p);
       float pos = p * n, d = fabsf(i - pos);

@@ -66,7 +66,7 @@ server = MCPServer("agent-light", instructions=(
     "wenn du wirklich eine Entscheidung oder Information vom Menschen brauchst."))
 
 
-@server.tool(description="Ruft den Menschen: LED atmet lila, bis er reagiert. Mit kurzem Grund.")
+@server.tool(description="Ruft den Menschen: LED blitzt lila, bis er reagiert. Mit kurzem Grund.")
 def request_attention(reason: str) -> str:
     return set_status("waiting", reason)
 
