@@ -24,25 +24,31 @@ from pathlib import Path
 HOME = Path.home() / ".agent-light"
 WORDS = ("arbeitet", "wartet", "fertig", "aus")
 REFRESH_S = 1200   # lange Arbeit alle 20 min neu melden, sonst läuft sie an der Lampe ab
-# ntfy lehnt ab (z. B. 429, weil sich viele Cloud-Sitzungen eine IP-Adresse teilen): so lange warten wir
-PAUSES = (30, 60, 120, 300, 600, 900)
+# ntfy lehnt ab (429): Das Tageslimit gilt pro IP-Adresse, und die teilen sich viele Cloud-Sitzungen.
+# Die Adresse wechselt, darum klappt es oft schon beim nächsten Versuch. So lange warten wir jeweils:
+PAUSES = (3, 5, 10, 20, 30, 60, 120, 300, 600, 900)
 CALM_S = 30        # „fertig“ erst nach so viel Ruhe: kurze Züge hintereinander kosten sonst je zwei Meldungen
 GRACE_S = 20       # so viel Vorsprung hat der Nachholer vor den Hooks
 
 # Eine Karte im Projekt wartet auf dich, auch wenn die Sitzung danach weiterarbeitet oder endet
-CARD, CARD_CLOSED = re.compile(r"^mcp__.+__request_decision$"), re.compile(r"^mcp__.+__close_decision$")
+# (das Werkzeug heißt je nach Version anders)
+CARD = re.compile(r"^mcp__.+__(ask|request)_decision$")
+CARD_CLOSED = re.compile(r"^mcp__.+__(close|withdraw)_decision$")
 ASKING = {"AskUserQuestion", "ExitPlanMode"}
 WAITING_NOTES = {"permission_prompt", "elicitation_dialog", "elicitation_url_dialog", "agent_needs_input"}
-EVENTS = {"UserPromptSubmit": "", "PreToolUse": "AskUserQuestion|ExitPlanMode|mcp__.*__(request|close)_decision",
+EVENTS = {"UserPromptSubmit": "",
+          "PreToolUse": "AskUserQuestion|ExitPlanMode|mcp__.*__(ask|request|close|withdraw)_decision",
           "PostToolUse": "", "PermissionRequest": "", "Notification": "", "Elicitation": "",
           "ElicitationResult": "", "Stop": "", "StopFailure": "", "SessionEnd": ""}
 
 
+AUTOMATIC = ("<wake", "<coordinator-relay", "<project_claude_message", "<task-notification")
+YOURS = re.compile(r'trust="principal"|<cited\b[^>]*\bauthor="user"')   # direkt oder vom Koordinator weitergereicht
+
+
 def from_you(prompt: str) -> bool:
     """In Projekten wecken auch andere Ereignisse die Sitzung. Nur deine Nachricht beantwortet eine offene Karte."""
-    if "<wake" in prompt or "<coordinator-relay" in prompt:
-        return 'trust="principal"' in prompt
-    return True
+    return not any(a in prompt for a in AUTOMATIC) or bool(YOURS.search(prompt))
 
 
 def step(st: dict, p: dict) -> str | None:
@@ -156,9 +162,13 @@ def report(session: str, change, now: float | None = None, sender=send, later=st
         calm = "next" in st and not st.get("fails")   # „fertig“ wartet noch auf Ruhe
         if calm and word == "aus":
             word = "fertig"           # die Sitzung endet gleich, also jetzt melden. An der Lampe erlischt es von selbst
+        if word == "wartet" != st.get("want"):   # überholt eine abgelehnte unwichtigere Meldung
+            st.pop("next", None)
+            st.pop("fails", None)
         st["want"] = word
         if word == st.get("word") and now - st.get("at", 0) <= REFRESH_S:
             st.pop("next", None)      # die Lampe zeigt schon das Richtige
+            st.pop("fails", None)
         elif word == "fertig" and "next" not in st:
             st.update(next=now + CALM_S, run=(run := secrets.token_hex(4)))
         elif "next" not in st or calm or now > st["next"] + GRACE_S:

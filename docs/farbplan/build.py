@@ -27,7 +27,7 @@ def level(anim: str, p: float, i: int) -> float:
     if anim == "blink":
         return 1.0 if p < 0.5 else 0.15
     if anim == "double_flash":
-        return 1.0 if p < 0.08 or 0.16 < p < 0.24 else (0.1 if p < 0.4 else 0.6)
+        return 1.0 if p < 0.1 or 0.2 <= p < 0.3 else 0.03
     if anim == "chase":
         d = abs(i - p * LEDS)
         return max(0.15, 1 - min(d, LEDS - d) / 2)
@@ -69,8 +69,8 @@ def ring(state: str) -> str:
 
 # Gruppe, Helligkeit, [(Zustand, Name, Farbe und Muster, Zeitpunkt fürs Standbild in s)]
 SLIDE = [
-    ("Du bist dran", "100 %", [("agent_waiting", "Agent wartet", "Lila, atmet", 0.75),
-                               ("ci_failed", "Build kaputt", "Rot, blitzt doppelt", 0.1)]),
+    ("Du bist dran", "100 %", [("agent_waiting", "Agent wartet", "Lila, blitzt zweimal", 0.05),
+                               ("ci_failed", "Build kaputt", "Rot, blinkt", 0.1)]),
     ("Geschafft", "blitzt, dann ruhig", [("agent_done", "Fertig", "Grün, blitzt einmal", 0.5)]),
     ("Läuft noch", "25 bis 30 %", [("ci_running", "Build läuft", "Gelb, Lauflicht", 0.2),
                                    ("agent_working", "Agent arbeitet", "Lila, Lauflicht", 0.25)]),

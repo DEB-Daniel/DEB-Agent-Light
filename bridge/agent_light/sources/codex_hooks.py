@@ -4,7 +4,7 @@ Codex kennt (Stand 25.12.2026) wie Gemini nur Befehls-Hooks: Es startet ein Prog
 und gibt ihm das Ereignis als JSON auf stdin. Dafür nutzen wir dasselbe Relay wie bei
 Gemini (gemini_relay.py), es leitet an POST /hooks/codex weiter. Die Felder heißen wie
 bei Claude (hook_event_name, session_id, cwd), auch die meisten Ereignisse. Darum gilt
-dieselbe Lichtsprache: arbeitet = Lila läuft, fragt = Lila atmet, fertig = Grün.
+dieselbe Lichtsprache: arbeitet = Lila läuft, fragt = Lila blitzt zweimal, fertig = Grün.
 Doku: https://developers.openai.com/codex/hooks
 """
 from __future__ import annotations

@@ -136,8 +136,8 @@ static void onWsEvent(WStype_t type, uint8_t* payload, size_t len) {
 #endif
 struct DemoLook { const char* name; Anim anim; uint16_t period; float brightness; };
 static const DemoLook DEMO[] = {
-  {"agent_waiting", BREATHE, 1500, 1.0f},
-  {"ci_failed", DOUBLE_FLASH, 3000, 1.0f},
+  {"agent_waiting", DOUBLE_FLASH, 1500, 1.0f},
+  {"ci_failed", BLINK, 1000, 1.0f},
   {"ci_running", CHASE, 1600, 0.3f},
   {"agent_working", CHASE, 2000, 0.25f},
   {"agent_done", FLASH_THEN_DIM, 2000, 1.0f},
