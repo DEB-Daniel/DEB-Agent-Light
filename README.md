@@ -44,19 +44,19 @@ Kein Git? Dann **Code → Download ZIP**. Mehr Hilfe, auch für VS Code und Wind
 
 ## Der Lernpfad
 
-| | Notebook | Darum geht es | Im Studium (DEB) |
-|---|---|---|---|
-| 0 | [Start: Dein Bausatz](notebooks/1-einfach/00_start.ipynb) | Wie die Notebooks funktionieren, Teile auswählen | |
-| 1 | [Die Lichtsprache](notebooks/1-einfach/01_lichtsprache.ipynb) | Welcher Zustand gewinnt? Farben als Zahlen, eigener Zustand | Informatik 1 · NutzerInnenverhalten |
-| 2 | [Strom und LED](notebooks/1-einfach/02_strom_und_led.ipynb) | Photonen, Vorwiderstand, reicht USB für 20 LEDs? | Elektrotechnik 1 · Elektronik |
-| 3 | [Die Datenleitung](notebooks/1-einfach/03_datenleitung.ipynb) | 24 Bit pro LED, Impulse in Mikrosekunden | Elektronik · Technische Informatik |
-| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik |
-| 5 | [Licht in Bewegung](notebooks/1-einfach/05_animation.ipynb) | Atmen als Schwingung, eigener Herzschlag | Physik |
-| 6 | [Woher weiß das Licht, was Claude tut?](notebooks/1-einfach/06_hooks.ipynb) | Hooks, JSON, HTTP, Zustandsautomat | Technische Informatik |
-| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics 1 · KI-Systeme |
-| 8 | [Dein Projekt](notebooks/1-einfach/08_dein_projekt.ipynb) | Die Abschlussaufgabe: mehrere Agenten, ein Licht. Der letzte Teil ist offen. | Digitales Projekt A/B |
+| | Notebook | Darum geht es | Im Studium (DEB) | ca. Zeit |
+|---|---|---|---|---|
+| 0 | [Start: Dein Bausatz](notebooks/1-einfach/00_start.ipynb) | Wie die Notebooks funktionieren, Python-Crashkurs, Teile auswählen | NutzerInnenverhalten | 25 min |
+| 1 | [Die Lichtsprache](notebooks/1-einfach/01_lichtsprache.ipynb) | Welcher Zustand gewinnt? Farben als Zahlen, eigener Zustand | Informatik 1 · NutzerInnenverhalten | 25 min |
+| 2 | [Strom und LED](notebooks/1-einfach/02_strom_und_led.ipynb) | Photonen, Vorwiderstand, reicht USB für 20 LEDs? | Elektrotechnik 1 · Elektronik | 30 min |
+| 3 | [Die Datenleitung](notebooks/1-einfach/03_datenleitung.ipynb) | 24 Bit pro LED, Impulse in Mikrosekunden | Elektronik · Technische Informatik | 30 min |
+| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik | 30 min |
+| 5 | [Licht in Bewegung](notebooks/1-einfach/05_animation.ipynb) | Atmen als Schwingung, eigener Herzschlag | Physik | 25 min |
+| 6 | [Woher weiß das Licht, was Claude tut?](notebooks/1-einfach/06_hooks.ipynb) | Hooks, JSON, HTTP, Zustandsautomat | Technische Informatik | 30 min |
+| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics 1 · KI-Systeme | 45 min |
+| 8 | [Dein Projekt](notebooks/1-einfach/08_dein_projekt.ipynb) | Die Abschlussaufgabe: mehrere Agenten, ein Licht. Der letzte Teil ist offen. | Produktentwicklung 1 · Digitales Projekt A/B | 1 bis 2 Nachmittage |
 
-Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kannst also springen. Für das Projekt in Notebook 8 rechne mit ein bis zwei Nachmittagen.
+Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kannst also springen. Die Zeiten pro Notebook sind grob geschätzt, in Stufe 1 brauchst du eher länger. Für Notebook 8 rechne mit ein bis zwei Nachmittagen: erst der feste Teil (ca. 2 bis 3 Stunden), dann dein eigener, offener Teil. Dazu kommen einmal ca. 15 Minuten zum Einrichten und, wenn du die echte Lampe baust, ein Abend für Verkabeln und Flashen.
 
 ### Drei Stufen, du wählst
 
