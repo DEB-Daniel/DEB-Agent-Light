@@ -1,6 +1,6 @@
 # Dein KI-Tool verbinden
 
-Optional. Damit reagiert das Licht auf deinen echten Agenten statt nur auf den Simulator. Übernommen aus der [Bauanleitung](https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md) der fertigen Lösung.
+Optional. Damit reagiert das Licht auf deinen echten Agenten statt nur auf den Simulator.
 
 Dein KI-Tool kann bei jedem Schritt eine kleine Nachricht an die Bridge schicken (*Hooks*). Du musst dafür nichts programmieren: Ein Doppelklick trägt alles ein.
 
@@ -30,7 +30,7 @@ Das solltest du sehen, auf der Lampe und im Simulator auf http://localhost:8787:
 
 Alle Farben stehen im [Farbplan](FARBPLAN.md). Mehrere Tools gleichzeitig sind kein Problem, jede Sitzung zählt für sich.
 
-Deine bisherigen Einstellungen bleiben erhalten, vorher wird eine Sicherung `.bak` angelegt. Läuft Agent Light nicht, arbeitet dein KI-Tool normal weiter. Es zählen nur Sitzungen auf diesem PC. Für Claude in der Cloud gibt es einen Umweg, siehe [Cloud-Sitzungen](https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/CLOUD.md).
+Deine bisherigen Einstellungen bleiben erhalten, vorher wird eine Sicherung `.bak` angelegt. Läuft Agent Light nicht, arbeitet dein KI-Tool normal weiter. Es zählen nur Sitzungen auf diesem PC. Für Claude in der Cloud gibt es einen Umweg, siehe [Cloud-Sitzungen](CLOUD.md).
 
 ## Claude (Claude Code)
 
