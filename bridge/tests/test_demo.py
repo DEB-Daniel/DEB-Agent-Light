@@ -20,7 +20,7 @@ def test_play_drives_engine():
     async def push():
         seen.append(e.frame()["light"]["state"])
 
-    asyncio.run(demo.play(e.set, push, speed=1000))
+    asyncio.run(demo.play(e.set, push, speed=100))   # schneller wäre zu fein für die Windows-Uhr (15 ms)
     assert seen[1] == "agent_waiting"
     assert "ci_failed" in seen and seen[-1] == "agent_done"
 
@@ -32,7 +32,7 @@ def test_every_visible_step_is_on_top():
     async def push():
         seen.append(e.frame()["light"]["state"])
 
-    asyncio.run(demo.play(e.set, push, speed=1000))
+    asyncio.run(demo.play(e.set, push, speed=100))   # schneller wäre zu fein für die Windows-Uhr (15 ms)
     for (wait, _src, state, _text), shown in zip(demo.STORY, seen, strict=True):
         if wait:
             assert shown == state

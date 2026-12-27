@@ -201,8 +201,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <script>{
 /* Lichtsprache wie in bridge/agent_light/states.py, nach Priorität */
 const L=[
- ['agent_waiting','#8B2BE2','breathe',1500,'Agent wartet auf dich','Die KI fragt etwas oder will eine Freigabe.','atmet'],
- ['ci_failed','#FF1E1E','double_flash',3000,'Build kaputt','Ein Test auf GitHub ist rot. Die KI sagt dir, warum.','blitzt doppelt'],
+ ['agent_waiting','#8B2BE2','double_flash',1500,'Agent wartet auf dich','Die KI fragt etwas oder will eine Freigabe.','blitzt zweimal, dann Pause'],
+ ['ci_failed','#FF1E1E','blink',1000,'Build kaputt','Ein Test auf GitHub ist rot. Die KI sagt dir, warum.','blinkt gleichmäßig'],
  ['agent_done','#00E676','flash_then_dim',2000,'Fertig','Die KI ist durch oder der Build ist grün.','blitzt einmal, dann ruhig'],
  ['ci_running','#FFB000','chase',1600,'Build läuft','GitHub Actions testet deinen Code.','Lauflicht'],
  ['agent_working','#8B2BE2','chase',2000,'Agent arbeitet','Die KI ist beschäftigt, du kannst weg.','dunkles Lauflicht'],
@@ -215,17 +215,16 @@ const list=document.getElementById('licht'),jetzt=document.getElementById('jetzt
 list.innerHTML=L.map((s,k)=>`<li${s[0]==='offline'?' class="sonder"':''}><button type="button" data-k="${k}" aria-pressed="false"><span class="p" style="background:${s[1]}"></span><span class="n">${s[4]}</span><span class="a">${s[6]}</span><span class="m" data-a="${s[6]}">${s[5]}</span></button></li>`).join('');
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let cur=0,t0=performance.now(),auto=true,last=0;
-function pick(k,byUser){cur=k;t0=performance.now()-(L[k][2]==='breathe'?L[k][3]/2:0);if(byUser){auto=false;jetzt.setAttribute('aria-live','polite')}miniN.textContent=L[k][4];
+function pick(k,byUser){cur=k;t0=performance.now();if(byUser){auto=false;jetzt.setAttribute('aria-live','polite')}miniN.textContent=L[k][4];
  list.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',j===k));
  jetzt.textContent=L[k][4]}
 function rgba(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
 function level(s,t,n){const p=(t%s[3])/s[3];
  switch(s[2]){
-  case 'breathe':return .12+.88*(.5-.5*Math.cos(2*Math.PI*p));
-  case 'double_flash':return (p<.08||(p>.16&&p<.24))?1:p<.4?.1:.6;
+  case 'double_flash':return p<.1||(p>=.2&&p<.3)?1:.03;
   case 'chase':{const head=p*N,d=(head-n+N)%N;const k=d<5?1-d/5:0;return (s[0]==='agent_working'?.55:1)*(.06+.94*k)}
   case 'flash_then_dim':return t<2000?1:.35;
-  case 'blink':return p<.5?.8:.04;
+  case 'blink':return s[0]==='offline'?(p<.5?.8:.04):p<.5?1:.15;
   default:return .18}}
 /* reduzierte Bewegung: ein stehendes Bild je Zustand */
 function still(s,n){switch(s[2]){case 'chase':return n<4?(s[0]==='agent_working'?.55:1):.06;case 'idle':case 'solid':return .18;case 'flash_then_dim':return .5;default:return .9}}

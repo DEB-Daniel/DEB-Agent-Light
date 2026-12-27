@@ -48,8 +48,8 @@ Die Farben kommen aus [`bridge/agent_light/states.py`](../../bridge/agent_light/
 
 | Zustand | Farbe | Muster |
 | --- | --- | --- |
-| Agent wartet auf dich | Lila `#8B2BE2` | atmet |
-| Build kaputt | Rot `#FF1E1E` | doppelt blitzen |
+| Agent wartet auf dich | Lila `#8B2BE2` | blitzt zweimal, dann Pause |
+| Build kaputt | Rot `#FF1E1E` | blinkt gleichmäßig |
 | Fertig / Build grün | Grün `#00E676` | einmal blitzen, dann ruhig |
 | Build läuft | Gelb `#FFB000` | Lauflicht |
 | Agent arbeitet | Lila `#8B2BE2` | Lauflicht, gedimmt |

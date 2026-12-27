@@ -9,7 +9,7 @@
 
 <a href="https://deb-daniel.github.io/Agent-Light/"><img src="docs/img/lampe.webp" width="720" alt="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></a>
 
-Lila atmen heißt „Claude wartet auf dich“, Rot blitzen heißt „Build kaputt“. Dieses Repo ist die **Lernfassung** von Agent Light: halb fertig, mit Lücken zum Selbstfüllen. Du forkst es, arbeitest dich durch neun Notebooks und hast am Ende eine Lampe auf dem Tisch, deren wichtigste Teile du selbst verstanden und gebaut hast.
+Lila blitzen heißt „Claude wartet auf dich“, Rot blinken heißt „Build kaputt“. Dieses Repo ist die **Lernfassung** von Agent Light: halb fertig, mit Lücken zum Selbstfüllen. Du forkst es, arbeitest dich durch neun Notebooks und hast am Ende eine Lampe auf dem Tisch, deren wichtigste Teile du selbst verstanden und gebaut hast.
 
 Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng)** an der Hochschule Esslingen, Campus Göppingen. Die Aufgaben sind so aufgebaut wie bei uns im Studium: Theorie kurz erklärt, dann selbst rechnen und programmieren, am Ende ein offenes Projekt.
 
@@ -76,8 +76,8 @@ Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Muster
 
 | Licht | Bedeutung | Muster |
 | :-: | --- | --- |
-| <img src="docs/farbplan/agent_waiting.svg" width="56" alt="Lila, atmet"> | **Agent wartet auf dich** | Lila, atmet |
-| <img src="docs/farbplan/ci_failed.svg" width="56" alt="Rot, blitzt doppelt"> | **Build kaputt** | Rot, blitzt doppelt |
+| <img src="docs/farbplan/agent_waiting.svg" width="56" alt="Lila, blitzt zweimal"> | **Agent wartet auf dich** | Lila, blitzt zweimal, dann Pause |
+| <img src="docs/farbplan/ci_failed.svg" width="56" alt="Rot, blinkt"> | **Build kaputt** | Rot, blinkt gleichmäßig |
 | <img src="docs/farbplan/agent_done.svg" width="56" alt="Grün, blitzt einmal"> | **Fertig** (Agent fertig oder Build grün) | Grün, blitzt einmal, dann ruhig |
 | <img src="docs/farbplan/ci_running.svg" width="56" alt="Gelb, Lauflicht"> | **Build läuft** | Gelb, Lauflicht |
 | <img src="docs/farbplan/agent_working.svg" width="56" alt="Lila, Lauflicht"> | **Agent arbeitet** | Lila, Lauflicht, gedimmt |

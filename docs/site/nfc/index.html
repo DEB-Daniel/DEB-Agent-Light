@@ -134,8 +134,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <script>
 /* Lichtsprache wie bridge/agent_light/states.py */
 const F=[
- ['#8B2BE2','breathe',1500,1,'Agent wartet auf dich','Lila, atmet · die KI braucht dich'],
- ['#FF1E1E','double_flash',3000,1,'Build kaputt','Rot, blitzt doppelt · ein Test ist rot'],
+ ['#8B2BE2','double_flash',1500,1,'Agent wartet auf dich','Lila, blitzt zweimal, dann Pause · die KI braucht dich'],
+ ['#FF1E1E','blink',1000,1,'Build kaputt','Rot, blinkt gleichmäßig · ein Test ist rot'],
  ['#00E676','flash_then_dim',2000,1,'Fertig','Grün, blitzt, dann ruhig · alles gut'],
  ['#FFB000','chase',1600,1,'Build läuft','Gelb, Lauflicht · GitHub testet'],
  ['#8B2BE2','chase',2000,.6,'Agent arbeitet','Lila, dunkles Lauflicht · du kannst weg'],
@@ -148,11 +148,10 @@ F.forEach((f,k)=>{const li=document.createElement('li');if(k===F.length-1)li.cla
  const t=document.createElement('div'),b=document.createElement('b'),s=document.createElement('span');b.textContent=f[4];s.textContent=f[5];t.append(b,s);li.append(r,t);ul.append(li);ring(r,f)});
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now();
 function lvl(f,t,n){const p=(t%f[2])/f[2];switch(f[1]){
- case 'breathe':return .15+.85*(.5-.5*Math.cos(2*Math.PI*p));
- case 'double_flash':return (p<.08||(p>.16&&p<.24))?1:p<.4?.06:.6;
+ case 'double_flash':return p<.1||(p>=.2&&p<.3)?1:.03;
  case 'chase':{const d=(p*N-n+N)%N;return d<5?1-d/5:0}
  case 'flash_then_dim':return p<.25?1:.35;
- case 'blink':return p<.5?1:0;
+ case 'blink':return p<.5?1:.15;
  default:return 1}}
 function still(f,n){return f[1]==='chase'?((n>=1&&n<=4)?1:0):f[1]==='flash_then_dim'?.6:1}
 function hex(h,a){const v=parseInt(h.slice(1),16);return `rgba(${v>>16&255},${v>>8&255},${v&255},${a})`}
