@@ -1,4 +1,5 @@
 import json
+import time
 
 from fastapi.testclient import TestClient
 
@@ -41,17 +42,21 @@ def test_question_and_abort():
     assert light(c) == "agent_working"
 
 
-def test_usage_limit_flashes_red_once_and_goes_quiet():
+def test_usage_limit_glows_red_until_it_is_free(tmp_path):
     t = [0.0]
-    c = TestClient(create_app(Engine(clock=lambda: t[0]), token="", tick_s=0, provider=None, repos=[]))
-    hook(c, "UserPromptSubmit")
-    hook(c, "StopFailure", error="rate_limit")
+    e = Engine(clock=lambda: t[0])
+    c = TestClient(create_app(e, token="", tick_s=0, provider=None, repos=[]))
+    log = tmp_path / "sitzung.jsonl"
+    log.write_text(json.dumps({"quotaLimits": {"resetsAt": int(time.time()) + 3600}}), encoding="utf-8")
+    hook(c, "StopFailure", error="rate_limit", transcript_path=str(log))
     assert light(c) == "agent_limit"
-    t[0] = 2.5
-    assert light(c) == "idle"
-    hook(c, "StopFailure", session_id="andere", error="rate_limit")   # gleiches Limit, zweite Sitzung
-    assert light(c) == "idle"
-    hook(c, "StopFailure", error="billing_error")                      # hier musst du etwas tun
+    hook(c, "SessionEnd")                     # Fenster zu, Limit bleibt
+    t[0] = 3500
+    e.set("ci:repo", "ci_running")
+    assert light(c) == "agent_limit"
+    t[0] = 3601
+    assert light(c) == "ci_running"           # von selbst weiter mit dem, was wirklich läuft
+    hook(c, "StopFailure", error="billing_error")   # hier musst du etwas tun
     assert light(c) == "agent_waiting"
 
 

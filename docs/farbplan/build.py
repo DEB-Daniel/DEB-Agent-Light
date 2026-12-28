@@ -17,7 +17,7 @@ sys.path.insert(0, str(HERE.parents[1] / "bridge"))
 from agent_light.states import LOOKS  # noqa: E402
 
 LEDS = 20
-STATES = ["agent_waiting", "ci_failed", "agent_limit", "agent_done", "ci_running", "agent_working", "idle", "offline"]
+STATES = ["agent_waiting", "ci_failed", "agent_done", "ci_running", "agent_working", "idle", "offline"]
 
 
 def level(anim: str, p: float, i: int) -> float:
@@ -33,8 +33,6 @@ def level(anim: str, p: float, i: int) -> float:
         return max(0.15, 1 - min(d, LEDS - d) / 2)
     if anim == "flash_then_dim":          # 2 s voll, dann ruhig (hier nach 8 s von vorn)
         return 1.0 if p < 0.25 else 0.3
-    if anim == "flash_once":              # 2 s voll, dann aus (hier nach 8 s von vorn)
-        return 1.0 if p < 0.25 else 0.0
     return 1.0
 
 
@@ -42,7 +40,7 @@ def ring(state: str) -> str:
     """Der LED-Ring als bewegtes SVG."""
     look = LOOKS[state]
     steps = 1 if look.anim == "solid" else 40 if look.anim in ("chase", "breathe") else 50
-    dur = look.period_ms * (4 if look.anim in ("flash_then_dim", "flash_once") else 1)
+    dur = look.period_ms * (4 if look.anim == "flash_then_dim" else 1)
     mode = "linear" if look.anim in ("chase", "breathe") else "discrete"
 
     def values(i: int) -> list[str]:
@@ -105,8 +103,7 @@ footer{font-size:3rem;color:#a29fae}
 <h1>Je heller, desto wichtiger</h1>
 <main>
 %s</main>
-<footer>Weiß blinkt oder atmet: Die Lampe hat keine Verbindung.
- Rot leuchtet nur einmal kurz: Nutzungslimit erreicht.</footer>
+<footer>Weiß blinkt oder atmet: Die Lampe hat keine Verbindung.</footer>
 <script>
 // ?still oder "weniger Bewegung" im System: Standbild mit typischem Moment je Muster
 if(location.search==="?still"||matchMedia("(prefers-reduced-motion:reduce)").matches)

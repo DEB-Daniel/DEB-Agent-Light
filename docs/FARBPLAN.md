@@ -14,16 +14,13 @@ Von oben nach unten nach Wichtigkeit. Gibt es mehrere Zustände gleichzeitig, ze
 | :-: | --- | --- | --- | --- | --- | --- |
 | <img src="farbplan/agent_waiting.svg" width="90" alt="Lila, blitzt zweimal"> | **Agent wartet auf dich** | Lila | `#8B2BE2` | `#9600FF` | blitzt zweimal, dann Pause | 100 % |
 | <img src="farbplan/ci_failed.svg" width="90" alt="Rot, blinkt"> | **Build kaputt** | Rot | `#FF1E1E` | `#FF0000` | blinkt gleichmäßig | 100 % |
-| <img src="farbplan/agent_limit.svg" width="90" alt="Rot, einmal kurz"> | **Nutzungslimit erreicht** | Rot | `#FF1E1E` | `#FF0000` | leuchtet einmal kurz, dann aus | 100 % |
 | <img src="farbplan/agent_done.svg" width="90" alt="Grün, blitzt einmal"> | **Fertig** (Agent fertig oder Build grün) | Grün | `#00E676` | `#30FF00` | blitzt einmal, dann ruhig | 100 %, dann 30 % |
 | <img src="farbplan/ci_running.svg" width="90" alt="Gelb, Lauflicht"> | **Build läuft** | Gelb | `#FFB000` | `#FF8C00` | Lauflicht | 30 % |
 | <img src="farbplan/agent_working.svg" width="90" alt="Lila, Lauflicht"> | **Agent arbeitet** | Lila | `#8B2BE2` | `#9600FF` | Lauflicht | 25 % |
 | <img src="farbplan/idle.svg" width="90" alt="Blau, steht still"> | **Ruhe** | Blau | `#2F6FD6` | `#0028FF` | steht still | 5 % |
 | <img src="farbplan/offline.svg" width="90" alt="Weiß, blinkt"> | **Keine Verbindung** | Weiß | `#FFFFFF` | `#FFFFFF` | blinkt (kein WLAN) oder atmet (PC nicht gefunden) | 30 % |
 
-Grün bleibt nach einer Antwort 8 Sekunden an, nach einem Build 20 Sekunden. Danach zeigt der Ring wieder, was noch läuft. Bricht der Agent mit einem Fehler ab, zählt das als „wartet auf dich“.
-
-Beim Nutzungslimit kannst du nichts tun außer warten. Deshalb leuchtet der Ring nur einmal 2 Sekunden rot und zeigt danach wieder, was sonst läuft, oder Ruhe. Treffen mehrere Sitzungen das Limit, gibt es innerhalb von 30 Minuten trotzdem nur ein Rot. Eine offene Frage blitzt weiter lila. Erkannt wird das Limit bei Claude Code. Codex, Gemini und Antigravity melden es der Lampe nicht eigens.
+Grün bleibt nach einer Antwort 8 Sekunden an, nach einem Build 20 Sekunden. Danach zeigt der Ring wieder, was noch läuft. Bricht der Agent ab, zählt das als „wartet auf dich“.
 
 Nichts leuchtet ewig: Rot verschwindet nach 15 Minuten, „Agent wartet“ nach 2 Stunden. Sonst würde ein alter Fehler alles andere verdecken.
 
@@ -31,7 +28,7 @@ Nichts leuchtet ewig: Rot verschwindet nach 15 Minuten, „Agent wartet“ nach 
 
 - **Gelerntes nutzen:** Rot, Gelb und Grün kennt fast jeder aus dem Straßenverkehr. Wer die Lampe zum ersten Mal sieht, soll möglichst wenig neu lernen müssen.
 - **Sparsam auffallen:** Was ständig auffällt, wird irgendwann übersehen. Deshalb leuchtet laufende Arbeit gedimmt.
-- **Farbe nie allein:** Rund 8 % der Männer haben eine Farbsinnstörung, meist Rot-Grün. Jeder Zustand hat deshalb auch ein Muster: Lila blitzt zweimal und macht Pause, Rot blinkt gleichmäßig, Grün wird ruhig. Beim Nutzungslimit leuchtet Rot nur einmal und blinkt nicht.
+- **Farbe nie allein:** Rund 8 % der Männer haben eine Farbsinnstörung, meist Rot-Grün. Jeder Zustand hat deshalb auch ein Muster: Lila blitzt zweimal und macht Pause, Rot blinkt gleichmäßig, Grün wird ruhig.
 - **Eine Farbe, eine Bedeutung:** Lila heißt immer „Agent“. Blitzt es hell, wartet er auf dich, als dunkles Lauflicht arbeitet er.
 
 ## Warum diese Farben

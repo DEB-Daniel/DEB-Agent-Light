@@ -7,8 +7,9 @@ curl-Befehl ein, der dieses JSON an POST /hooks/claude schickt (examples/claude-
 from __future__ import annotations
 
 import os
+import time
 
-from ..cloud_hook import is_limit
+from ..cloud_hook import is_limit, limit_ends
 
 # Hook-Event -> neuer Zustand (None = Agent aus der Liste entfernen)
 MAP: dict[str, str | None] = {
@@ -94,12 +95,19 @@ def apply(engine, payload: dict, tool: str, state: str | None, ended: dict[str, 
 
     if ev in ENDS:
         ended[src] = now
+        if ev in ("SessionEnd", "SubagentStop") and old and old.state == "agent_limit":
+            return   # das Limit gilt weiter, auch wenn die Sitzung schließt
     else:
         ended.pop(src, None)
     if ev in ("UserPromptSubmit", "Interrupt", "SessionEnd") and src == session:
         for s in family:   # Reste von Unteragenten aufräumen
             engine.clear(s)
+    if ev == "Stop" and tool == "claude":
+        engine.limit_over()
     if state is None:
         engine.clear(src)
+    elif state == "agent_limit":
+        ends = limit_ends(payload)
+        engine.limit(src, label(payload) or (old.detail if old else ""), ends - time.time() if ends else None)
     else:
         engine.set(src, state, label(payload) or (old.detail if old else ""))

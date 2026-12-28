@@ -19,7 +19,9 @@ import secrets
 import subprocess
 import sys
 import time
+from datetime import datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 HOME = Path.home() / ".agent-light"
 WORDS = ("arbeitet", "wartet", "fertig", "limit", "aus")
@@ -37,6 +39,11 @@ CARD_CLOSED = re.compile(r"^mcp__.+__(close|withdraw)_decision$")
 ASKING = {"AskUserQuestion", "ExitPlanMode"}
 WAITING_NOTES = {"permission_prompt", "elicitation_dialog", "elicitation_url_dialog", "agent_needs_input"}
 LIMIT_TEXT = re.compile(r"\bhit your .{0,40}\blimit\b", re.I)   # falls das Feld "error" fehlt
+RESETS_AT = re.compile(r'"resetsAt":\s*(\d{9,11})\b')              # steht im Protokoll der Sitzung
+RESETS_TEXT = re.compile(r"\bresets "
+                         r"(?:([A-Z][a-z]{2}) (\d{1,2})(?:,| at)? )?(\d{1,2})(?::(\d\d))?\s?([ap]m) \(([\w/+-]+)\)")
+MAX_LIMIT_S = 8 * 86400     # das längste Limit gilt eine Woche
+MAX_DELAY_S = 3 * 86400     # weiter voraus plant ntfy nichts ein
 EVENTS = {"UserPromptSubmit": "",
           "PreToolUse": "AskUserQuestion|ExitPlanMode|mcp__.*__(ask|request|close|withdraw)_decision",
           "PostToolUse": "", "PermissionRequest": "", "Notification": "", "Elicitation": "",
@@ -57,6 +64,41 @@ def is_limit(p: dict) -> bool:
     error = str(p.get("error") or "unknown")
     text = f"{p.get('error_details') or ''} {p.get('last_assistant_message') or ''}"
     return error == "rate_limit" or (error == "unknown" and bool(LIMIT_TEXT.search(text)))
+
+
+def limit_ends(p: dict, now: float | None = None) -> float | None:
+    """Wann das Limit wieder frei ist (Unix-Zeit), sonst None. Genau steht es im Protokoll, sonst hilft der Text."""
+    now = time.time() if now is None else now
+    ends = None
+    try:
+        with open(str(p.get("transcript_path") or ""), "rb") as f:
+            f.seek(max(0, f.seek(0, 2) - 65536))
+            found = RESETS_AT.findall(f.read().decode("utf-8", "replace"))
+        ends = float(found[-1]) if found else None
+    except (OSError, ValueError):
+        pass
+    if ends is None or ends <= now:
+        ends = _from_text(f"{p.get('last_assistant_message') or ''} {p.get('error_details') or ''}", now)
+    return ends if ends and now < ends <= now + MAX_LIMIT_S else None
+
+
+def _from_text(text: str, now: float) -> float | None:
+    if not (m := RESETS_TEXT.search(text)):
+        return None
+    month, day, hour, minute, half, zone = m.groups()
+    try:
+        here = datetime.fromtimestamp(now, ZoneInfo(zone))
+        t = here.replace(hour=int(hour) % 12 + (12 if half == "pm" else 0), minute=int(minute or 0),
+                         second=0, microsecond=0)
+        if month:
+            t = t.replace(month="JanFebMarAprMayJunJulAugSepOctNovDec".index(month) // 3 + 1, day=int(day))
+            if t < here:
+                t = t.replace(year=t.year + 1)
+        elif t <= here:
+            t += timedelta(days=1)
+        return t.timestamp()
+    except (ValueError, KeyError, OSError):   # unbekannte Zeitzone oder unsinniges Datum
+        return None
 
 
 def step(st: dict, p: dict) -> str | None:
@@ -86,19 +128,26 @@ def step(st: dict, p: dict) -> str | None:
     if ev == "Stop":
         return "wartet" if cards else "fertig"
     if ev == "StopFailure":
-        return "limit" if is_limit(p) and not cards else "wartet"
+        if is_limit(p) and not cards:
+            st["ends"] = limit_ends(p)
+            return "limit"
+        return "wartet"
     if ev == "SessionEnd":
+        if st.get("want") == "limit":   # das Limit gilt weiter, auch wenn die Sitzung schließt
+            return None
         return "wartet" if cards else "aus"
     return None
 
 
-def send(word: str, number: str) -> bool | None:
-    """True = angekommen, False = später nochmal, None = kein Kanal eingerichtet."""
+def send(word: str, number: str, at: float | None = None) -> bool | None:
+    """Meldet jetzt, oder mit `at` später (das übernimmt ntfy, die Sitzung darf dann schlafen).
+    True = angekommen, False = später nochmal, None = kein Kanal eingerichtet."""
     topic = os.environ.get("AGENT_LIGHT_NTFY_TOPIC", "").strip()
     server = os.environ.get("AGENT_LIGHT_NTFY_SERVER", "https://ntfy.sh").rstrip("/")
     if not re.fullmatch(r"[-_A-Za-z0-9]{16,64}", topic):
         return None
     r = subprocess.run(["curl", "-sf", "-m", "4", "-o", os.devnull, "-H", "Firebase: no",
+                        *(["-H", f"At: {int(at)}"] if at else []),
                         "--data-binary", f"{word} {number}", f"{server}/{topic}"],
                        stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     return r.returncode == 0
@@ -134,6 +183,14 @@ def settle(st: dict, word: str, ok: bool | None, now: float) -> None:
         st["next"] = now + PAUSES[min(st["fails"], len(PAUSES)) - 1]
 
 
+def deliver(sender, word: str, st: dict) -> bool | None:
+    ok = sender(word, st["nr"])
+    ends = st.get("ends")
+    if ok and word == "limit" and ends and 10 < ends - time.time() < MAX_DELAY_S:
+        sender("frei", st["nr"], ends + 5)   # löscht das Rot an der Lampe, sobald das Limit wieder frei ist
+    return ok
+
+
 def start_retry(session: str, run: str) -> None:
     subprocess.Popen([sys.executable, os.path.abspath(__file__), "--retry", session, run], start_new_session=True,
                      stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
@@ -150,7 +207,7 @@ def retry(session: str, run: str, sender=send, sleep=time.sleep, clock=time.time
             sleep(wait)
             continue
         word = st["want"]
-        ok = sender(word, st["nr"])
+        ok = deliver(sender, word, st)
         if ok is None:
             return
         st = load(session)      # während des Sendens kann ein Hook weitergeschrieben haben
@@ -180,7 +237,7 @@ def report(session: str, change, now: float | None = None, sender=send, later=st
         elif word == "fertig" and "next" not in st:
             st.update(next=now + CALM_S, run=(run := secrets.token_hex(4)))
         elif "next" not in st or calm or now > st["next"] + GRACE_S:
-            ok = sender(word, st["nr"])
+            ok = deliver(sender, word, st)
             settle(st, word, ok, now)
             if ok:
                 sent = word

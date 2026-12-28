@@ -6,15 +6,14 @@ import pytest
 from agent_light.states import LOOKS
 
 ROOT = Path(__file__).resolve().parents[2]
-ZUSTAENDE = ["agent_waiting", "ci_failed", "agent_limit", "agent_done",
-             "ci_running", "agent_working", "idle", "offline"]
+ZUSTAENDE = ["agent_waiting", "ci_failed", "agent_done", "ci_running", "agent_working", "idle", "offline"]
 # So beginnt die Zeile eines Zustands in der jeweiligen Datei
 ZEILEN = {
-    "README.md": [f'alt="{a}' for a in ("Lila, blitzt", "Rot, blinkt", "Rot, einmal", "Grün, blitzt", "Gelb, Lauflicht",
+    "README.md": [f'alt="{a}' for a in ("Lila, blitzt", "Rot, blinkt", "Grün, blitzt", "Gelb, Lauflicht",
                                            "Lila, Lauflicht", "Blau, steht", "Weiß, blinkt")],
     "docs/site/index.html": [f"['{z}'," for z in ZUSTAENDE],
     "docs/site/nfc/index.html": [
-        "'Agent wartet auf dich'", "'Build kaputt'", "'Nutzungslimit erreicht'", "'Fertig'", "'Build läuft'",
+        "'Agent wartet auf dich'", "'Build kaputt'", "'Fertig'", "'Build läuft'",
         "'Agent arbeitet'", "'Ruhe'", "'Keine Verbindung'",
     ],
 }
