@@ -7,13 +7,13 @@
 
 **Bau dir das Licht, das dir sagt, wann dein KI-Agent dich braucht. Und lern dabei, wie es funktioniert.**
 
-<a href="https://deb-daniel.github.io/Agent-Light/"><img src="docs/img/lampe.webp" width="720" alt="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></a>
+<a href="https://deb-daniel.github.io/DEB-Agent-Light/"><img src="docs/img/lampe.webp" width="720" alt="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></a>
 
 Lila blitzen heißt „Claude wartet auf dich“, Rot blinken heißt „Build kaputt“. Dieses Repo ist die **Lernfassung** von Agent Light: halb fertig, mit Lücken zum Selbstfüllen. Du forkst es, arbeitest dich durch neun Notebooks und hast am Ende eine Lampe auf dem Tisch, deren wichtigste Teile du selbst verstanden und gebaut hast.
 
 Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng)** an der Hochschule Esslingen, Campus Göppingen. Die Aufgaben sind so aufgebaut wie bei uns im Studium: Theorie kurz erklärt, dann selbst rechnen und programmieren, am Ende ein offenes Projekt.
 
-**[Simulator im Browser](https://deb-daniel.github.io/Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Fertige Lösung](https://github.com/DEB-Daniel/Agent-Light)**
+**[Simulator im Browser](https://deb-daniel.github.io/DEB-Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Musterlösungen](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen)**
 
 ## Das brauchst du
 

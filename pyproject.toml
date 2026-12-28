@@ -38,7 +38,7 @@ packages = ["bridge/agent_light"]
 [tool.ruff]
 line-length = 120
 target-version = "py311"
-extend-exclude = ["notebooks", "lernpfad/quelle"]  # Quelltexte der Lern-Notebooks, kein normales Python
+extend-exclude = ["notebooks", "loesungen", "quelle"]  # Notebooks und ihre Quelltexte (Branch loesungen), kein normales Python
 src = ["bridge"]
 
 [tool.ruff.lint]

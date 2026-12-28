@@ -81,7 +81,7 @@ Für offene Erlaubnis-Fragen hat Antigravity keinen Hook. Agent Light nutzt daf�
 | Antigravity CLI | ✓ | noch nicht mit dem echten Programm | echtes Programm, Windows und Linux |
 | Gemini CLI | ✓ | ✓ | echtes Programm, Windows und Linux |
 
-Codex, Antigravity und Gemini CLI prüft ein [automatischer Test](https://github.com/DEB-Daniel/Agent-Light/blob/main/.github/workflows/ki-tools.yml) jede Woche. Das Programm, die Hooks und die Bridge sind dabei echt, nur das Sprachmodell ist nachgespielt. Noch nicht getestet: ein echtes ChatGPT- oder Google-Konto, die Freigabe über `/hooks` in Codex (der Test überspringt sie), die Desktop-Apps von Codex und Antigravity und alles unter macOS. Klappt etwas bei dir nicht? Schreib uns ein [Issue](https://github.com/DEB-Daniel/Agent-Light/issues).
+Codex, Antigravity und Gemini CLI prüft ein automatischer Test jede Woche. Das Programm, die Hooks und die Bridge sind dabei echt, nur das Sprachmodell ist nachgespielt. Noch nicht getestet: ein echtes ChatGPT- oder Google-Konto, die Freigabe über `/hooks` in Codex (der Test überspringt sie), die Desktop-Apps von Codex und Antigravity und alles unter macOS. Klappt etwas bei dir nicht? Schreib uns ein [Issue](https://github.com/DEB-Daniel/DEB-Agent-Light/issues).
 
 ## Es leuchtet nicht?
 
