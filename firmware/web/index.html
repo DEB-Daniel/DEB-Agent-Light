@@ -5,7 +5,7 @@
 <meta name="theme-color" content="#141316">
 <meta property="og:title" content="Agent Light · Firmware flashen">
 <meta property="og:description" content="Board per USB-C anstecken, klicken, WLAN eintragen: Agent Light ohne Installation flashen. Ein Bausatz aus dem Studiengang Digital Engineering (DEB) der HS Esslingen.">
-<meta property="og:image" content="https://deb-daniel.github.io/Agent-Light/logo/social.png">
+<meta property="og:image" content="https://deb-daniel.github.io/DEB-Agent-Light/logo/social.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%23141316'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2346424E' stroke-width='7'/%3E%3Cpath d='M39.54 11.33A22 22 0 1 1 11.08 38.80' fill='none' stroke='%23B57CF2' stroke-width='7' stroke-linecap='round'/%3E%3Cpath d='M25.62 20.5V43.5H31.78C33.74 43.5 35.33 42.94 36.55 41.82C37.77 40.69 38.38 39.06 38.38 36.9V27.1C38.38 24.92 37.8 23.28 36.63 22.17C35.47 21.06 33.92 20.5 31.98 20.5ZM31.88 39.83H29.68V24.2H31.88C32.68 24.2 33.28 24.51 33.68 25.12C34.08 25.73 34.28 26.62 34.28 27.8V36.43C34.28 37.5 34.08 38.33 33.67 38.93C33.26 39.53 32.66 39.83 31.88 39.83Z' fill='%23F2F1F4'/%3E%3C/svg%3E">
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
@@ -71,7 +71,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <ol class="weg">
 <li><div>Im Fenster dein Board wählen (beim ESP32-C3 oft „USB JTAG/serial debug unit“, sonst „CH340“) und installieren. Dauert etwa eine Minute.</div></li>
 <li><div>Danach fragt die Seite nach <b>WLAN-Name und Passwort</b>. Nur 2,4-GHz-Netze (fast jedes Heim-WLAN kann das). Kein eduroam und kein WLAN mit Login-Seite wie in Schule, Uni oder Hotel.</div></li>
-<li><div>Auf dem PC die Bridge starten, das Programm, das mit der Lampe spricht: Projekt als <a href="https://github.com/DEB-Daniel/Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden, entpacken, <code>start.bat</code> (Windows) doppelklicken oder <code>sh start.sh</code> (Linux/macOS) ausführen. Der Browser öffnet <a href="http://localhost:8787">localhost:8787</a>.</div></li>
+<li><div>Auf dem PC die Bridge starten, das Programm, das mit der Lampe spricht: Projekt als <a href="https://github.com/DEB-Daniel/DEB-Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden, entpacken, <code>start.bat</code> (Windows) doppelklicken oder <code>sh start.sh</code> (Linux/macOS) ausführen. Der Browser öffnet <a href="http://localhost:8787">localhost:8787</a>.</div></li>
 <li><div>Dort erscheint „Neue Lampe möchte sich verbinden“. Auf <b>Erlauben</b> klicken, fertig.</div></li>
 </ol>
 
@@ -87,7 +87,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <li>Anderes USB-Kabel nehmen. Viele Kabel können nur laden.</li>
 <li>ESP32-C3: BOOT-Taste halten, einstecken (oder RESET drücken), BOOT loslassen, nochmal versuchen.</li>
 <li>Windows mit CH340-Board: CH340-Treiber installieren. Linux: <code>sudo usermod -aG dialout $USER</code> ausführen, dann ab- und wieder anmelden.</li>
-<li>Bridge wird nicht gefunden, weil der Router das blockt: IP des PCs fest eintragen und Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md">Bauanleitung</a>.</li>
+<li>Bridge wird nicht gefunden, weil der Router das blockt: IP des PCs fest eintragen und Firmware selbst bauen, siehe <a href="https://github.com/DEB-Daniel/DEB-Agent-Light/blob/main/docs/02_HARDWARE.md">Bauanleitung</a>.</li>
 </ul>
 
 <footer><a class="hs" href="https://www.hs-esslingen.de/"><img src="../logo/hs-esslingen.svg" width="168" height="73" alt="Hochschule Esslingen"></a>Ein Projekt aus der Vorlesung NutzerInnenverhalten · <a href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng">Digital Engineering (B.Eng.)</a> · HS Esslingen, Campus Göppingen<br>Flashen mit <a href="https://esphome.github.io/esp-web-tools/">ESP Web Tools</a></footer>
