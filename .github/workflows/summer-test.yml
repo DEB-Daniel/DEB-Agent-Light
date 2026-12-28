@@ -1,0 +1,22 @@
+name: Summer-Test
+on:
+  push: {branches: [test/summer-build]}
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        env: [esp32, esp32c3, esp8266]
+        licht: [ring, rgb]
+    defaults: {run: {working-directory: firmware}}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+      - run: |
+          sed -i 's/^licht = .*/licht = ${{ matrix.licht }}/' lampe.ini
+          sed -i 's/^  -DLICHT_/  -DUSE_BUZZER=1\n  -DLICHT_/' platformio.ini
+          sed -n 12,24p platformio.ini
+          uvx platformio run -e ${{ matrix.env }} -v 2>&1 | tee log.txt | tail -8
+          grep -c -- '-DUSE_BUZZER=1' log.txt
+          test ${PIPESTATUS[0]} -eq 0 && grep -q SUCCESS log.txt
