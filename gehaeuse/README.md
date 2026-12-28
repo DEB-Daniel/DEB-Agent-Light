@@ -8,7 +8,7 @@ Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
 
 | Teil | Drucken | Bearbeiten | Material | Zeit, geschätzt | Wofür |
 |---|---|---|---|---|---|
-| **Sockel** | folgt | folgt | PLA schwarz, Schrift weiß | 2 h 45 min | trägt Ring und Diffusor |
+| **Sockel** | [3MF](druck/01_Sockel.3mf) | [STEP](step/01_Sockel.step) | PLA schwarz, Schrift weiß | 2 h 45 min | trägt Ring und Diffusor |
 | **Diffusor** | [3MF](druck/02_Diffusor.3mf) | [STEP](step/02_Diffusor.step) | PLA weiß | 1,5 bis 2 h | macht das Licht weich |
 | **Boden** | [3MF](druck/03_Boden.3mf) | [STEP](step/03_Boden.step) | PLA schwarz, Schrift weiß | 1 h 15 min | Bajonett, hält die Kassette |
 | **Kassette ESP32** (30-Pin) | [3MF](druck/04_Kassette_ESP32.3mf) | [STEP](step/04_Kassette_ESP32.step) | PLA schwarz, Schrift weiß | 40 min | das Board klickt hinein und lässt sich tauschen |
@@ -17,15 +17,15 @@ Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
 
 Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir dein Slicer.
 
-> Der Sockel wird gerade noch einmal verbessert (das NFC-Logo sitzt tiefer in der Wand) und kommt in dieser Fassung dazu. Druck Sockel, Diffusor und Boden aus demselben Stand, sie sind aufeinander abgestimmt.
+> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Die Klicks und das Gewinde dieser Fassung sind am Rechner geprüft, der komplette Testdruck läuft noch.
 
 **Nur, wenn du willst:**
 
 | Teil | Drucken | Bearbeiten | Wofür |
 |---|---|---|---|
 | Fugenring | [3MF](druck/07_Fugenring.3mf) | [STEP](step/07_Fugenring.step) | füllt die Fuge zwischen Sockel und Diffusor, falls sie dich stört |
-| Gummifüße (TPU) | folgt | [STEP](step/08_Gummifuesse.step) | gegen Rutschen, gekaufte Klebefüße (Ø 10 × 3 mm) gehen auch |
-| LED-Band-Träger | folgt | folgt | hält ein LED-Band statt des Rings |
+| Gummifüße (TPU) | [3MF](druck/08_Gummifuesse.3mf) | [STEP](step/08_Gummifuesse.step) | gegen Rutschen, gekaufte Klebefüße (Ø 10 × 3 mm) gehen auch |
+| LED-Band-Träger | [3MF](druck/09_LED-Band-Traeger.3mf) | [STEP](step/09_LED-Band-Traeger.step) | hält ein LED-Band statt des Rings, das Band ohne Silikonhülle |
 
 ## So druckst du
 

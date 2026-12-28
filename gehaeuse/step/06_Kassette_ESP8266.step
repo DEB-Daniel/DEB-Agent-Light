@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'Kassette_ESP8266.step',
-/* time_stamp */ '2026-12-24T13:50:11+01:00',
+/* time_stamp */ '2026-12-24T14:22:01+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -71067,10 +71067,10 @@ SOLID_ANGLE_UNIT()
 #70292=SHAPE_REPRESENTATION('',(#44395),#70285);
 #70293=PRODUCT_DEFINITION_CONTEXT('part definition',#70298,'design');
 #70294=PRODUCT_DEFINITION('Agent Light Kassette ESP 8266',
-'Agent Light Kassette ESP 8266 v14',#70295,#70293);
+'Agent Light Kassette ESP 8266 v15',#70295,#70293);
 #70295=PRODUCT_DEFINITION_FORMATION('',$,#70300);
 #70296=PRODUCT_RELATED_PRODUCT_CATEGORY(
-'Agent Light Kassette ESP 8266 v14','Agent Light Kassette ESP 8266 v14',
+'Agent Light Kassette ESP 8266 v15','Agent Light Kassette ESP 8266 v15',
 (#70300));
 #70297=APPLICATION_PROTOCOL_DEFINITION('international standard',
 'automotive_design',2009,#70298);
@@ -71078,7 +71078,7 @@ SOLID_ANGLE_UNIT()
 'Core Data for Automotive Mechanical Design Process');
 #70299=PRODUCT_CONTEXT('part definition',#70298,'mechanical');
 #70300=PRODUCT('Agent Light Kassette ESP 8266',
-'Agent Light Kassette ESP 8266 v14',$,(#70299));
+'Agent Light Kassette ESP 8266 v15',$,(#70299));
 #70301=PRESENTATION_STYLE_ASSIGNMENT((#70304));
 #70302=PRESENTATION_STYLE_ASSIGNMENT((#70305));
 #70303=PRESENTATION_STYLE_ASSIGNMENT((#70306));

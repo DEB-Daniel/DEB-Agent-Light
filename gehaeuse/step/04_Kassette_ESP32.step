@@ -10,7 +10,7 @@ FILE_DESCRIPTION(
 
 FILE_NAME(
 /* name */ 'Kassette_ESP32.step',
-/* time_stamp */ '2026-12-24T13:50:14+01:00',
+/* time_stamp */ '2026-12-24T14:21:56+01:00',
 /* author */ (''),
 /* organization */ (''),
 /* preprocessor_version */ 'ST-DEVELOPER v20.2',
@@ -48471,17 +48471,17 @@ SOLID_ANGLE_UNIT()
 #47798=SHAPE_REPRESENTATION('',(#29793),#47791);
 #47799=PRODUCT_DEFINITION_CONTEXT('part definition',#47804,'design');
 #47800=PRODUCT_DEFINITION('Agent Light Kassette ESP32',
-'Agent Light Kassette ESP32 v17',#47801,#47799);
+'Agent Light Kassette ESP32 v18',#47801,#47799);
 #47801=PRODUCT_DEFINITION_FORMATION('',$,#47806);
 #47802=PRODUCT_RELATED_PRODUCT_CATEGORY(
-'Agent Light Kassette ESP32 v17','Agent Light Kassette ESP32 v17',(#47806));
+'Agent Light Kassette ESP32 v18','Agent Light Kassette ESP32 v18',(#47806));
 #47803=APPLICATION_PROTOCOL_DEFINITION('international standard',
 'automotive_design',2009,#47804);
 #47804=APPLICATION_CONTEXT(
 'Core Data for Automotive Mechanical Design Process');
 #47805=PRODUCT_CONTEXT('part definition',#47804,'mechanical');
 #47806=PRODUCT('Agent Light Kassette ESP32',
-'Agent Light Kassette ESP32 v17',$,(#47805));
+'Agent Light Kassette ESP32 v18',$,(#47805));
 #47807=PRESENTATION_STYLE_ASSIGNMENT((#47810));
 #47808=PRESENTATION_STYLE_ASSIGNMENT((#47811));
 #47809=PRESENTATION_STYLE_ASSIGNMENT((#47812));
