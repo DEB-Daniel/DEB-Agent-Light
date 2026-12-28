@@ -1,0 +1,24 @@
+warning: The `UV_NATIVE_TLS` environment variable is deprecated and will be removed in a future release. Use `UV_SYSTEM_CERTS` instead.
+Using CPython 3.13.18 interpreter at: /usr/local/bin/python3
+Creating virtual environment at: /tmp/lw/.venv
+Installed 44 packages in 174ms
+
+Agent Light Bridge: http://localhost:8787
+Im WLAN unter 192.0.2.2:8787. Lampe mit config.h: BRIDGE_TOKEN "test"
+Windows fragt evtl. nach der Firewall: „Private Netzwerke“ erlauben.
+
+Helligkeit und Nachtmodus: http://localhost:8787/einstellen (dort auch der QR-Code fürs Handy)
+INFO:     Started server process [18511]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8787 (Press CTRL+C to quit)
+INFO:     127.0.0.1:37952 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37954 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37960 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37976 - "POST /hooks/claude HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37980 - "GET /state HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37988 - "POST /shutdown HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [18511]
