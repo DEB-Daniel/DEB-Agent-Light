@@ -103,4 +103,20 @@ Hakt es? [Probleme und Lösungen](04_PROBLEME.md)
 
 Klebst du einen NFC-Sticker innen an die Sockelwand und beschreibst ihn mit einer App wie „NFC Tools“ mit dem Link [https://deb-daniel.github.io/DEB-Agent-Light/nfc/](https://deb-daniel.github.io/DEB-Agent-Light/nfc/), zeigt dein Handy beim Dranhalten, was welche Farbe bedeutet.
 
+## Extra: Summer
+
+Für die Zusatzaufgabe in [Notebook 8](../notebooks/1-einfach/08_dein_projekt.ipynb): Die Lampe kann auch piepsen. Du brauchst einen **passiven Piezo-Summer**, zum Beispiel das Modul KY-006 (3,3 bis 5 V). Passiv heißt, dass die Firmware die Tonhöhe bestimmt. Ein aktiver Summer kann nur seinen eigenen Ton.
+
+| Board | Pin für den Summer |
+|---|---|
+| ESP32 30-Pin | GPIO 23 (D23) |
+| ESP32-C3 | GPIO 10 |
+| D1 mini (ESP8266) | D1 (GPIO 5) |
+
+1. **Anschließen** (Lampe vorher vom USB trennen): Signal (`S`) an den Pin aus der Tabelle, `-` an **GND**. Der mittlere Anschluss bleibt frei. Die Pins sind in der Standard-Verkabelung unbenutzt. Ist deiner belegt oder nicht herausgeführt, trag in `firmware/src/hardware.h` bei `PIN_BUZZER` einen anderen freien ein.
+2. **Einschalten:** In `firmware/platformio.ini` unter `build_flags =` die Zeile `  -DUSE_BUZZER=1` ergänzen (gleich eingerückt wie die anderen).
+3. **Aufspielen:** selbst bauen wie in [Schritt 5](#5-firmware-aufspielen). Die fertige Firmware der Flash-Seite hat keinen Ton.
+
+Ein Lautsprecher geht auch, aber nicht direkt am Pin: Er zieht zu viel Strom und braucht ein kleines Verstärker-Modul dazwischen. Der Summer hat noch keinen festen Platz im Gehäuse. Gebaut haben wir die Firmware damit für alle drei Boards, auf echter Hardware ist sie noch nicht getestet.
+
 Mehr Extras, etwa Helligkeit und Nachtmodus am Handy oder die KI-Fehleranalyse in der Bridge: [Extras](06_EXTRAS.md).
