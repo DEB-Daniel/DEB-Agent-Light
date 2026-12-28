@@ -27,6 +27,8 @@ Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für 
 
 Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse, und drei KI-Tools zur Auswahl. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
+**Und dein Betriebssystem ist egal:** Alles läuft auf Windows, macOS und Linux. Start, KI-Tools, Notebooks und Firmware-Build prüft GitHub automatisch auf allen drei Systemen. Mit echter Lampe am USB-Kabel haben wir es bisher unter Windows ausprobiert, auf dem Mac noch nicht.
+
 ## Loslegen
 
 1. Oben rechts auf **Fork** klicken. Jetzt hast du deine eigene Kopie.
