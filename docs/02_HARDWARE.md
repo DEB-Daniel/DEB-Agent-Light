@@ -22,6 +22,8 @@ Die Einkaufsliste mit Shop-Links steht in [Was du brauchst](00_VORAUSSETZUNGEN.m
 
 Das Gehäuse besteht aus Sockel, Boden mit Bajonett, einer Kassette pro Board und dem Diffusor mit Gewinde. Der Diffusor wird mit 2 Wänden und 0 % Füllung gedruckt, damit das Licht weich durchscheint.
 
+<img src="img/kassettentausch.webp" width="600" alt="Eine Kassette mit ESP32-C3 wird in den Boden gesetzt.">
+
 Druckdateien (3MF), CAD-Dateien (STEP), Einstellungen und Druckzeiten findest du im Ordner [`gehaeuse/`](../gehaeuse/). Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
 
 ## 3. Verkabeln

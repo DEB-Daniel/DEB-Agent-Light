@@ -2,6 +2,8 @@
 
 Alle Teile des Gehäuses, selbst in Autodesk Fusion gezeichnet: **3MF zum Drucken**, **STEP zum Weiterbauen** in jedem CAD-Programm.
 
+<img src="../docs/img/zeichnung.webp" width="720" alt="Technische Zeichnung: Schnitt durch das Gehäuse, 86,2 mm breit und 74,6 mm hoch, daneben die Ansicht von außen.">
+
 ## Was du für eine Lampe brauchst
 
 Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
