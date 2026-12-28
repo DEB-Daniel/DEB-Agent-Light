@@ -35,10 +35,24 @@ def test_question_and_abort():
     assert light(c) == "agent_waiting"
     hook(c, "Interrupt", source="user")      # Esc: niemand wartet mehr
     assert light(c) == "idle"
-    hook(c, "StopFailure")                   # z. B. Limit erreicht: nachsehen
+    hook(c, "StopFailure", error="server_error")   # Abbruch: nachsehen
     assert light(c) == "agent_waiting"
     hook(c, "UserPromptSubmit")              # nächste Aufgabe löscht das Lila
     assert light(c) == "agent_working"
+
+
+def test_usage_limit_flashes_red_once_and_goes_quiet():
+    t = [0.0]
+    c = TestClient(create_app(Engine(clock=lambda: t[0]), token="", tick_s=0, provider=None, repos=[]))
+    hook(c, "UserPromptSubmit")
+    hook(c, "StopFailure", error="rate_limit")
+    assert light(c) == "agent_limit"
+    t[0] = 2.5
+    assert light(c) == "idle"
+    hook(c, "StopFailure", session_id="andere", error="rate_limit")   # gleiches Limit, zweite Sitzung
+    assert light(c) == "idle"
+    hook(c, "StopFailure", error="billing_error")                      # hier musst du etwas tun
+    assert light(c) == "agent_waiting"
 
 
 def test_reset_clears_stuck_light():

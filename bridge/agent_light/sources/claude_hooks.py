@@ -8,6 +8,8 @@ from __future__ import annotations
 
 import os
 
+from ..cloud_hook import is_limit
+
 # Hook-Event -> neuer Zustand (None = Agent aus der Liste entfernen)
 MAP: dict[str, str | None] = {
     "UserPromptSubmit": "agent_working",
@@ -21,7 +23,7 @@ MAP: dict[str, str | None] = {
     "Elicitation": "agent_waiting",
     "ElicitationResult": "agent_working",
     "Stop": "agent_done",
-    "StopFailure": "agent_waiting",   # Abbruch (z. B. Limit erreicht): du musst nachsehen
+    "StopFailure": "agent_waiting",   # Abbruch: du musst nachsehen (Ausnahme Nutzungslimit, siehe to_state)
     "Interrupt": None,                # du hast selbst mit Esc gestoppt
     "SessionEnd": None,
 }
@@ -57,6 +59,8 @@ def to_state(payload: dict) -> tuple[str | None, bool]:
         return None, False
     if ev == "PreToolUse" and payload.get("tool_name") in ASKING_TOOLS:
         return "agent_waiting", True
+    if ev == "StopFailure" and is_limit(payload):
+        return "agent_limit", True
     if ev in MAP:
         return MAP[ev], True
     return None, False

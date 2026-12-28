@@ -78,6 +78,7 @@ Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Muster
 | :-: | --- | --- |
 | <img src="docs/farbplan/agent_waiting.svg" width="56" alt="Lila, blitzt zweimal"> | **Agent wartet auf dich** | Lila, blitzt zweimal, dann Pause |
 | <img src="docs/farbplan/ci_failed.svg" width="56" alt="Rot, blinkt"> | **Build kaputt** | Rot, blinkt gleichmäßig |
+| <img src="docs/farbplan/agent_limit.svg" width="56" alt="Rot, einmal kurz"> | **Nutzungslimit erreicht** | Rot, leuchtet einmal kurz, dann aus |
 | <img src="docs/farbplan/agent_done.svg" width="56" alt="Grün, blitzt einmal"> | **Fertig** (Agent fertig oder Build grün) | Grün, blitzt einmal, dann ruhig |
 | <img src="docs/farbplan/ci_running.svg" width="56" alt="Gelb, Lauflicht"> | **Build läuft** | Gelb, Lauflicht |
 | <img src="docs/farbplan/agent_working.svg" width="56" alt="Lila, Lauflicht"> | **Agent arbeitet** | Lila, Lauflicht, gedimmt |

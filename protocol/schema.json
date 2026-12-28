@@ -14,7 +14,7 @@
       "properties": {
         "state": {"type": "string", "description": "z.B. agent_waiting, ci_failed, idle"},
         "color": {"type": "string", "pattern": "^#[0-9A-Fa-f]{6}$"},
-        "anim": {"enum": ["solid", "breathe", "blink", "double_flash", "chase", "flash_then_dim"]},
+        "anim": {"enum": ["solid", "breathe", "blink", "double_flash", "chase", "flash_then_dim", "flash_once"]},
         "period_ms": {"type": "integer", "minimum": 100},
         "brightness": {"type": "number", "minimum": 0, "maximum": 1}
       }

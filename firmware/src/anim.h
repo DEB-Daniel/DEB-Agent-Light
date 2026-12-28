@@ -3,7 +3,7 @@
 #include <Arduino.h>
 #include <math.h>
 
-enum Anim { SOLID, BREATHE, BLINK, DOUBLE_FLASH, CHASE, FLASH_THEN_DIM };
+enum Anim { SOLID, BREATHE, BLINK, DOUBLE_FLASH, CHASE, FLASH_THEN_DIM, FLASH_ONCE };
 
 inline Anim parseAnim(const char* s) {
   if (!strcmp(s, "breathe")) return BREATHE;
@@ -11,6 +11,7 @@ inline Anim parseAnim(const char* s) {
   if (!strcmp(s, "double_flash")) return DOUBLE_FLASH;
   if (!strcmp(s, "chase")) return CHASE;
   if (!strcmp(s, "flash_then_dim")) return FLASH_THEN_DIM;
+  if (!strcmp(s, "flash_once")) return FLASH_ONCE;
   return SOLID;
 }
 
@@ -37,6 +38,7 @@ inline float level(const Light& L, uint32_t t, int i = 0, int n = 1) {
       return fmaxf(0.15f, 1.f - d / 2.f);
     }
     case FLASH_THEN_DIM: return (t - L.since) < L.period ? 1.f : 0.3f;
+    case FLASH_ONCE: return (t - L.since) < L.period ? 1.f : 0.f;
     default: return 1.f;
   }
 }

@@ -12,6 +12,7 @@ static const LedColor LED_COLORS[] = {
   {"agent_working", 0x9600FF},   // Lila
   {"agent_done",    0x30FF00},   // Grün: normal; etwas Rot, sonst wirkt die LED türkis
   {"ci_failed",     0xFF0000},   // Rot
+  {"agent_limit",   0xFF0000},   // Rot, nur einmal kurz
   {"ci_running",    0xFF8C00},   // Gelb: in Arbeit, wie die Ampel "gleich wechselt es"
   {"ci_passed",     0x30FF00},   // Grün
   {"idle",          0x0028FF},   // Blau: Ruhe, nur 5 %

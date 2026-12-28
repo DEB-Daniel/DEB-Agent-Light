@@ -228,3 +228,37 @@ def test_plugin_has_every_hook_and_no_topic(tmp_path):
     hooks = json.loads(files["hooks/hooks.json"])["hooks"]
     assert set(hooks) == set(cloud_hook.EVENTS)
     assert all(g[0]["hooks"][0]["command"].startswith('[ -z "$AGENT_LIGHT_NTFY_TOPIC" ] ||') for g in hooks.values())
+
+
+LIMIT = "You've hit your 5-hour limit \u00b7 resets 4:40am (Europe/Berlin)"
+
+
+@pytest.mark.parametrize(("fields", "word"), [
+    ({"error": "rate_limit"}, "limit"),
+    ({"last_assistant_message": LIMIT}, "limit"),                # Feld "error" fehlt
+    ({"error": "server_error"}, "wartet"),
+    ({"error": "billing_error"}, "wartet"),
+    ({}, "wartet"),
+])
+def test_only_the_usage_limit_is_quiet(monkeypatch, tmp_path, fields, word):
+    sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt="los"), ev("StopFailure", **fields))
+    assert words(sent) == ["arbeitet", word]
+
+
+def test_open_card_stays_during_usage_limit(monkeypatch, tmp_path):
+    sent = run(monkeypatch, tmp_path, ev("PreToolUse", tool_name="mcp__x__request_decision"),
+               ev("StopFailure", error="rate_limit"))
+    assert words(sent) == ["wartet"]
+
+
+def test_limit_message_is_shown_only_when_fresh():
+    def msg(word, nr, t):
+        return {"event": "message", "message": f"{word} {nr}", "time": t}
+    e = Engine()
+    assert cloud.apply(e, msg("wartet", "aaaaaaaa", 1000), now=1001)
+    assert cloud.apply(e, msg("limit", "aaaaaaaa", 1002), now=1005)     # auch mit etwas Verzögerung sichtbar
+    assert e.frame()["light"]["state"] == "agent_limit"
+    e = Engine()
+    cloud.apply(e, msg("wartet", "bbbbbbbb", 1000), now=1001)
+    cloud.apply(e, msg("limit", "bbbbbbbb", 1002), now=4000)            # nach einem Neustart nachgelesen
+    assert e.frame()["light"]["state"] == "idle"

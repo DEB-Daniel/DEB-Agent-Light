@@ -138,6 +138,7 @@ struct DemoLook { const char* name; Anim anim; uint16_t period; float brightness
 static const DemoLook DEMO[] = {
   {"agent_waiting", DOUBLE_FLASH, 1500, 1.0f},
   {"ci_failed", BLINK, 1000, 1.0f},
+  {"agent_limit", FLASH_ONCE, 2000, 1.0f},
   {"ci_running", CHASE, 1600, 0.3f},
   {"agent_working", CHASE, 2000, 0.25f},
   {"agent_done", FLASH_THEN_DIM, 2000, 1.0f},

@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 
 from .states import LOOKS, light_dict
 
+LIMIT_ONCE_S = 1800   # das Nutzungslimit gilt für alle Sitzungen zugleich: nur einmal zeigen, nicht je Sitzung
+
 
 @dataclass
 class Entry:
@@ -26,6 +28,7 @@ class Engine:
     clock: Callable[[], float] = time.monotonic
     entries: dict[str, Entry] = field(default_factory=dict)
     seq: int = 0
+    limit_at: float | None = None           # wann das Nutzungslimit zuletzt gezeigt wurde
     dim: Callable[[], float] = lambda: 1.0  # Helligkeit/Nachtmodus aus settings.py
 
     # ---------- Eingänge ----------
@@ -35,6 +38,11 @@ class Engine:
         if state == "idle":
             self.entries.pop(source, None)
             return
+        if state == "agent_limit":
+            if self.limit_at is not None and self.clock() - self.limit_at < LIMIT_ONCE_S:
+                self.entries.pop(source, None)
+                return
+            self.limit_at = self.clock()
         old = self.entries.get(source)
         if not detail and old:  # z. B. Stop-Event ohne cwd: Projektname behalten
             detail = old.detail
@@ -46,6 +54,7 @@ class Engine:
     def reset(self) -> None:
         """Alles vergessen, z. B. wenn eine Sitzung hart beendet wurde und das Lila hängen bleibt."""
         self.entries.clear()
+        self.limit_at = None
 
     # ---------- Auswertung ----------
     def _expire(self) -> None:

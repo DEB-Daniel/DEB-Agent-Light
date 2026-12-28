@@ -4,7 +4,7 @@
 Verschickt wird nur ein Wort und eine Zufallsnummer, z. B. "wartet 3fa9c1d2".
 Texte, Titel, Projekt- und Dateinamen verlassen die Sitzung nicht.
 
-    python3 cloud_hook.py --set wartet    # von Hand melden: arbeitet | wartet | fertig | aus
+    python3 cloud_hook.py --set wartet    # von Hand melden: arbeitet | wartet | fertig | limit | aus
 
 Die Hooks trägt das Plugin ein, das sources/cloud.py packt.
 Der geheime Kanalname steht in der Umgebungsvariable AGENT_LIGHT_NTFY_TOPIC. Fehlt sie, passiert nichts.
@@ -22,7 +22,7 @@ import time
 from pathlib import Path
 
 HOME = Path.home() / ".agent-light"
-WORDS = ("arbeitet", "wartet", "fertig", "aus")
+WORDS = ("arbeitet", "wartet", "fertig", "limit", "aus")
 REFRESH_S = 1200   # lange Arbeit alle 20 min neu melden, sonst läuft sie an der Lampe ab
 # ntfy lehnt ab (429): Das Tageslimit gilt pro IP-Adresse, und die teilen sich viele Cloud-Sitzungen.
 # Die Adresse wechselt, darum klappt es oft schon beim nächsten Versuch. So lange warten wir jeweils:
@@ -36,6 +36,7 @@ CARD = re.compile(r"^mcp__.+__(ask|request)_decision$")
 CARD_CLOSED = re.compile(r"^mcp__.+__(close|withdraw)_decision$")
 ASKING = {"AskUserQuestion", "ExitPlanMode"}
 WAITING_NOTES = {"permission_prompt", "elicitation_dialog", "elicitation_url_dialog", "agent_needs_input"}
+LIMIT_TEXT = re.compile(r"\bhit your .{0,40}\blimit\b", re.I)   # falls das Feld "error" fehlt
 EVENTS = {"UserPromptSubmit": "",
           "PreToolUse": "AskUserQuestion|ExitPlanMode|mcp__.*__(ask|request|close|withdraw)_decision",
           "PostToolUse": "", "PermissionRequest": "", "Notification": "", "Elicitation": "",
@@ -49,6 +50,13 @@ YOURS = re.compile(r'trust="principal"|<cited\b[^>]*\bauthor="user"')   # direkt
 def from_you(prompt: str) -> bool:
     """In Projekten wecken auch andere Ereignisse die Sitzung. Nur deine Nachricht beantwortet eine offene Karte."""
     return not any(a in prompt for a in AUTOMATIC) or bool(YOURS.search(prompt))
+
+
+def is_limit(p: dict) -> bool:
+    """Nutzungslimit erreicht? Dann hilft nur warten. Andere Abbrüche (Anmeldung, Guthaben, Server) brauchen dich."""
+    error = str(p.get("error") or "unknown")
+    text = f"{p.get('error_details') or ''} {p.get('last_assistant_message') or ''}"
+    return error == "rate_limit" or (error == "unknown" and bool(LIMIT_TEXT.search(text)))
 
 
 def step(st: dict, p: dict) -> str | None:
@@ -78,7 +86,7 @@ def step(st: dict, p: dict) -> str | None:
     if ev == "Stop":
         return "wartet" if cards else "fertig"
     if ev == "StopFailure":
-        return "wartet"
+        return "limit" if is_limit(p) and not cards else "wartet"
     if ev == "SessionEnd":
         return "wartet" if cards else "aus"
     return None

@@ -75,3 +75,18 @@ def test_reset_forgets_everything():
     e.set("ci:repo", "ci_failed")
     e.reset()
     assert e.frame()["light"]["state"] == "idle"
+
+
+def test_limit_shows_once_and_never_hides_a_question():
+    e, c = mk()
+    e.set("agent:a", "agent_working")
+    e.set("agent:b", "agent_limit")
+    assert e.frame()["light"]["state"] == "agent_limit"
+    c.t += 2.5
+    assert e.frame()["light"]["state"] == "agent_working"   # der andere Agent läuft weiter
+    e.set("agent:a", "agent_limit")
+    assert e.frame()["light"]["state"] == "idle"            # schon gezeigt
+    c.t += 1801
+    e.set("agent:c", "agent_waiting")
+    e.set("agent:b", "agent_limit")
+    assert e.frame()["light"]["state"] == "agent_waiting"

@@ -1,6 +1,6 @@
 """Cloud-Sitzungen: holt ihre Zustände bei ntfy ab. Der PC fragt dort nach, von außen kommt niemand auf den PC.
 
-Nachrichten haben genau die Form "<arbeitet|wartet|fertig|aus> <8 Hexziffern>", alles andere wird ignoriert.
+Nachrichten haben genau die Form "<arbeitet|wartet|fertig|limit|aus> <8 Hexziffern>", alles andere wird ignoriert.
 Den Gegenpart in der Cloud macht cloud_hook.py.
 
     python -m agent_light.sources.cloud    # geheimen Kanal, Plugin und Anleitung für die Cloud anlegen
@@ -21,8 +21,10 @@ import httpx
 from .. import cloud_hook
 
 log = logging.getLogger("agent_light")
-FORM = re.compile(r"(arbeitet|wartet|fertig|aus) ([0-9a-f]{8})")
-STATES = {"arbeitet": "agent_working", "wartet": "agent_waiting", "fertig": "agent_done", "aus": "idle"}
+FORM = re.compile(r"(arbeitet|wartet|fertig|limit|aus) ([0-9a-f]{8})")
+STATES = {"arbeitet": "agent_working", "wartet": "agent_waiting", "fertig": "agent_done",
+          "limit": "agent_limit", "aus": "idle"}
+LIMIT_NEWS_S = 60     # das kurze Rot nur zeigen, wenn die Meldung frisch ist
 MAX_SOURCES = 50      # falls jemand den Kanal errät und flutet
 CATCH_UP = "2h"       # nach dem Start nachlesen, was noch wartet (so lange leuchtet "wartet")
 BRIDGE = Path(__file__).resolve().parents[2]
@@ -36,9 +38,12 @@ def apply(engine, msg: dict, now: float | None = None) -> bool:
     src = f"agent:cloud:{m[2]}"
     if src not in engine.entries and sum(s.startswith("agent:cloud:") for s in engine.entries) >= MAX_SOURCES:
         return False
+    age = (time.time() if now is None else now) - float(msg.get("time") or 0)
+    if m[1] == "limit":
+        engine.set(src, "agent_limit" if age < LIMIT_NEWS_S else "idle", "Cloud")
+        return True
     engine.set(src, STATES[m[1]], "Cloud")
     if src in engine.entries:   # nachgeholte Nachrichten sind schon älter und laufen entsprechend früher ab
-        age = (time.time() if now is None else now) - float(msg.get("time") or 0)
         engine.entries[src].since -= min(max(0.0, age), 86400)
     return True
 
@@ -105,7 +110,7 @@ Beides gilt für neue Threads. Im Plugin steht kein Kanalname. Ohne die Variable
 Fragen, die nur im Text stehen (ohne Auswahlkarte), erkennt die Lampe nicht.
 Abschalten: die Einträge wieder löschen und das Plugin entfernen.
 """
-PLUGIN = {"name": "agent-light-cloud", "version": "1.1.0",
+PLUGIN = {"name": "agent-light-cloud", "version": "1.2.0",
           "description": "Meldet den Zustand von Claude-Cloud-Sitzungen an die Lampe Agent Light. "
                          "Ohne die Variable AGENT_LIGHT_NTFY_TOPIC tut es nichts."}
 # Das Plugin lädt auch auf dem eigenen PC. Dort fehlt die Variable, und der Hook endet sofort.
