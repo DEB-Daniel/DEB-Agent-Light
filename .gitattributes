@@ -2,3 +2,5 @@
 *.sh text eol=lf
 *.svg text eol=lf
 docs/farbplan/farbplan.html text eol=lf
+*.3mf binary
+*.step binary
