@@ -23,6 +23,8 @@ def test_tabelle_passt_zu_lampe_und_simulator():
     assert set(LED) == set(LOOKS)
     zeilen = (ROOT / "docs/FARBPLAN.md").read_text(encoding="utf-8").splitlines()
     for name, look in LOOKS.items():
+        if name == "agent_limit":   # steht absichtlich nicht im Plan
+            continue
         bild = "agent_done" if name == "ci_passed" else name   # beide Grün, eine Zeile
         zeile = next(z for z in zeilen if f"farbplan/{bild}.svg" in z)
         for wert in (look.color, f"#{LED[name]}", f"{look.brightness * 100:.0f} %"):

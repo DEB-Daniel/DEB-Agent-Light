@@ -75,3 +75,33 @@ def test_reset_forgets_everything():
     e.set("ci:repo", "ci_failed")
     e.reset()
     assert e.frame()["light"]["state"] == "idle"
+
+
+def test_limit_glows_until_it_is_free():
+    e, c = mk()
+    e.set("agent:a", "agent_working")
+    e.limit("agent:b")                      # Ende unbekannt
+    e.limit("agent:c", ends_in=1000)        # gilt für alle mit
+    light = e.frame()["light"]
+    assert (light["state"], light["anim"], light["brightness"]) == ("agent_limit", "solid", 0.2)
+    e.set("agent:d", "agent_waiting")       # eine Frage geht vor
+    assert e.frame()["light"]["state"] == "agent_waiting"
+    e.clear("agent:d")
+    c.t += 999
+    assert e.frame()["light"]["state"] == "agent_limit"
+    c.t += 1
+    assert e.frame()["light"]["state"] == "agent_working"   # von selbst weiter mit dem echten Zustand
+
+
+def test_limit_without_known_end():
+    e, c = mk()
+    e.limit("agent:a")
+    c.t += 100
+    e.limit_over()                          # war beim Limit schon unterwegs
+    assert e.frame()["light"]["state"] == "agent_limit"
+    c.t += 300
+    e.limit_over()
+    assert e.frame()["light"]["state"] == "idle"
+    e.limit("agent:a")
+    c.t += 18001
+    assert e.frame()["light"]["state"] == "idle"

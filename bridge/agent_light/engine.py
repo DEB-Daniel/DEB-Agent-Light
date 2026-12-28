@@ -12,6 +12,8 @@ from dataclasses import dataclass, field
 
 from .states import LOOKS, light_dict
 
+LIMIT_LATE_S = 300   # so lange nach dem Limit können ältere Antworten noch eintrudeln
+
 
 @dataclass
 class Entry:
@@ -19,6 +21,7 @@ class Entry:
     state: str
     since: float
     detail: str = ""
+    ends: float | None = None   # nur Nutzungslimit: wann es wieder frei ist (None = unbekannt)
 
 
 @dataclass
@@ -40,6 +43,24 @@ class Engine:
             detail = old.detail
         self.entries[source] = Entry(source, state, self.clock(), detail)
 
+    def limit(self, source: str, detail: str = "", ends_in: float | None = None) -> None:
+        """Nutzungslimit erreicht. Es gilt für alle Sitzungen: Kennt eine das Ende, gilt es für die anderen mit."""
+        self._expire()
+        known = [e.ends for e in self.entries.values() if e.state == "agent_limit" and e.ends is not None]
+        self.set(source, "agent_limit", detail)
+        ends = self.clock() + ends_in if ends_in is not None else max(known, default=None)
+        for e in self.entries.values():
+            if e.state == "agent_limit" and (e.source == source or e.ends is None):
+                e.ends = ends
+
+    def limit_over(self, at: float | None = None) -> None:
+        """Eine Antwort wurde fertig: Das Limit ist weg, auch wenn die Lampe das Ende nicht kannte.
+        Was kurz nach dem Limit noch fertig wird, war schon vorher unterwegs."""
+        at = self.clock() if at is None else at
+        for src, e in list(self.entries.items()):
+            if e.state == "agent_limit" and at - e.since > LIMIT_LATE_S:
+                del self.entries[src]
+
     def clear(self, source: str) -> None:
         self.entries.pop(source, None)
 
@@ -52,7 +73,7 @@ class Engine:
         now = self.clock()
         for src, e in list(self.entries.items()):
             ttl = LOOKS[e.state].ttl_s
-            if ttl is not None and now - e.since > ttl:
+            if (now >= e.ends) if e.ends is not None else (ttl is not None and now - e.since > ttl):
                 del self.entries[src]
 
     def _ranked(self, kind: str | None = None) -> list[Entry]:
