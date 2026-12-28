@@ -1,12 +1,41 @@
 # Gehäuse zum Drucken
 
-Hier liegen die Druckdateien für das Gehäuse der Lampe. Sie kommen, sobald Sockel, Diffusor und Ring fertig getestet sind. Bis dahin leuchtet die Lampe auch ohne Gehäuse: Ring und Board auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
+Alle Teile des Gehäuses, selbst in Autodesk Fusion gezeichnet: **3MF zum Drucken**, **STEP zum Weiterbauen** in jedem CAD-Programm.
 
-| Teil | Farbe | Wofür |
-|---|---|---|
-| Sockel | schwarz | trägt Ring und Diffusor |
-| Boden | schwarz | Bajonett, hält die Kassette |
-| Kassette, eine pro Board | schwarz | das Board klickt hinein und lässt sich tauschen |
-| Diffusor | weiß | Gewinde, macht das Licht weich (2 Wände, 0 % Füllung) |
+## Was du für eine Lampe brauchst
 
-Wie du druckst und zusammenbaust: [Hardware-Anleitung, Schritt 2](../docs/02_HARDWARE.md#2-gehäuse-drucken-optional).
+Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
+
+| Teil | Drucken | Bearbeiten | Material | Zeit, geschätzt | Wofür |
+|---|---|---|---|---|---|
+| **Sockel** | [3MF](druck/01_Sockel.3mf) | [STEP](step/01_Sockel.step) | PLA schwarz, Schrift weiß | 2 h 45 min | trägt Ring und Diffusor |
+| **Diffusor** | [3MF](druck/02_Diffusor.3mf) | [STEP](step/02_Diffusor.step) | PLA weiß | 1,5 bis 2 h | macht das Licht weich |
+| **Boden** | [3MF](druck/03_Boden.3mf) | [STEP](step/03_Boden.step) | PLA schwarz, Schrift weiß | 1 h 15 min | Bajonett, hält die Kassette |
+| **Kassette ESP32** (30-Pin) | [3MF](druck/04_Kassette_ESP32.3mf) | [STEP](step/04_Kassette_ESP32.step) | PLA schwarz, Schrift weiß | 40 min | das Board klickt hinein und lässt sich tauschen |
+| Kassette ESP32-C3 (Bambu Lab Controller Core) | [3MF](druck/05_Kassette_ESP32-C3.3mf) | [STEP](step/05_Kassette_ESP32-C3.step) | wie oben | 40 min | wie oben |
+| Kassette ESP8266 (D1 mini) | [3MF](druck/06_Kassette_ESP8266.3mf) | [STEP](step/06_Kassette_ESP8266.step) | wie oben | 40 min | wie oben |
+
+Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir dein Slicer.
+
+> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Die Klicks und das Gewinde dieser Fassung sind am Rechner geprüft, der komplette Testdruck läuft noch.
+
+**Nur, wenn du willst:**
+
+| Teil | Drucken | Bearbeiten | Wofür |
+|---|---|---|---|
+| Fugenring | [3MF](druck/07_Fugenring.3mf) | [STEP](step/07_Fugenring.step) | füllt die Fuge zwischen Sockel und Diffusor, falls sie dich stört |
+| Gummifüße (TPU) | [3MF](druck/08_Gummifuesse.3mf) | [STEP](step/08_Gummifuesse.step) | gegen Rutschen, gekaufte Klebefüße (Ø 10 × 3 mm) gehen auch |
+| LED-Band-Träger | [3MF](druck/09_LED-Band-Traeger.3mf) | [STEP](step/09_LED-Band-Traeger.step) | hält ein LED-Band statt des Rings, das Band ohne Silikonhülle |
+
+## So druckst du
+
+- **Ausrichtung:** Dreh die Teile im Slicer so: Diffusor mit der Decke auf die Platte, Boden mit der Schrift auf die Platte.
+- **Diffusor:** 2 Wände, **0 % Füllung**, sonst siehst du das Füllmuster im Licht. Stützen an, „Nur auf Druckplatte“ **aus**: Sie stehen innen unter dem Absatz und lassen sich herausbrechen.
+- **Schrift und Logo** sind eigene Körper. Mit zwei Farben druckst du sie weiß, mit nur einer Farbe lässt du alles schwarz.
+- **Drucker:** Das größte Teil misst 86 × 86 mm. Das passt auf jeden üblichen Drucker.
+
+## Etwas ändern
+
+Öffne die STEP-Datei zum Beispiel in Fusion (für Privatleute und Studierende kostenlos), FreeCAD oder Onshape. Ideen: eine Kassette für dein eigenes Board, ein Platz für den [Summer](../docs/02_HARDWARE.md#extra-summer) oder eine andere Schrift auf dem Sockel.
+
+Wie du alles verkabelst und zusammenbaust: [Hardware-Anleitung](../docs/02_HARDWARE.md).

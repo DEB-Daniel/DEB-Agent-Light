@@ -22,7 +22,7 @@ Die Einkaufsliste mit Shop-Links steht in [Was du brauchst](00_VORAUSSETZUNGEN.m
 
 Das Gehäuse besteht aus Sockel, Boden mit Bajonett, einer Kassette pro Board und dem Diffusor mit Gewinde. Der Diffusor wird mit 2 Wänden und 0 % Füllung gedruckt, damit das Licht weich durchscheint.
 
-Die Druckdateien kommen in den Ordner [`gehaeuse/`](../gehaeuse/), sobald das Gehäuse fertig getestet ist. Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
+Druckdateien (3MF), CAD-Dateien (STEP), Einstellungen und Druckzeiten findest du im Ordner [`gehaeuse/`](../gehaeuse/). Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
 
 ## 3. Verkabeln
 

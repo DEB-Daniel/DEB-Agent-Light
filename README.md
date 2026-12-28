@@ -23,7 +23,7 @@ Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für 
 |---|---|---|
 | **Hardware** | Ein Board (ESP32 30-Pin empfohlen, ESP32-C3 oder ESP8266 gehen auch), ein Licht (Grove-LED-Ring mit 20 LEDs, LED-Band oder eine einzelne RGB-LED), USB-C-Kabel, das Daten überträgt | ca. 15 bis 30 €. Löten musst du nur beim ESP8266 |
 | **Software** | PC mit Windows, Linux oder macOS, [uv](https://docs.astral.sh/uv/getting-started/installation/), Chrome oder Edge zum Flashen im Browser | Optional: ein KI-Agent wie [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) oder [Antigravity](https://antigravity.google) ([so verbindest du ihn](docs/05_KI_VERBINDEN.md)) und [Ollama](https://ollama.com) für die lokale KI |
-| **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
+| **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien (3MF) und CAD (STEP) im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
 
 Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse, und drei KI-Tools zur Auswahl. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
@@ -95,6 +95,7 @@ Das Repo ist aufgebaut wie unsere Projekte im Studium: **uv** für Python, **Tes
 | [`notebooks/`](notebooks/) | Der Lernpfad in drei Stufen |
 | [`bridge/`](bridge/) | Python-Programm auf deinem PC: Hooks, Zustände, Simulator-Server, Tests |
 | [`firmware/`](firmware/) | Code für den ESP (PlatformIO) |
+| [`gehaeuse/`](gehaeuse/) | Gehäuse zum Drucken (3MF) und Weiterbauen (STEP) |
 | [`simulator/`](simulator/index.html) | Das Licht im Browser, ersetzt die Hardware |
 | [`examples/`](examples/) | Beispiel für die Hook-Einstellungen von Claude Code |
 | [`docs/`](docs/) | Anleitungen |
