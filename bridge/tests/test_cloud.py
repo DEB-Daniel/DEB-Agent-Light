@@ -20,7 +20,8 @@ def run(monkeypatch, tmp_path, *events):
     for e in events:
         e = {"session_id": "geheime-sitzung", **e}
         cloud_hook.report(e["session_id"], lambda st, e=e: cloud_hook.step(st, e),
-                          sender=lambda word, nr: sent.append((word, nr)) or True, later=lambda *a: runs.append(a))
+                          sender=lambda word, nr, at=None: sent.append((word, nr)) or True,
+                          later=lambda *a: runs.append(a))
 
     def sleep(s):
         clock[0] += s
@@ -205,7 +206,7 @@ def test_listener_reads_stream_and_resumes(caplog):
             await c.listen()
         assert e.frame()["light"]["state"] == "agent_waiting" and pushes
     asyncio.run(go())
-    assert seen == ["2h", "abc"]
+    assert seen == [cloud.CATCH_UP, "abc"]
     assert "geheimer-kanal" not in caplog.text
 
 
@@ -228,3 +229,69 @@ def test_plugin_has_every_hook_and_no_topic(tmp_path):
     hooks = json.loads(files["hooks/hooks.json"])["hooks"]
     assert set(hooks) == set(cloud_hook.EVENTS)
     assert all(g[0]["hooks"][0]["command"].startswith('[ -z "$AGENT_LIGHT_NTFY_TOPIC" ] ||') for g in hooks.values())
+
+
+LIMIT = "You've hit your 5-hour limit \u00b7 resets 4:40am (Europe/Berlin)"
+
+
+@pytest.mark.parametrize(("fields", "word"), [
+    ({"error": "rate_limit"}, "limit"),
+    ({"last_assistant_message": LIMIT}, "limit"),                # Feld "error" fehlt
+    ({"error": "server_error"}, "wartet"),
+    ({"error": "billing_error"}, "wartet"),
+    ({}, "wartet"),
+])
+def test_only_the_usage_limit_is_quiet(monkeypatch, tmp_path, fields, word):
+    sent = run(monkeypatch, tmp_path, ev("UserPromptSubmit", prompt="los"), ev("StopFailure", **fields))
+    assert words(sent)[:2] == ["arbeitet", word]
+    assert set(words(sent)[2:]) <= {"frei"}     # bestellt, sobald das Ende bekannt ist
+
+
+def test_open_card_stays_during_usage_limit(monkeypatch, tmp_path):
+    sent = run(monkeypatch, tmp_path, ev("PreToolUse", tool_name="mcp__x__request_decision"),
+               ev("StopFailure", error="rate_limit"))
+    assert words(sent) == ["wartet"]
+
+
+def test_end_of_limit_is_ordered_for_later(monkeypatch, tmp_path):
+    monkeypatch.setattr(cloud_hook, "HOME", tmp_path)
+    log, ends, sent = tmp_path / "x.jsonl", int(time.time()) + 7200, []
+    log.write_text(f'{{"quotaLimits":{{"resetsAt":{ends}}}}}', encoding="utf-8")
+    for e in (ev("StopFailure", error="rate_limit", transcript_path=str(log)), ev("SessionEnd")):
+        cloud_hook.report("s", lambda st, e=e: cloud_hook.step(st, e),
+                          sender=lambda *a: sent.append(a) or True, later=lambda *a: None)
+    nr = sent[0][1]
+    assert sent == [("limit", nr), ("frei", nr, ends + 5)]
+    assert cloud.FORM.fullmatch(f"frei {nr}")
+
+
+@pytest.mark.parametrize(("text", "hours"), [
+    (LIMIT, 4 + 40 / 60),                                             # jetzt ist es Mitternacht in Berlin
+    ("You've hit your limit \u00b7 resets 3pm (Europe/Berlin)", 15),
+    ("You've hit your weekly limit \u00b7 resets Dec 30, 12am (Europe/Berlin)", 48),
+    ("You've hit your weekly limit \u00b7 resets Dec 30 at 1:30pm (Europe/Berlin)", 61.5),
+    ("You've hit your weekly limit \u00b7 resets Jan 2, 11pm (UTC)", 144),
+    ("You've hit your limit \u00b7 resets 3pm (Mond/Krater)", None),
+    ("You've hit your limit", None),
+])
+def test_end_of_limit_from_text(text, hours):
+    now = 1798412400.0    # 28.12.2026, 0 Uhr in Berlin
+    ends = cloud_hook.limit_ends({"last_assistant_message": text}, now)
+    assert ends == (None if hours is None else now + hours * 3600)
+
+
+def test_limit_in_the_lamp_ends_on_time():
+    def msg(word, nr, t):
+        return {"event": "message", "message": f"{word} {nr}", "time": t}
+    e = Engine()
+    cloud.apply(e, msg("limit", "aaaaaaaa", 1000), now=4000)            # auch nach einem Neustart nachgelesen
+    cloud.apply(e, msg("arbeitet", "bbbbbbbb", 3990), now=4000)
+    assert e.frame()["light"]["state"] == "agent_limit"
+    cloud.apply(e, msg("frei", "bbbbbbbb", 4000), now=4000)             # wer kein Limit hat, bleibt wie er ist
+    cloud.apply(e, msg("frei", "aaaaaaaa", 4000), now=4000)
+    assert e.frame()["light"]["state"] == "agent_working"
+    cloud.apply(e, msg("limit", "cccccccc", 3000), now=4000)
+    cloud.apply(e, msg("fertig", "bbbbbbbb", 3100), now=4000)           # war beim Limit schon unterwegs
+    assert "agent_limit" in {x["state"] for x in e.snapshot()}
+    cloud.apply(e, msg("fertig", "bbbbbbbb", 3999), now=4000)           # Antworten gehen wieder
+    assert "agent_limit" not in {x["state"] for x in e.snapshot()}

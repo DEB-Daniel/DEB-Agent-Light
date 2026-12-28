@@ -7,6 +7,9 @@ curl-Befehl ein, der dieses JSON an POST /hooks/claude schickt (examples/claude-
 from __future__ import annotations
 
 import os
+import time
+
+from ..cloud_hook import is_limit, limit_ends
 
 # Hook-Event -> neuer Zustand (None = Agent aus der Liste entfernen)
 MAP: dict[str, str | None] = {
@@ -21,7 +24,7 @@ MAP: dict[str, str | None] = {
     "Elicitation": "agent_waiting",
     "ElicitationResult": "agent_working",
     "Stop": "agent_done",
-    "StopFailure": "agent_waiting",   # Abbruch (z. B. Limit erreicht): du musst nachsehen
+    "StopFailure": "agent_waiting",   # Abbruch: du musst nachsehen (Ausnahme Nutzungslimit, siehe to_state)
     "Interrupt": None,                # du hast selbst mit Esc gestoppt
     "SessionEnd": None,
 }
@@ -57,6 +60,8 @@ def to_state(payload: dict) -> tuple[str | None, bool]:
         return None, False
     if ev == "PreToolUse" and payload.get("tool_name") in ASKING_TOOLS:
         return "agent_waiting", True
+    if ev == "StopFailure" and is_limit(payload):
+        return "agent_limit", True
     if ev in MAP:
         return MAP[ev], True
     return None, False
@@ -90,12 +95,19 @@ def apply(engine, payload: dict, tool: str, state: str | None, ended: dict[str, 
 
     if ev in ENDS:
         ended[src] = now
+        if ev in ("SessionEnd", "SubagentStop") and old and old.state == "agent_limit":
+            return   # das Limit gilt weiter, auch wenn die Sitzung schließt
     else:
         ended.pop(src, None)
     if ev in ("UserPromptSubmit", "Interrupt", "SessionEnd") and src == session:
         for s in family:   # Reste von Unteragenten aufräumen
             engine.clear(s)
+    if ev == "Stop" and tool == "claude":
+        engine.limit_over()
     if state is None:
         engine.clear(src)
+    elif state == "agent_limit":
+        ends = limit_ends(payload)
+        engine.limit(src, label(payload) or (old.detail if old else ""), ends - time.time() if ends else None)
     else:
         engine.set(src, state, label(payload) or (old.detail if old else ""))
