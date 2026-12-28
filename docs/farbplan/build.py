@@ -105,7 +105,8 @@ footer{font-size:3rem;color:#a29fae}
 <h1>Je heller, desto wichtiger</h1>
 <main>
 %s</main>
-<footer>Weiß blinkt oder atmet: Die Lampe hat keine Verbindung. Rot leuchtet nur einmal kurz: Nutzungslimit erreicht.</footer>
+<footer>Weiß blinkt oder atmet: Die Lampe hat keine Verbindung.
+ Rot leuchtet nur einmal kurz: Nutzungslimit erreicht.</footer>
 <script>
 // ?still oder "weniger Bewegung" im System: Standbild mit typischem Moment je Muster
 if(location.search==="?still"||matchMedia("(prefers-reduced-motion:reduce)").matches)
