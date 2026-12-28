@@ -103,8 +103,10 @@ Das Repo ist aufgebaut wie unsere Projekte im Studium: **uv** für Python, **Tes
 
 ## Und dann?
 
+<a href="https://www.hs-esslingen.de/"><img src="docs/brand/logo/hs-esslingen.svg" width="168" alt="Hochschule Esslingen"></a>
+
 Dein Fork zeigt, was du gebaut hast. Bring deine Lampe zum [Studieninfotag](https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag) mit oder schick uns den Link als [Issue](https://github.com/DEB-Daniel/DEB-Agent-Light/issues), und frag uns, wie es im Studium weitergeht. Du willst dein Hobby zum Beruf machen? DEB ist zulassungsfrei, du [schreibst dich direkt ein](https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben), ohne NC und ohne Auswahlverfahren. Alles zum Studiengang: [Digital Engineering (B.Eng.)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng).
 
 Fragen oder einen Fehler gefunden? [Issue aufmachen](https://github.com/DEB-Daniel/DEB-Agent-Light/issues), wir antworten.
 
-Lizenz: [MIT](LICENSE). Die Modulnamen stammen aus der [Studien- und Prüfungsordnung DEB 2.0](https://www2.hs-esslingen.de/public/Bekanntmachungen/_public/Studierende/SPO/Studiengaenge/Digital%20Engineering%20DEB%20(B.Eng.)/2.0_DEB_Stand_2026-02-03_ab_SoSe2026.pdf), die Inhalte aus dem [Modulhandbuch DEB](https://www.hs-esslingen.de/fileadmin/media/Fakultaeten/wt/Studienangebot/Bachelorstudiengaenge/DEB/Modulhandbuch_DEB-V1.2.pdf).
+Lizenz: [MIT](LICENSE). Das Logo der Hochschule Esslingen gehört der Hochschule und fällt nicht unter diese Lizenz. Agent Light ist ein Projekt von Studierenden, nicht der Hochschule selbst. Die Modulnamen stammen aus der [Studien- und Prüfungsordnung DEB 2.0](https://www2.hs-esslingen.de/public/Bekanntmachungen/_public/Studierende/SPO/Studiengaenge/Digital%20Engineering%20DEB%20(B.Eng.)/2.0_DEB_Stand_2026-02-03_ab_SoSe2026.pdf), die Inhalte aus dem [Modulhandbuch DEB](https://www.hs-esslingen.de/fileadmin/media/Fakultaeten/wt/Studienangebot/Bachelorstudiengaenge/DEB/Modulhandbuch_DEB-V1.2.pdf).
