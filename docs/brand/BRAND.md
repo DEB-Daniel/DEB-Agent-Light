@@ -19,6 +19,15 @@ Das Zeichen ist der Blick von oben auf die Lampe: ein Ring aus 20 LEDs, 14 davon
 
 Regeln: flach, ohne Verlauf und Schatten, Lila nur für die Lichter, DEB weiß auf Dunkel und schwarz auf Hell. Einfarbig geht auch (alle Punkte weiß oder schwarz). Auf den Seiten darf der Ring sich bewegen und echte Zustände zeigen, im Logo steht er still. Das Logo kommt nicht vorne auf die Lampe. Die Schrift ist in den SVGs schon in Pfade umgewandelt, sie sehen also auch ohne installierte D-DIN richtig aus.
 
+## Logo der Hochschule
+
+[`hs-esslingen.svg`](logo/hs-esslingen.svg) ist das Original von hs-esslingen.de auf weißem Feld, passend für unsere dunklen Seiten.
+
+- Einmal pro Seite: im DEB-Abschnitt, sonst in der Fußzeile. Mindestens 120 px breit (bei uns 168 px), verlinkt auf hs-esslingen.de.
+- Nicht umfärben, nachzeichnen, beschneiden, verzerren oder mit unserem Logo verbinden. Der Rand im SVG ist der Schutzraum.
+- Der Hinweis „Ein Projekt aus der Vorlesung …“ bleibt auf derselben Seite, weil Studierende der Absender sind.
+- Das Logo gehört der Hochschule Esslingen und fällt nicht unter die Lizenz dieses Repos.
+
 ## Grundsatz
 
 - Schwarz und Weiß tragen alles. Lila ist das Licht des Agenten und kommt sparsam dazu.

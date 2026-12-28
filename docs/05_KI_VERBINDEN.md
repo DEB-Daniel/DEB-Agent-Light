@@ -1,6 +1,6 @@
 # Dein KI-Tool verbinden
 
-Optional. Damit reagiert das Licht auf deinen echten Agenten statt nur auf den Simulator. Übernommen aus der [Bauanleitung](https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md) der fertigen Lösung.
+Optional. Damit reagiert das Licht auf deinen echten Agenten statt nur auf den Simulator.
 
 Dein KI-Tool kann bei jedem Schritt eine kleine Nachricht an die Bridge schicken (*Hooks*). Du musst dafür nichts programmieren: Ein Doppelklick trägt alles ein.
 
@@ -30,7 +30,7 @@ Das solltest du sehen, auf der Lampe und im Simulator auf http://localhost:8787:
 
 Alle Farben stehen im [Farbplan](FARBPLAN.md). Mehrere Tools gleichzeitig sind kein Problem, jede Sitzung zählt für sich.
 
-Deine bisherigen Einstellungen bleiben erhalten, vorher wird eine Sicherung `.bak` angelegt. Läuft Agent Light nicht, arbeitet dein KI-Tool normal weiter. Es zählen nur Sitzungen auf diesem PC. Für Claude in der Cloud gibt es einen Umweg, siehe [Cloud-Sitzungen](https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/CLOUD.md).
+Deine bisherigen Einstellungen bleiben erhalten, vorher wird eine Sicherung `.bak` angelegt. Läuft Agent Light nicht, arbeitet dein KI-Tool normal weiter. Es zählen nur Sitzungen auf diesem PC. Für Claude in der Cloud gibt es einen Umweg, siehe [Cloud-Sitzungen](CLOUD.md).
 
 ## Claude (Claude Code)
 
@@ -81,7 +81,7 @@ Für offene Erlaubnis-Fragen hat Antigravity keinen Hook. Agent Light nutzt daf�
 | Antigravity CLI | ✓ | noch nicht mit dem echten Programm | echtes Programm, Windows und Linux |
 | Gemini CLI | ✓ | ✓ | echtes Programm, Windows und Linux |
 
-Codex, Antigravity und Gemini CLI prüft ein [automatischer Test](https://github.com/DEB-Daniel/Agent-Light/blob/main/.github/workflows/ki-tools.yml) jede Woche. Das Programm, die Hooks und die Bridge sind dabei echt, nur das Sprachmodell ist nachgespielt. Noch nicht getestet: ein echtes ChatGPT- oder Google-Konto, die Freigabe über `/hooks` in Codex (der Test überspringt sie), die Desktop-Apps von Codex und Antigravity und alles unter macOS. Klappt etwas bei dir nicht? Schreib uns ein [Issue](https://github.com/DEB-Daniel/Agent-Light/issues).
+Codex, Antigravity und Gemini CLI prüft ein automatischer Test jede Woche. Das Programm, die Hooks und die Bridge sind dabei echt, nur das Sprachmodell ist nachgespielt. Noch nicht getestet: ein echtes ChatGPT- oder Google-Konto, die Freigabe über `/hooks` in Codex (der Test überspringt sie), die Desktop-Apps von Codex und Antigravity und alles unter macOS. Klappt etwas bei dir nicht? Schreib uns ein [Issue](https://github.com/DEB-Daniel/DEB-Agent-Light/issues).
 
 ## Es leuchtet nicht?
 

@@ -7,7 +7,7 @@
 <meta property="og:title" content="Agent Light · Was die Farbe heißt">
 <meta property="og:description" content="Was jede Farbe der Lampe bedeutet. Ein Bausatz aus dem Studiengang Digital Engineering der HS Esslingen.">
 <meta name="twitter:card" content="summary_large_image">
-<meta property="og:image" content="https://deb-daniel.github.io/Agent-Light/logo/social.png">
+<meta property="og:image" content="https://deb-daniel.github.io/DEB-Agent-Light/logo/social.png">
 <style>
 /* Ziel des NFC-Tags in der Lampe. Eine Spalte, fürs Handy gemacht.
    Farben und Schrift: docs/brand/BRAND.md (dunkel, Lila führt, D-DIN). */
@@ -74,6 +74,8 @@ details ol{padding-left:1.2em;margin:6px 0}details li{margin-bottom:6px}
 button{width:100%;min-height:48px;border-radius:10px;border:1px solid var(--lila);background:transparent;color:var(--ink);font:700 16px "D-DIN",Arial,sans-serif;cursor:pointer;margin:6px 0 10px}
 #nfcmsg{min-height:1.4em;color:var(--l2)}
 code{font:14px ui-monospace,Menlo,Consolas,monospace;color:var(--ink);overflow-wrap:anywhere}
+.hs{display:block;width:168px;margin:0 0 18px}
+.hs img{display:block;width:168px;height:73px;border-radius:4px}
 footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-align:center;color:var(--mut);font-size:13px}
 </style></head><body><main>
 
@@ -93,13 +95,14 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <a class="l pri" href="../simulator/"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg><span>Live-Demo<small>Direkt hier am Handy ausprobieren</small></span></a>
 <div class="liste">
 <a class="z" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4"/></svg><span>Lern-Bausatz<small>Ohne Vorwissen, in drei Stufen</small></span></a>
-<a class="z" href="https://github.com/DEB-Daniel/Agent-Light/blob/main/docs/ANLEITUNG.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Verkabeln, Flashen</small></span></a>
-<a class="z" href="https://github.com/DEB-Daniel/Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Notebooks</small></span></a>
+<a class="z" href="https://github.com/DEB-Daniel/DEB-Agent-Light/blob/main/docs/02_HARDWARE.md"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h6a2 2 0 0 1 2 2v12a2 2 0 0 0-2-2H4zM20 5h-6a2 2 0 0 0-2 2v12a2 2 0 0 1 2-2h6z"/></svg><span>Bauanleitung<small>Teile, Verkabeln, Flashen</small></span></a>
+<a class="z" href="https://github.com/DEB-Daniel/DEB-Agent-Light"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"/></svg><span>Code auf GitHub<small>Bridge, Firmware, Notebooks</small></span></a>
 </div>
 </section>
 
 <section aria-labelledby="h-deb">
 <h2 class="gross" id="h-deb">Digital Engineering studieren</h2>
+<a class="hs" href="https://www.hs-esslingen.de/"><img src="../logo/hs-esslingen.svg" width="168" height="73" alt="Hochschule Esslingen"></a>
 <p class="unter">Informatik, Elektrotechnik und Mechatronik in einem Studium, mit Vertiefung in Informatik, Robotik oder Medizintechnik. Diese Lampe kommt aus der Vorlesung NutzerInnenverhalten, Hochschule Esslingen, Campus Göppingen.</p>
 <dl class="zahlen"><div><dt>Semester mit Praxis­semester</dt><dd>7</dd></div><div><dt>Vertiefungen zur Wahl</dt><dd>3</dd></div><div><dt>NC, du schreibst dich direkt ein</dt><dd>Kein</dd></div></dl>
 <a class="l pri" href="https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5"/></svg><span>Studiengang DEB<small>Inhalte, Studienmodelle, Einschreibung</small></span></a>
@@ -119,7 +122,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 
 <details id="tag">
 <summary>Eigenen NFC-Tag beschreiben</summary>
-<p>Der Tag in der Lampe ist ab Werk leer. Schreib einmal diese Adresse drauf, dann öffnet sich diese Seite, sobald jemand sein Handy seitlich an die Lampe hält:<br><code id="ziel">https://deb-daniel.github.io/Agent-Light/nfc/</code></p>
+<p>Der Tag in der Lampe ist ab Werk leer. Schreib einmal diese Adresse drauf, dann öffnet sich diese Seite, sobald jemand sein Handy seitlich an die Lampe hält:<br><code id="ziel">https://deb-daniel.github.io/DEB-Agent-Light/nfc/</code></p>
 <div id="webnfc" hidden>
   <button id="schreib" type="button">Jetzt beschreiben (Android, Chrome)</button>
   <p id="nfcmsg" role="status"></p>

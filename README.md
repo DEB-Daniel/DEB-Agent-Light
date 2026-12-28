@@ -7,13 +7,25 @@
 
 **Bau dir das Licht, das dir sagt, wann dein KI-Agent dich braucht. Und lern dabei, wie es funktioniert.**
 
-<a href="https://deb-daniel.github.io/Agent-Light/"><img src="docs/img/lampe.webp" width="720" alt="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></a>
+<a href="https://deb-daniel.github.io/DEB-Agent-Light/"><img src="docs/img/lampe.webp" width="720" alt="Die Lampe leuchtet lila, solange der Agent arbeitet, und wird grün, wenn er fertig ist."></a>
 
 Lila blitzen heißt „Claude wartet auf dich“, Rot blinken heißt „Build kaputt“. Dieses Repo ist die **Lernfassung** von Agent Light: halb fertig, mit Lücken zum Selbstfüllen. Du forkst es, arbeitest dich durch neun Notebooks und hast am Ende eine Lampe auf dem Tisch, deren wichtigste Teile du selbst verstanden und gebaut hast.
 
 Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng)** an der Hochschule Esslingen, Campus Göppingen. Die Aufgaben sind so aufgebaut wie bei uns im Studium: Theorie kurz erklärt, dann selbst rechnen und programmieren, am Ende ein offenes Projekt.
 
-**[Simulator im Browser](https://deb-daniel.github.io/Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Fertige Lösung](https://github.com/DEB-Daniel/Agent-Light)**
+**[Simulator im Browser](https://deb-daniel.github.io/DEB-Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Musterlösungen](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen)**
+
+## Das brauchst du
+
+Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für die echte Lampe kommt Folgendes dazu. Die vollständige Liste mit Kauflinks steht in [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md).
+
+| | Was | Gut zu wissen |
+|---|---|---|
+| **Hardware** | Ein Board (ESP32 30-Pin empfohlen, ESP32-C3 oder ESP8266 gehen auch), ein Licht (Grove-LED-Ring mit 20 LEDs, LED-Band oder eine einzelne RGB-LED), USB-C-Kabel, das Daten überträgt | ca. 15 bis 30 €. Löten musst du nur beim ESP8266 |
+| **Software** | PC mit Windows, Linux oder macOS, [uv](https://docs.astral.sh/uv/getting-started/installation/), Chrome oder Edge zum Flashen im Browser | Optional: ein KI-Agent wie [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) oder [Antigravity](https://antigravity.google) ([so verbindest du ihn](docs/05_KI_VERBINDEN.md)) und [Ollama](https://ollama.com) für die lokale KI |
+| **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
+
+Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse, und drei KI-Tools zur Auswahl. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
 ## Loslegen
 
@@ -32,19 +44,19 @@ Kein Git? Dann **Code → Download ZIP**. Mehr Hilfe, auch für VS Code und Wind
 
 ## Der Lernpfad
 
-| | Notebook | Darum geht es | Im Studium (DEB) |
-|---|---|---|---|
-| 0 | [Start: Dein Bausatz](notebooks/1-einfach/00_start.ipynb) | Wie die Notebooks funktionieren, Teile auswählen | |
-| 1 | [Die Lichtsprache](notebooks/1-einfach/01_lichtsprache.ipynb) | Welcher Zustand gewinnt? Farben als Zahlen, eigener Zustand | Informatik 1 · NutzerInnenverhalten |
-| 2 | [Strom und LED](notebooks/1-einfach/02_strom_und_led.ipynb) | Photonen, Vorwiderstand, reicht USB für 20 LEDs? | Elektrotechnik 1 · Elektronik |
-| 3 | [Die Datenleitung](notebooks/1-einfach/03_datenleitung.ipynb) | 24 Bit pro LED, Impulse in Mikrosekunden | Elektronik · Technische Informatik |
-| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik |
-| 5 | [Licht in Bewegung](notebooks/1-einfach/05_animation.ipynb) | Atmen als Schwingung, eigener Herzschlag | Physik |
-| 6 | [Woher weiß das Licht, was Claude tut?](notebooks/1-einfach/06_hooks.ipynb) | Hooks, JSON, HTTP, Zustandsautomat | Technische Informatik |
-| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics 1 · KI-Systeme |
-| 8 | [Dein Projekt](notebooks/1-einfach/08_dein_projekt.ipynb) | Die Abschlussaufgabe: mehrere Agenten, ein Licht. Der letzte Teil ist offen. | Digitales Projekt A/B |
+| | Notebook | Darum geht es | Im Studium (DEB) | ca. Zeit |
+|---|---|---|---|---|
+| 0 | [Start: Dein Bausatz](notebooks/1-einfach/00_start.ipynb) | Wie die Notebooks funktionieren, Python-Crashkurs, Teile auswählen | NutzerInnenverhalten | 25 min |
+| 1 | [Die Lichtsprache](notebooks/1-einfach/01_lichtsprache.ipynb) | Welcher Zustand gewinnt? Farben als Zahlen, eigener Zustand | Informatik 1 · NutzerInnenverhalten | 25 min |
+| 2 | [Strom und LED](notebooks/1-einfach/02_strom_und_led.ipynb) | Photonen, Vorwiderstand, reicht USB für 20 LEDs? | Elektrotechnik 1 · Elektronik | 30 min |
+| 3 | [Die Datenleitung](notebooks/1-einfach/03_datenleitung.ipynb) | 24 Bit pro LED, Impulse in Mikrosekunden | Elektronik · Technische Informatik | 30 min |
+| 4 | [PWM und das Auge](notebooks/1-einfach/04_pwm_und_auge.ipynb) | Dimmen durch schnelles Schalten, warum halb nicht halb hell ist | Elektronik | 30 min |
+| 5 | [Licht in Bewegung](notebooks/1-einfach/05_animation.ipynb) | Atmen als Schwingung, eigener Herzschlag | Physik | 25 min |
+| 6 | [Woher weiß das Licht, was Claude tut?](notebooks/1-einfach/06_hooks.ipynb) | Hooks, JSON, HTTP, Zustandsautomat | Technische Informatik | 30 min |
+| 7 | [Eine KI, die Fehler erklärt](notebooks/1-einfach/07_ki_analyse.ipynb) | Logs filtern, Regeln, JSON-Schema, KI messen | KI & Data Analytics 1 · KI-Systeme | 45 min |
+| 8 | [Dein Projekt](notebooks/1-einfach/08_dein_projekt.ipynb) | Die Abschlussaufgabe: mehrere Agenten, ein Licht. Der letzte Teil ist offen. | Produktentwicklung 1 · Digitales Projekt A/B | 1 bis 2 Nachmittage |
 
-Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kannst also springen. Für das Projekt in Notebook 8 rechne mit ein bis zwei Nachmittagen.
+Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kannst also springen. Die Zeiten pro Notebook sind grob geschätzt, in Stufe 1 brauchst du eher länger. Für Notebook 8 rechne mit ein bis zwei Nachmittagen: erst der feste Teil (ca. 2 bis 3 Stunden), dann dein eigener, offener Teil. Dazu kommen einmal ca. 15 Minuten zum Einrichten und, wenn du die echte Lampe baust, ein Abend für Verkabeln und Flashen.
 
 ### Drei Stufen, du wählst
 
@@ -57,17 +69,6 @@ Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kann
 Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Musterlösungen liegen im Branch [`loesungen`](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen), erst selbst probieren.
 
 **Fortschritt:** Jedes Mal, wenn du in deinen Fork pushst, rechnet GitHub aus, wie viele Prüfungen schon grün sind (Tab **Actions → Fortschritt**). Lokal geht das mit `uv run python werkzeug/fortschritt.py notebooks/1-einfach` (oder deine Stufe).
-
-## Was du brauchst
-
-| Ziel | Hardware | Kosten |
-|---|---|---|
-| Notebooks und Simulator | nur deinen PC | 0 € |
-| Echtes Licht | ESP32-Board, LED-Ring, USB-Kabel | ca. 15 bis 30 € |
-| Mit Gehäuse | Zugang zu einem 3D-Drucker | ca. 2 € Filament |
-| Agent wartet auf dich | [Claude Code](https://claude.com/claude-code) (Abo), [Codex](https://developers.openai.com/codex/cli) (ChatGPT-Abo) oder [Antigravity](https://antigravity.google) (Gemini, kostenlos), [so verbindest du es](docs/05_KI_VERBINDEN.md) | optional |
-
-Genaue Liste mit Links: [Voraussetzungen](docs/00_VORAUSSETZUNGEN.md). Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
 ## Lichtsprache
 
@@ -102,8 +103,10 @@ Das Repo ist aufgebaut wie unsere Projekte im Studium: **uv** für Python, **Tes
 
 ## Und dann?
 
+<a href="https://www.hs-esslingen.de/"><img src="docs/brand/logo/hs-esslingen.svg" width="168" alt="Hochschule Esslingen"></a>
+
 Dein Fork zeigt, was du gebaut hast. Bring deine Lampe zum [Studieninfotag](https://www.hs-esslingen.de/studium/studienorientierung/studieninfotag) mit oder schick uns den Link als [Issue](https://github.com/DEB-Daniel/DEB-Agent-Light/issues), und frag uns, wie es im Studium weitergeht. Du willst dein Hobby zum Beruf machen? DEB ist zulassungsfrei, du [schreibst dich direkt ein](https://www.hs-esslingen.de/studium/bewerbung-und-studienbeginn/online-bewerben), ohne NC und ohne Auswahlverfahren. Alles zum Studiengang: [Digital Engineering (B.Eng.)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng).
 
 Fragen oder einen Fehler gefunden? [Issue aufmachen](https://github.com/DEB-Daniel/DEB-Agent-Light/issues), wir antworten.
 
-Lizenz: [MIT](LICENSE). Die Modulnamen stammen aus der [Studien- und Prüfungsordnung DEB 2.0](https://www2.hs-esslingen.de/public/Bekanntmachungen/_public/Studierende/SPO/Studiengaenge/Digital%20Engineering%20DEB%20(B.Eng.)/2.0_DEB_Stand_2026-02-03_ab_SoSe2026.pdf), die Inhalte aus dem [Modulhandbuch DEB](https://www.hs-esslingen.de/fileadmin/media/Fakultaeten/wt/Studienangebot/Bachelorstudiengaenge/DEB/Modulhandbuch_DEB-V1.2.pdf).
+Lizenz: [MIT](LICENSE). Das Logo der Hochschule Esslingen gehört der Hochschule und fällt nicht unter diese Lizenz. Agent Light ist ein Projekt von Studierenden, nicht der Hochschule selbst. Die Modulnamen stammen aus der [Studien- und Prüfungsordnung DEB 2.0](https://www2.hs-esslingen.de/public/Bekanntmachungen/_public/Studierende/SPO/Studiengaenge/Digital%20Engineering%20DEB%20(B.Eng.)/2.0_DEB_Stand_2026-02-03_ab_SoSe2026.pdf), die Inhalte aus dem [Modulhandbuch DEB](https://www.hs-esslingen.de/fileadmin/media/Fakultaeten/wt/Studienangebot/Bachelorstudiengaenge/DEB/Modulhandbuch_DEB-V1.2.pdf).
