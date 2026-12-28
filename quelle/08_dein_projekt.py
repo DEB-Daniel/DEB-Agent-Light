@@ -119,7 +119,7 @@ Rot vor der Änderung, grün danach: So weißt du, dass der Test wirklich das pr
 
 ## Schritt 3: Dein Dreh
 
-Jetzt weiß die Bridge von mehreren Agenten, aber die Lampe zeigt immer noch nur den wichtigsten. Wie sieht Linus auf einen Blick, **wie viele** Agenten laufen und **welcher** ihn braucht? Ab hier arbeitest du frei. Eine Musterlösung gibt es nicht, aber eine Beispielaufgabe, mit der du starten kannst.
+Jetzt weiß die Bridge von mehreren Agenten, aber die Lampe zeigt immer noch nur den wichtigsten. Wie sieht Linus auf einen Blick, **wie viele** Agenten laufen und **welcher** ihn braucht? Ab hier arbeitest du frei. Eine Musterlösung gibt es nicht, aber eine Beispielaufgabe, mit der du starten kannst, und eine Zusatzaufgabe, falls du danach weiterbauen willst.
 
 ### Beispielaufgabe: Jeder Agent bekommt sein Stück vom Ring
 
@@ -131,6 +131,21 @@ Fertig ist die Beispielaufgabe, wenn
 - drei Personen ohne Erklärung richtig sagen, welcher Agent gerade wartet.
 
 Damit machst du im Kleinen, was im Studium dran ist: Daten und Tests (Informatik, Produktentwicklung), LEDs ansteuern (Technische Informatik, IoT Anwendungen) und ein kurzer Test mit echten Menschen (NutzerInnenverhalten). Wie weit du gehst, entscheidest du: nur im Simulator, auf der echten Lampe oder mit einer eigenen Farbe pro Werkzeug.
+
+### Zusatzaufgabe: Die Lampe meldet sich auch mit Ton
+
+Licht siehst du nur, wenn du hinschaust. Mit einem kleinen Summer hörst du auch in der Küche, dass ein Agent dich braucht. Entwirf drei Töne, die man ohne Hinsehen unterscheiden kann: „Ich brauche dich“, „Fertig“ und „Fehler“.
+
+Zwei davon sind schon vorbereitet: Die Bridge schickt bei `agent_waiting` und `ci_failed` einen Ton mit. Hör sie dir im Simulator an (Knopf **Ton aus** anklicken). „Fertig“ ist noch stumm, und in der Firmware ist der Summer ausgeschaltet. Bauteil, Pin und Schalter stehen in [Hardware: Summer](../../docs/02_HARDWARE.md#extra-summer). Ohne Lampe geht die Aufgabe auch ganz im Simulator.
+
+Fertig ist die Zusatzaufgabe, wenn
+- ein Test prüft, dass „Fertig“ einen eigenen Ton mitschickt,
+- drei Personen mit geschlossenen Augen richtig sagen, welcher Ton was bedeutet,
+- man den Ton abschalten kann, denn nachts oder in der Bibliothek stört er.
+
+Zum Knobeln: Der Ton kommt nur, wenn sich das angezeigte Licht ändert. Was hörst du, wenn schon ein Agent wartet und ein zweiter dazukommt?
+
+[12] Wo was passiert: Welcher Zustand welchen Ton hat, steht in `bridge/agent_light/states.py` (letzter Wert, `sound`). Dieselbe Tabelle steckt als Kopie in `simulator/index.html`, ein Test passt auf, dass beide gleich bleiben. Wie ein Ton klingt, steht in der Funktion `beep`, einmal im Simulator und einmal in `firmware/src/main.cpp`.
 
 ### Oder deine eigene Aufgabe
 
