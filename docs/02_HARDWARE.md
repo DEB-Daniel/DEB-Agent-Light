@@ -22,7 +22,7 @@ Die Einkaufsliste mit Shop-Links steht in [Was du brauchst](00_VORAUSSETZUNGEN.m
 
 Das Gehäuse besteht aus Sockel, Boden mit Bajonett, einer Kassette pro Board und dem Diffusor mit Gewinde. Der Diffusor wird mit 2 Wänden und 0 % Füllung gedruckt, damit das Licht weich durchscheint.
 
-<img src="img/kassettentausch.webp" width="600" alt="Eine Kassette mit ESP32-C3 wird in den Boden gesetzt.">
+<img src="img/kassettentausch.webp" width="720" alt="Drei Kassetten für ESP32, ESP32-C3 und ESP8266. Die mit dem ESP32-C3 wird gerade in den Boden gesetzt.">
 
 Druckdateien (3MF), CAD-Dateien (STEP), Einstellungen und Druckzeiten findest du im Ordner [`gehaeuse/`](../gehaeuse/). Ohne Drucker: Ring und Board einfach auf den Tisch legen, ein Blatt Papier darüber wirkt schon als Diffusor.
 
@@ -79,7 +79,7 @@ Warum gerade 350 mA für USB 2.0? Das rechnest du in [Notebook 2](../notebooks/1
 
 ## 5. Firmware aufspielen
 
-**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/DEB-Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf das Board spielen“. Keine Installation nötig. Es gibt fertige Varianten für den Ring mit 20 LEDs und für die einzelne RGB-LED an den Standard-Pins (die RGB-Variante ist noch nicht auf echter Hardware getestet). Hast du ein LED-Band oder etwas in `lampe.ini` geändert, nimm den zweiten Weg.
+**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/DEB-Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf den Mikrocontroller spielen“. Keine Installation nötig. Es gibt fertige Varianten für den Ring mit 20 LEDs und für die einzelne RGB-LED an den Standard-Pins (die RGB-Variante ist noch nicht auf echter Hardware getestet). Hast du ein LED-Band oder etwas in `lampe.ini` geändert, nimm den zweiten Weg.
 
 **Selbst bauen** (mit deiner `lampe.ini`, und für die Abschlussaufgabe): Im Hauptordner deines Forks einmal
 

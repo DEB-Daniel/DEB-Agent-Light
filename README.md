@@ -25,7 +25,7 @@ Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für 
 | **Software** | PC mit Windows, Linux oder macOS, [uv](https://docs.astral.sh/uv/getting-started/installation/), Chrome oder Edge zum Flashen im Browser | Optional: ein KI-Agent wie [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) oder [Antigravity](https://antigravity.google) ([so verbindest du ihn](docs/05_KI_VERBINDEN.md)) und [Ollama](https://ollama.com) für die lokale KI |
 | **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien (3MF) und CAD (STEP) im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
 
-<img src="docs/img/explosion.webp" width="720" alt="Die Lampe in Einzelteilen: Diffusor, LED-Ring, Sockel, Kassette mit dem Board, Boden.">
+<img src="docs/img/explosion.webp" width="720" alt="Die Lampe in Einzelteilen: Diffusor, LED-Ring, Sockel, Kassette mit dem Mikrocontroller, Boden.">
 
 Der Bausatz ist modular: drei Boards, Ring, LED-Band oder einzelne RGB-LED, mit oder ohne Gehäuse, und drei KI-Tools zur Auswahl. Was du gebaut hast, stellst du in einer einzigen Datei ein, [`firmware/lampe.ini`](firmware/lampe.ini).
 
