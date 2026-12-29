@@ -19,7 +19,7 @@ Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
 
 Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir dein Slicer.
 
-> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Die Klicks und das Gewinde dieser Fassung sind am Rechner geprüft, der komplette Testdruck läuft noch.
+> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Die Klicks und das Gewinde dieser Fassung sind am Rechner geprüft, der komplette Testdruck läuft noch. In der Kassette für den ESP32 sitzt das Board seit dem 29.12.2026 seitlich enger, auch das ist noch nicht probegedruckt.
 
 **Nur, wenn du willst:**
 
@@ -33,7 +33,7 @@ Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir
 
 - **Ausrichtung:** Dreh die Teile im Slicer so: Diffusor mit der Decke auf die Platte, Boden mit der Schrift auf die Platte.
 - **Diffusor:** 2 Wände, **0 % Füllung**, sonst siehst du das Füllmuster im Licht. Stützen an, „Nur auf Druckplatte“ **aus**: Sie stehen innen unter dem Absatz und lassen sich herausbrechen.
-- **LED-Band-Träger:** Er liegt in der Datei schon richtig, der glatte Rand auf der Platte und die Rastfüße nach oben. So braucht er keine Stützen. Diese Fassung vom 29.12.2026 ist gerechnet, aber noch nicht probegedruckt.
+- **LED-Band-Träger:** Er liegt in der Datei schon richtig, der glatte Rand auf der Platte und die Rastfüße nach oben. So braucht er keine Stützen. Diese Fassung vom 29.12.2026 ist probegedruckt und rastet im Sockel ein.
 - **Schrift und Logo** sind eigene Körper. Mit zwei Farben druckst du sie weiß, mit nur einer Farbe lässt du alles schwarz.
 - **Drucker:** Das größte Teil misst 86 × 86 mm. Das passt auf jeden üblichen Drucker.
 
