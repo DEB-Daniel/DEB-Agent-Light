@@ -97,6 +97,14 @@ def test_subagents_do_not_hide_each_other():
     assert light(c) == "idle"
 
 
+def test_finished_subagent_does_not_hide_the_main_agent():
+    c = client()
+    hook(c, "UserPromptSubmit")
+    hook(c, "SubagentStart", agent_id="a1")
+    hook(c, "SubagentStop", agent_id="a1")
+    assert light(c) == "agent_working"            # der Hauptagent arbeitet weiter
+
+
 def test_stragglers_after_stop_are_ignored():
     t = [0.0]
     c = TestClient(create_app(Engine(clock=lambda: t[0]), token="", tick_s=0, provider=None, repos=[]))

@@ -55,6 +55,8 @@ pruefe("Agent wartet schlägt Build rot", wichtigster([("ci_failed", 1), ("agent
 pruefe("Build läuft schlägt Agent arbeitet", wichtigster([("agent_working", 5), ("ci_running", 1)]) == "ci_running")
 pruefe("Gleiche Prio: der neuere gewinnt", wichtigster([("ci_passed", 1), ("agent_done", 2)]) == "agent_done",
        "Bei gleicher Priorität entscheidet seit.")
+pruefe("… egal, was zuerst in der Liste steht", wichtigster([("agent_done", 2), ("ci_passed", 1)]) == "agent_done",
+       "Vergleich seit, nicht die Reihenfolge in der Liste.")
 
 # %% md
 ## Frage: Warum gewinnt „Agent wartet“ sogar gegen einen roten Build?
@@ -81,7 +83,8 @@ def hex_zu_rgb(text):
     #3? ...   # TODO
 
 # %% code
-pruefe("Lila", hex_zu_rgb("#8B2BE2") == (139, 43, 226))
+pruefe("Lila", hex_zu_rgb("#8B2BE2") == (139, 43, 226),
+       f"Du hast {hex_zu_rgb('#8B2BE2')!r}. Gesucht sind drei Zahlen in runden Klammern (ein Tupel).")
 pruefe("Weiß", hex_zu_rgb("#FFFFFF") == (255, 255, 255))
 pruefe("Kleinbuchstaben gehen auch", hex_zu_rgb("#00e676") == (0, 230, 118))
 
@@ -127,6 +130,6 @@ farbe(c, f"pr_reviewed · nächste Farbe: {naechster} (Abstand {abstaende[naechs
 # %% md
 ## Geschafft
 
-Deine Regel aus Aufgabe 1 entscheidet auch in der echten Bridge. Willst du `pr_reviewed` wirklich einbauen: in `bridge/agent_light/states.py` eintragen, einen Test schreiben, Pull Request aufmachen. So läuft Softwareentwicklung im Team, und so lernt man es in **Produktentwicklung 1** (3. Semester: GitHub, Pull Requests, Testautomatisierung).
+Deine Regel aus Aufgabe 1 entscheidet auch in der echten Bridge. Willst du `pr_reviewed` wirklich einbauen: in `bridge/agent_light/states.py` eintragen, dieselben Werte in die Tabelle `looks` in `simulator/index.html`, die LED-Farbe in `firmware/src/led_colors.h`, die Bildschirmfarbe in `docs/brand/tokens.css`, den Zustand in die Liste `STATES` in `docs/farbplan/build.py` und eine Zeile in `docs/FARBPLAN.md`. Vergisst du eine Stelle, sagt es dir `uv run pytest`. Dann einen eigenen Test schreiben und einen Pull Request aufmachen. So läuft Softwareentwicklung im Team, und so lernt man es in **Produktentwicklung 1** (3. Semester: GitHub, Pull Requests, Testautomatisierung).
 
 **Weiter:** [2 · Strom und LED](02_strom_und_led.ipynb)

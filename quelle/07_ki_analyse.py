@@ -212,7 +212,8 @@ def trefferquote(vorhersage, faelle):
 # %% code
 q = trefferquote(mini_ki, faelle)
 pruefe("Quote zwischen 0 und 1", 0 <= q <= 1)
-pruefe("Richtig gezählt", abs(q - sum(mini_ki(f["log"]) == f["expected"] for f in faelle) / len(faelle)) < 1e-9)
+probe = [{"log": "a", "expected": "lint"}, {"log": "b", "expected": "infra"}, {"log": "c", "expected": "lint"}, {"log": "d", "expected": "flaky"}]
+pruefe("Richtig gezählt", trefferquote(lambda log: "lint", probe) == 0.5, "Bei 2 richtigen von 4 Fällen muss 0.5 rauskommen.")
 print(f"Mini-KI nur mit Regeln: {q:.0%}\n")
 for f in faelle:
     tipp = mini_ki(f["log"])

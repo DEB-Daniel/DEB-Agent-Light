@@ -36,13 +36,17 @@ Druckdateien (3MF), CAD-Dateien (STEP), Einstellungen und Druckzeiten findest du
 | ESP32-C3 | GPIO 7 |
 | D1 mini (ESP8266) | D2 (GPIO 4) |
 
-Achte auf **DIN** (Daten rein), nicht DOUT. Schaltpläne für Ring und einzelne RGB-LED: [`docs/img/`](img/).
+Achte auf **DIN** (Daten rein), nicht DOUT. So sieht es fertig aus:
+
+![Schaltplan LED-Ring](img/schaltplan-streifen.svg)
 
 **LED-Band:** genauso wie der Ring: 5 V, GND und DIN an den Daten-Pin. Die Pfeile auf dem Band zeigen, wo die Daten hinfließen, angeschlossen wird am Anfang.
 
-**Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Bei 60 LEDs pro Meter passen außen und innen je **10 LEDs** (16,7 cm), beide Bänder müssen gleich viele haben. `led_anzahl` bleibt also bei `10` oder `auto`. Kleb das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
+**Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Bei 60 LEDs pro Meter passen außen und innen je **10 LEDs** (16,7 cm), beide Bänder müssen gleich viele haben. `led_anzahl` bleibt also bei `10` oder `auto`. Setz das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
 
 **Eine RGB-LED** (Minimal-Variante): längstes Bein an GND, die drei anderen je über 220 Ω an drei Pins (Standard siehe unten). Warum Grün und Blau dann dunkler wirken als Rot, findest du in Notebook 2 heraus.
+
+![Schaltplan RGB-LED](img/schaltplan-rgb-led.svg)
 
 Du nimmst andere Pins? Kein Problem, das stellst du im nächsten Schritt ein.
 
@@ -75,7 +79,7 @@ Warum gerade 350 mA für USB 2.0? Das rechnest du in [Notebook 2](../notebooks/1
 
 ## 5. Firmware aufspielen
 
-**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/DEB-Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf das Board spielen“. Keine Installation nötig. Es gibt fertige Varianten für Ring oder Band und für die einzelne RGB-LED an den Standard-Pins (die RGB-Variante ist noch nicht auf echter Hardware getestet). Hast du etwas in `lampe.ini` geändert, nimm den zweiten Weg.
+**Am einfachsten: im Browser.** Öffne die [Flash-Seite](https://deb-daniel.github.io/DEB-Agent-Light/flash/) in Chrome oder Edge, steck das Board per USB an, wähle deine Variante und klick auf „Auf das Board spielen“. Keine Installation nötig. Es gibt fertige Varianten für den Ring mit 20 LEDs und für die einzelne RGB-LED an den Standard-Pins (die RGB-Variante ist noch nicht auf echter Hardware getestet). Hast du ein LED-Band oder etwas in `lampe.ini` geändert, nimm den zweiten Weg.
 
 **Selbst bauen** (mit deiner `lampe.ini`, und für die Abschlussaufgabe): Im Hauptordner deines Forks einmal
 

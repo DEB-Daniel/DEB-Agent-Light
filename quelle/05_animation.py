@@ -57,6 +57,7 @@ def breathe(p):
 # %% code
 pruefe("Startet dunkel", abs(breathe(0) - 0.15) < 0.01)
 pruefe("Hell in der Mitte", abs(breathe(0.5) - 1.0) < 0.01)
+pruefe("Weich wie ein Pendel", abs(breathe(0.125) - 0.274) < 0.01, "Nicht geradlinig hoch und runter: Nutze den Kosinus.")
 spruenge = max(abs(breathe((i + 1) / 100) - breathe(i / 100)) for i in range(100))
 pruefe("Keine Sprünge", spruenge < 0.05, "Atmen ist weich. Nutze den Kosinus.")
 kurve(breathe, "breathe", "#FFFFFF")
@@ -100,7 +101,7 @@ periode_ms = 1200  # LÖSUNG
 werte = [herzschlag(i / 400) for i in range(401)]
 pruefe("Nie ganz aus", min(werte) >= 0.1 - 1e-9)
 pruefe("Nicht heller als 1", max(werte) <= 1.0 + 1e-9)
-spitzen = sum(1 for i in range(1, 400) if werte[i] > 0.8 and werte[i] >= werte[i - 1] and werte[i] > werte[i + 1])
+spitzen = sum(1 for i in range(400) if werte[i] > 0.8 and werte[i] >= werte[i - 1 if i else 399] and werte[i] > werte[i + 1])
 pruefe("Zwei Schläge", spitzen == 2, f"Gefunden: {spitzen} Spitzen über 0.8.")
 pruefe("Nicht zu schnell", periode_ms >= 1000, f"periode_ms ist {periode_ms}. Mindestens 1000, dann sind es sicher höchstens 3 Blitze in einer Sekunde.")
 kurve(herzschlag, "herzschlag", "#FF1E1E")
@@ -119,12 +120,13 @@ Deine Funktionen gibt es fast 1:1 auf dem ESP. In `firmware/src/anim.h` steht `b
 case BREATHE: return 0.15f + 0.85f * (0.5f - 0.5f * cosf(2 * PI * p));
 ```
 
-Willst du `herzschlag` wirklich einbauen, brauchst du vier Stellen:
+Willst du `herzschlag` wirklich einbauen, brauchst du fünf Stellen:
 
 1. `firmware/src/anim.h`: neuer Wert im `enum Anim`, in `parseAnim` und ein `case` in `level`
-2. `simulator/index.html`: dieselbe Formel in der Funktion `level`
+2. `simulator/index.html`: dieselbe Formel in der Funktion `level`, und oben in der Tabelle `looks` beim Zustand die neue `anim`
 3. `protocol/schema.json`: den neuen Namen bei `anim` eintragen
 4. `bridge/agent_light/states.py`: einem Zustand die Animation geben
+5. `docs/farbplan/build.py`: dieselbe Formel in `level`, danach baut `uv run python docs/farbplan/build.py` die Bilder neu
 
 Dann Pull Request aufmachen. Die CI baut die Firmware und prüft, dass Simulator und Bridge zusammenpassen.
 

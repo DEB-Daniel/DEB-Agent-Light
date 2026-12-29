@@ -49,7 +49,7 @@ Regeln: flach, ohne Verlauf und Schatten, Lila nur für die Lichter, DEB weiß a
 | `--l2` | `#b57cf2` | `#8B2BE2` | Lila als Text oder Link |
 | `--aus` | `#46424e` | `#d9d6de` | LED aus (Ringpunkte in Logo und Seiten) |
 
-Kontrast geprüft (WCAG AA): Text und leiser Text liegen auf beiden Flächen über 4,5 : 1. Lila als Text ist auf Dunkel `#b57cf2` (6,4 : 1), auf Weiß `#8B2BE2` (5,9 : 1).
+Kontrast geprüft (WCAG AA): Text und leiser Text liegen auf beiden Flächen über 4,5 : 1. Lila als Text ist auf Dunkel `#b57cf2` (6,3 : 1), auf Weiß `#8B2BE2` (5,9 : 1).
 
 ## Licht
 

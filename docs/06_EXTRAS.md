@@ -11,7 +11,9 @@ Notebook 7 zeigt, wie das funktioniert. So schaltest du es in der Bridge ein:
    ```
    AGENT_LIGHT_REPOS=dein-name/dein-repo
    OLLAMA_MODEL=qwen2.5:3b
+   GITHUB_TOKEN=dein-token
    ```
+   Den Token brauchst du, sonst gibt GitHub das Log nicht heraus und die KI sieht nur, welcher Schritt fehlgeschlagen ist: GitHub → Settings → Developer settings → Fine-grained tokens, nur dein Repo auswählen, Berechtigung „Actions: Read-only“. Er bleibt in `.env` auf deinem PC.
 3. Bridge neu starten. Wird ein Build rot, holt die Bridge das Log, lässt es von der KI erklären und zeigt die Erklärung im Simulator.
 4. Wie gut ist dein Modell? `uv run python -m agent_light.eval` prüft typische CI-Fehler und zeigt die Trefferquote.
    Zum Vergleich: `qwen2.5:7b` hat auf einem Laptop mit 4-GB-Grafikkarte 19 von 20 Fällen richtig erkannt (Dezember 2026) und braucht etwa 20 Sekunden pro Log, beim ersten Mal rund eine Minute. Für das kleinere `qwen2.5:3b` haben wir noch keine Messung.

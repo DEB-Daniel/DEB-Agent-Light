@@ -79,6 +79,8 @@ def apply(engine, payload: dict, tool: str, state: str | None, ended: dict[str, 
     ev, now = payload.get("hook_event_name", ""), engine.clock()
     src = source_id(payload, tool)
     session = src.split("/")[0]
+    if ev == "SubagentStop" and src == session:
+        return   # nur der Unteragent ist fertig, der Hauptagent arbeitet weiter
     family = [s for s in engine.entries if s == session or s.startswith(session + "/")]
     old = engine.entries.get(src)
     for s in [s for s, t in ended.items() if now - t >= LATE_S]:
