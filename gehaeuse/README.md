@@ -27,12 +27,13 @@ Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir
 |---|---|---|---|
 | Fugenring | [3MF](druck/07_Fugenring.3mf) | [STEP](step/07_Fugenring.step) | füllt die Fuge zwischen Sockel und Diffusor, falls sie dich stört |
 | Gummifüße (TPU) | [3MF](druck/08_Gummifuesse.3mf) | [STEP](step/08_Gummifuesse.step) | gegen Rutschen, gekaufte Klebefüße (Ø 10 × 3 mm) gehen auch |
-| LED-Band-Träger | [3MF](druck/09_LED-Band-Traeger.3mf) | [STEP](step/09_LED-Band-Traeger.step) | hält ein LED-Band statt des Rings, das Band ohne Silikonhülle |
+| LED-Band-Träger | [3MF](druck/09_LED-Band-Traeger.3mf) | [STEP](step/09_LED-Band-Traeger.step) | ersetzt den LED-Ring: rastet im Sockel ein, mit Platz für ein Band (bis 12 mm breit, ohne Silikonhülle) außen und eins innen. [So schließt du es an](../docs/02_HARDWARE.md#3-verkabeln) |
 
 ## So druckst du
 
 - **Ausrichtung:** Dreh die Teile im Slicer so: Diffusor mit der Decke auf die Platte, Boden mit der Schrift auf die Platte.
 - **Diffusor:** 2 Wände, **0 % Füllung**, sonst siehst du das Füllmuster im Licht. Stützen an, „Nur auf Druckplatte“ **aus**: Sie stehen innen unter dem Absatz und lassen sich herausbrechen.
+- **LED-Band-Träger:** Dreh ihn im Slicer um, sodass der glatte Rand auf der Platte liegt und die Rastfüße nach oben zeigen. So braucht er keine Stützen. Diese Fassung vom 29.12.2026 ist gerechnet, aber noch nicht probegedruckt.
 - **Schrift und Logo** sind eigene Körper. Mit zwei Farben druckst du sie weiß, mit nur einer Farbe lässt du alles schwarz.
 - **Drucker:** Das größte Teil misst 86 × 86 mm. Das passt auf jeden üblichen Drucker.
 
