@@ -43,7 +43,7 @@ Der **Mittelwert** des Signals ist genau der Tastgrad. Weil das Auge über einig
 
 Die ESP-Firmware nutzt für die einzelne RGB-LED **1 kHz**. Warum nicht 50 Hz? Und warum kann eine LED mit 1 kHz auf einem Handyvideo trotzdem flackern oder Streifen zeigen?
 
-ANTWORT: Unter etwa 60–90 Hz sieht man das Flimmern direkt. Bei 1 kHz sieht man es nicht mehr. Bei schnellen Augenbewegungen sieht man manche Lichter aber noch bis etwa 2 kHz als Punktspur (Perlenschnur-Effekt), die Empfehlung IEEE 1789 hält volle PWM deshalb erst über 1,25 kHz für ganz unbedenklich. Eine Kamera belichtet zeilenweise in sehr kurzen Zeiten, dann erwischt sie mal An-, mal Aus-Phasen, und es entstehen Streifen. Die LEDs im Ring (WS2813) haben laut Datenblatt eine eigene PWM mit 2 kHz, bei LED-Bändern mit WS2812B sind es nur gut 400 Hz.
+ANTWORT: Unter etwa 60–90 Hz sieht man das Flimmern direkt. Bei 1 kHz sieht man es nicht mehr. Bei schnellen Augenbewegungen sieht man manche Lichter aber noch bis etwa 2 kHz als Punktspur (Perlenschnur-Effekt), die Empfehlung IEEE 1789 stuft volle PWM deshalb erst über 1,25 kHz als risikoarm ein und erst über 3 kHz als ganz unbedenklich. Eine Kamera belichtet zeilenweise in sehr kurzen Zeiten, dann erwischt sie mal An-, mal Aus-Phasen, und es entstehen Streifen. Die LEDs im Ring (WS2813) haben laut Datenblatt eine eigene PWM mit 2 kHz, bei LED-Bändern mit WS2812B sind es nur gut 400 Hz.
 
 ## Aufgabe 2: Wie viele Stufen hat die Helligkeit?
 
@@ -89,6 +89,7 @@ def empfunden(y):
 
 # %% code
 pruefe("Aus = 0", empfunden(0) == 0)
+pruefe("Ganz dunkel", abs(empfunden(0.005) - 4.52) < 0.01, "Bis y = 0.008856 gilt die erste Zeile der Formel: 903.3 * y.")
 pruefe("Voll = 100", abs(empfunden(1) - 100) < 1e-9)
 pruefe("Halbe Leistung ≈ 76 % Helligkeit", abs(empfunden(0.5) - 76.07) < 0.1)
 kurve(lambda y: empfunden(y) / 100, "empfundene Helligkeit über Leistung (Tastgrad)")
