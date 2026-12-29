@@ -40,6 +40,8 @@ Achte auf **DIN** (Daten rein), nicht DOUT. Schaltpläne für Ring und einzelne 
 
 **LED-Band:** genauso wie der Ring: 5 V, GND und DIN an den Daten-Pin. Die Pfeile auf dem Band zeigen, wo die Daten hinfließen, angeschlossen wird am Anfang.
 
+**Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Bei 60 LEDs pro Meter passen außen und innen je **10 LEDs** (16,7 cm), beide Bänder müssen gleich viele haben. `led_anzahl` bleibt also bei `10` oder `auto`. Kleb das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
+
 **Eine RGB-LED** (Minimal-Variante): längstes Bein an GND, die drei anderen je über 220 Ω an drei Pins (Standard siehe unten). Warum Grün und Blau dann dunkler wirken als Rot, findest du in Notebook 2 heraus.
 
 Du nimmst andere Pins? Kein Problem, das stellst du im nächsten Schritt ein.
