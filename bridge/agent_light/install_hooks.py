@@ -297,7 +297,7 @@ def main(argv: list[str] | None = None) -> None:
     if not tools:
         sys.exit("Kein KI-Tool gefunden. Installiere zuerst eins davon und starte es einmal:\n"
                  "  Claude Code, Codex (ChatGPT) oder Antigravity (Gemini)\n"
-                 "Wie das geht, steht in docs/ANLEITUNG.md, Abschnitt „Einen Agenten verbinden“.")
+                 "Wie das geht, steht in docs/05_KI_VERBINDEN.md.")
     for tool in tools:
         name, next_step = TOOLS[tool]
         changed = False

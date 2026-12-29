@@ -28,7 +28,7 @@ Das solltest du sehen, auf der Lampe und im Simulator auf http://localhost:8787:
 | Es fragt dich um Erlaubnis | blitzt zweimal hell lila, dann Pause |
 | Es ist fertig | blitzt grün |
 
-Alle Farben stehen im [Farbplan](FARBPLAN.md). Mehrere Tools gleichzeitig sind kein Problem, jede Sitzung zählt für sich.
+Alle Farben stehen im [Farbplan](FARBPLAN.md). Verschiedene Tools gleichzeitig sind kein Problem. Zwei Fenster desselben Tools überschreiben sich noch: Das löst du in der Abschlussaufgabe ([Notebook 8](../notebooks/1-einfach/08_dein_projekt.ipynb)).
 
 Deine bisherigen Einstellungen bleiben erhalten, vorher wird eine Sicherung `.bak` angelegt. Läuft Agent Light nicht, arbeitet dein KI-Tool normal weiter. Es zählen nur Sitzungen auf diesem PC. Für Claude in der Cloud gibt es einen Umweg, siehe [Cloud-Sitzungen](CLOUD.md).
 
@@ -91,7 +91,7 @@ Codex, Antigravity und Gemini CLI prüft ein automatischer Test jede Woche. Das 
 | „Agent Light läuft gerade nicht“ | `start.bat` doppelklicken und das Fenster offen lassen |
 | Nichts passiert | Das KI-Tool ganz beenden und neu starten. Bei Codex `/hooks` prüfen |
 | Claude Code unter Windows: nichts passiert | Git for Windows fehlt. Installieren, dann Claude Code neu starten |
-| Simulator leuchtet, Lampe nicht | Es liegt an der Lampe, weiter mit [Schritt 4](02_HARDWARE.md) |
+| Simulator leuchtet, Lampe nicht | Es liegt an der Lampe, weiter mit [Schritt 6](02_HARDWARE.md#6-mit-dem-pc-verbinden) |
 | Blitzt weiter lila, obwohl nichts offen ist | Eine abgebrochene Frage meldet nicht jedes Tool. Die nächste Aufgabe oder „Licht zurücksetzen“ im Simulator (Taste 0) räumt auf |
 | Ordner von Agent Light verschoben | `verbinden.bat` nochmal doppelklicken |
 

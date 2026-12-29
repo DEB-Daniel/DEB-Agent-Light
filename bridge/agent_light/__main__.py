@@ -69,7 +69,8 @@ def main() -> None:
     port = int(os.environ.get("AGENT_LIGHT_PORT", "8787"))
     lan = host != "127.0.0.1"
     if already_running(port):
-        print(f"Agent Light läuft schon: http://localhost:{port} (beenden mit stop.bat)")
+        print(f"Agent Light läuft schon: http://localhost:{port}"
+              " (beenden: das andere Fenster schließen, unter Windows auch stop.bat)")
         if "--open" in sys.argv:
             webbrowser.open(f"http://localhost:{port}")
         return

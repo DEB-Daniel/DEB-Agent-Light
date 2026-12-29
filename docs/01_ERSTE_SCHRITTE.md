@@ -73,7 +73,7 @@ Der Simulator zeigt das Licht im Browser, ganz ohne Hardware.
 - **macOS / Linux:** `sh start.sh`
 - oder von Hand: `uv run agent-light --open`
 
-Es öffnet sich ein Terminal-Fenster und der Browser mit http://127.0.0.1:8787. **Lass das Terminal offen**, es ist die Bridge. Beenden kannst du sie mit `Strg` + `C` oder indem du das Fenster schließt. Meldet sie, dass Port 8787 belegt ist, läuft sie schon in einem anderen Fenster.
+Es öffnet sich ein Terminal-Fenster und der Browser mit http://127.0.0.1:8787. **Lass das Terminal offen**, es ist die Bridge. Beenden kannst du sie mit `Strg` + `C` oder indem du das Fenster schließt. Meldet sie „Agent Light läuft schon“, läuft sie schon in einem anderen Fenster.
 
 Im Browser steht oben „mit Bridge verbunden“. Klick auf **Demo abspielen** und schau dir alle Zustände an. In Notebook 6 lässt du das Licht dann selbst klingeln.
 

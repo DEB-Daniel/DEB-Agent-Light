@@ -60,14 +60,17 @@ So machen wir jede Änderung, auch kleine:
 
 Warum der Aufwand? Weil man in einem halben Jahr noch nachlesen kann, **warum** etwas so ist. Und weil nichts in `main` landet, das die Tests nicht bestanden hat.
 
-## CI: GitHub prüft jeden Push
+## CI: GitHub prüft deine Änderungen
 
-**CI** heißt Continuous Integration. Bei jedem Push startet GitHub einen frischen Rechner, richtet das Projekt mit `uv sync` ein und lässt alles laufen. Die Anweisungen dafür stehen in `.github/workflows/`:
+**CI** heißt Continuous Integration. Bei jedem Push auf `main` und in jedem Pull Request startet GitHub einen frischen Rechner, richtet das Projekt mit `uv sync` ein und lässt alles laufen. Die Anweisungen dafür stehen in `.github/workflows/`:
 
 | Workflow | Was er tut |
 |---|---|
 | `ci.yml` | ruff, alle Tests der Bridge und ein Firmware-Build mit deiner `lampe.ini`. Rot heißt: Etwas ist kaputt. |
 | `fortschritt.yml` | Führt deine Notebooks aus und zählt die grünen Haken. Wird nie rot, ist nur deine Übersicht. |
+| `betriebssysteme.yml` | Prüft in Pull Requests, ob alles auf Windows, macOS und Linux läuft. |
+| `ki-tools.yml` | Prüft jede Woche Codex, Antigravity und Gemini CLI mit den echten Programmen. In Forks aus. |
+| `pages.yml` | Baut die Projektseite. In Forks aus. |
 
 Das Ergebnis siehst du im Tab **Actions** und als grüner Haken oder rotes Kreuz neben jedem Commit.
 
