@@ -62,7 +62,7 @@ Auf der LED leuchten schon kleine Beimischungen stark und machen die Farbe blass
 
 ## Farben ändern
 
-Bildschirm, Muster und Helligkeit stehen in [`states.py`](../bridge/agent_light/states.py), die LED-Werte in [`led_colors.h`](../firmware/src/led_colors.h). Danach die Bilder neu bauen und die Tabelle oben anpassen:
+Bildschirm, Muster und Helligkeit stehen in [`states.py`](../bridge/agent_light/states.py), die LED-Werte in [`led_colors.h`](../firmware/src/led_colors.h). Dieselben Werte stehen als Kopie in `simulator/index.html` (Block `looks`), `docs/brand/tokens.css`, `docs/brand/BRAND.md`, `docs/site/index.html` und `docs/site/nfc/index.html`. Danach die Tabelle oben anpassen und die Bilder neu bauen (`farbplan.png` ist ein Bildschirmfoto von `farbplan.html?still` in 1920 × 1080):
 
 ```bash
 uv run python docs/farbplan/build.py

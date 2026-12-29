@@ -72,7 +72,7 @@ Notebooks 0 bis 7 dauern zusammen etwa 4 Stunden, jedes steht für sich, du kann
 
 Die Prüfzellen sind in allen Stufen gleich. Wechseln geht jederzeit. Die Musterlösungen liegen im Branch [`loesungen`](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen), erst selbst probieren.
 
-**Fortschritt:** Jedes Mal, wenn du in deinen Fork pushst, rechnet GitHub aus, wie viele Prüfungen schon grün sind (Tab **Actions → Fortschritt**). Lokal geht das mit `uv run python werkzeug/fortschritt.py notebooks/1-einfach` (oder deine Stufe).
+**Fortschritt:** Jedes Mal, wenn du geänderte Notebooks in deinen Fork pushst, rechnet GitHub aus, wie viele Prüfungen schon grün sind (Tab **Actions → Fortschritt**). Lokal geht das mit `uv run python werkzeug/fortschritt.py notebooks/1-einfach` (oder deine Stufe).
 
 ## Lichtsprache
 

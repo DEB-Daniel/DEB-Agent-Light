@@ -13,7 +13,8 @@
 | Board wird beim Flashen nicht gefunden | Anderes USB-Kabel (viele laden nur). Windows: CH340-Treiber für ESP32 30-Pin und D1 mini installieren. Linux: `sudo usermod -aG dialout $USER`, neu anmelden. |
 | Board startet neu, wenn es hell wird | USB liefert zu wenig Strom. In `firmware/lampe.ini` `strom_ma = 350` eintragen und neu aufspielen. |
 | Build: Pin passt nicht zum Board | Die Meldung sagt, welcher Pin. In `firmware/lampe.ini` ändern oder `auto` eintragen. |
-| `Port 8787 belegt` | Die Bridge läuft schon in einem anderen Fenster. Das nutzen oder dort mit `Strg` + `C` beenden. |
+| `Agent Light läuft schon` | Die Bridge läuft schon in einem anderen Fenster. Das nutzen oder dort mit `Strg` + `C` beenden. |
+| `address already in use` | Ein anderes Programm nutzt Port 8787. Beende es und starte Agent Light neu. |
 | Im Fork gibt es keinen Tab **Issues** | Ist bei Forks aus. **Settings → General → Features → Issues** anhaken. |
 | Mein Pull Request ging ans Original-Repo | Schließen und neu öffnen, dabei oben bei **base repository** deinen eigenen Fork wählen. |
 | Upload hängt | BOOT-Taste halten, kurz RESET drücken, BOOT loslassen, nochmal. |
