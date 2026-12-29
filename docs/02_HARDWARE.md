@@ -42,6 +42,10 @@ Achte auf **DIN** (Daten rein), nicht DOUT. So sieht es fertig aus:
 
 **LED-Band:** genauso wie der Ring: 5 V, GND und DIN an den Daten-Pin. Die Pfeile auf dem Band zeigen, wo die Daten hinfließen, angeschlossen wird am Anfang.
 
+<img src="img/licht_tausch.webp" width="720" alt="Der LED-Ring kommt aus dem Sockel, der Träger mit dem LED-Band rastet an derselben Stelle ein und leuchtet lila.">
+
+Im Gehäuse sitzt das Band auf dem [Band-Träger](../gehaeuse/). Er rastet im Sockel ein, genau dort, wo sonst der Ring liegt.
+
 **Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Wie viele LEDs passen, hängt vom Band ab:
 
 | Band | außen | innen | `led_anzahl` |
