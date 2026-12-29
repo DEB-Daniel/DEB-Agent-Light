@@ -42,7 +42,14 @@ Achte auf **DIN** (Daten rein), nicht DOUT. So sieht es fertig aus:
 
 **LED-Band:** genauso wie der Ring: 5 V, GND und DIN an den Daten-Pin. Die Pfeile auf dem Band zeigen, wo die Daten hinfließen, angeschlossen wird am Anfang.
 
-**Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Bei 60 LEDs pro Meter passen außen und innen je **10 LEDs** (16,7 cm), beide Bänder müssen gleich viele haben. `led_anzahl` bleibt also bei `10` oder `auto`. Setz das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
+**Zwei LED-Bänder** (innen und außen am [Band-Träger](../gehaeuse/), für mehr Licht): Schließ beide gleich an, also beide an 5 V, GND und **denselben** Daten-Pin. Sie zeigen dann dasselbe Bild. Wie viele LEDs passen, hängt vom Band ab:
+
+| Band | außen | innen | `led_anzahl` |
+|---|---|---|---|
+| 60 LEDs pro Meter | 10 | 10 | `auto` oder `10` |
+| dicht bestückt, LED an LED (unser Band) | etwa 24 | etwa 23 | zählen, z. B. `24` |
+
+Die Regel dahinter: Zähl die LEDs am längeren Band und trag diese Zahl ein. Das kürzere Band zeigt dann einfach die ersten LEDs. Setz das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
 
 **Eine RGB-LED** (Minimal-Variante): längstes Bein an GND, die drei anderen je über 220 Ω an drei Pins (Standard siehe unten). Warum Grün und Blau dann dunkler wirken als Rot, findest du in Notebook 2 heraus.
 
@@ -58,7 +65,7 @@ Weil der Bausatz modular ist, sagst du der Firmware, was du gebaut hast. Das pas
 |---|---|---|
 | `board` | dein Mikrocontroller | `esp32` · `esp32c3` · `esp8266` |
 | `licht` | was leuchtet | `ring` · `band` · `rgb` |
-| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring. `auto` = 20 beim Ring, 10 beim Band |
+| `led_anzahl` | wie viele LEDs (Ring und Band) | Zahl, z. B. `20` für den Grove-Ring. `auto` = 20 beim Ring, 10 beim Band. Sitzen die LEDs auf deinem Band dichter, zähl sie |
 | `pin_daten` | GPIO der Datenleitung (Ring und Band) | Zahl oder `auto` (Tabelle oben) |
 | `farbfolge` | Reihenfolge der Farben | `GRB` (fast immer) · `RGB`, wenn Rot und Grün vertauscht sind |
 | `helligkeit` | hellste Stufe | `1` bis `255` oder `auto` |
