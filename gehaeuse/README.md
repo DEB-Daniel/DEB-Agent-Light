@@ -33,7 +33,7 @@ Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir
 
 - **Ausrichtung:** Dreh die Teile im Slicer so: Diffusor mit der Decke auf die Platte, Boden mit der Schrift auf die Platte.
 - **Diffusor:** 2 Wände, **0 % Füllung**, sonst siehst du das Füllmuster im Licht. Stützen an, „Nur auf Druckplatte“ **aus**: Sie stehen innen unter dem Absatz und lassen sich herausbrechen.
-- **LED-Band-Träger:** kopfüber und ohne Stützen, so liegt er schon in der Datei. Diese Fassung vom 29.12.2026 ist gerechnet, aber noch nicht probegedruckt.
+- **LED-Band-Träger:** Dreh ihn im Slicer um, sodass der glatte Rand auf der Platte liegt und die Rastfüße nach oben zeigen. So braucht er keine Stützen. Diese Fassung vom 29.12.2026 ist gerechnet, aber noch nicht probegedruckt.
 - **Schrift und Logo** sind eigene Körper. Mit zwei Farben druckst du sie weiß, mit nur einer Farbe lässt du alles schwarz.
 - **Drucker:** Das größte Teil misst 86 × 86 mm. Das passt auf jeden üblichen Drucker.
 
