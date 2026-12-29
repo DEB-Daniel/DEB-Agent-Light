@@ -35,6 +35,7 @@ jobs:
       - name: Tests
         run: uv run pytest -q
       - name: Musterlösungen aller Notebooks
+        if: github.repository == 'DEB-Daniel/DEB-Agent-Light'   # Forks haben den Branch loesungen meist nicht
         run: |
           git fetch -q --depth 1 origin loesungen && git checkout -q FETCH_HEAD -- loesungen
           uv run python werkzeug/fortschritt.py loesungen --streng

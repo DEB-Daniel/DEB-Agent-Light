@@ -1,0 +1,50 @@
+name: KI-Tools
+# Prüft die Hooks mit den echten Programmen. Eigener Ablauf, weil neue Versionen der Tools
+# hier etwas kaputt machen können, ohne dass sich bei uns etwas geändert hat.
+on:
+  workflow_dispatch:
+  schedule: [{cron: "17 5 * * 1"}]
+  pull_request:
+    paths:
+      - bridge/agent_light/install_hooks.py
+      - bridge/agent_light/gemini_relay.py
+      - bridge/agent_light/sources/*_hooks.py
+      - bridge/tests/echte_tools.py
+      - .github/workflows/ki-tools.yml
+concurrency: {group: "ki-tools-${{ github.ref }}", cancel-in-progress: true}
+jobs:
+  test:
+    if: github.repository == 'DEB-Daniel/DEB-Agent-Light'   # in Forks aus, das spart deine Rechenzeit
+    name: ${{ matrix.tool }} (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu, windows, macos]
+        tool: [codex, antigravity, gemini]
+    env: {PYTHONUTF8: "1"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v7
+        with: {enable-cache: true}
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - if: matrix.tool == 'codex'
+        run: npm install -g @openai/codex && codex --version
+      - if: matrix.tool == 'gemini'
+        run: npm install -g @google/gemini-cli && gemini --version
+      - if: matrix.tool == 'antigravity' && matrix.os != 'windows'
+        run: |
+          curl -fsSL https://antigravity.google/cli/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+      - if: matrix.tool == 'antigravity' && matrix.os == 'windows'
+        shell: pwsh
+        run: |
+          irm https://antigravity.google/cli/install.ps1 | iex
+          $agy = Get-ChildItem $env:LOCALAPPDATA, $env:USERPROFILE -Recurse -Depth 5 -Filter agy.exe -ErrorAction SilentlyContinue | Select-Object -First 1
+          $agy.DirectoryName; $agy.DirectoryName >> $env:GITHUB_PATH
+      - run: uv sync --locked --no-group notebooks
+      - name: Echtes Programm, echte Hooks, gespieltes Sprachmodell
+        working-directory: bridge
+        run: uv run --with pyte --with "ptyprocess; sys_platform != 'win32'" --with "pywinpty; sys_platform == 'win32'" python tests/echte_tools.py ${{ matrix.tool }}

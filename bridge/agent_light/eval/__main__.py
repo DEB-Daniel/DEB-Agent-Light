@@ -10,6 +10,7 @@ import json
 import time
 from pathlib import Path
 
+from ..__main__ import load_env
 from ..ai import providers
 from ..ai.analysis import analyze
 
@@ -41,6 +42,7 @@ def report(res: dict, name: str) -> str:
 
 
 def main() -> None:
+    load_env(str(Path(__file__).resolve().parents[2] / ".env"))
     p = providers.from_env()
     if p is None:
         raise SystemExit("Keine KI konfiguriert (AGENT_LIGHT_LLM).")

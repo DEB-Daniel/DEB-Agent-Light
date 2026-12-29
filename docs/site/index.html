@@ -135,7 +135,7 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <ol class="weg">
 <li><div><h3>Die KI meldet sich</h3><p>Claude Code, Codex (ChatGPT) oder Antigravity (Gemini) schicken bei jedem Schritt eine kurze Nachricht an ein Programm auf deinem PC. So eine automatische Meldung nennt man Hook. Außerdem fragt dein PC regelmäßig bei GitHub nach, ob der Build grün ist.</p></div></li>
 <li><div><h3>Dein PC entscheidet</h3><p>Ein kleines Python-Programm, die Bridge, sammelt alle Meldungen und sucht die wichtigste aus. Geht ein Test schief, erklärt eine KI auf deinem eigenen Rechner (Ollama, kostenlos) in einem Satz, warum.</p></div></li>
-<li><div><h3>Die Lampe leuchtet</h3><p>Im Sockel steckt ein ESP32, ein Mini-Computer für ein paar Euro. Er findet deinen PC im WLAN von selbst und steuert den LED-Ring. API-Schlüssel und alle Entscheidungen bleiben auf dem PC. Auf der Lampe liegt nur dein WLAN-Zugang.</p></div></li>
+<li><div><h3>Die Lampe leuchtet</h3><p>Im Sockel steckt ein ESP32, ein Mini-Computer für ein paar Euro. Er findet deinen PC im WLAN von selbst und steuert den LED-Ring. API-Schlüssel und alle Entscheidungen bleiben auf dem PC. Auf der Lampe liegen nur dein WLAN-Zugang und ein Schlüssel zum Koppeln.</p></div></li>
 </ol>
 </section>
 
@@ -162,8 +162,8 @@ footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);text-al
 <li><div><a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a> installieren (holt sich Python selbst), dann das Repo als <a href="https://github.com/DEB-Daniel/DEB-Agent-Light/archive/refs/heads/main.zip">ZIP</a> laden und entpacken.</div></li>
 <li><div><b>Windows:</b> <code>start.bat</code> doppelklicken. <b>Linux/macOS:</b> <code>sh start.sh</code>. Der Simulator öffnet sich.</div></li>
 <li><div>Optional, dein KI-Tool verbinden: im entpackten Ordner auf <code>verbinden.bat</code> doppelklicken (Linux/macOS: <code>sh verbinden.sh</code>). Das findet Claude Code, Codex (ChatGPT) und Antigravity (Gemini, kostenlos mit Google-Konto). Ab jetzt leuchtet der Simulator, sobald dein Agent arbeitet. <a href="https://github.com/DEB-Daniel/DEB-Agent-Light/blob/main/docs/05_KI_VERBINDEN.md">Schritt für Schritt für jedes Tool</a></div></li>
-<li><div>ESP per USB-C anstecken, auf der <a href="flash/">Flash-Seite</a> Firmware aufspielen und WLAN eintragen.</div></li>
-<li><div>Im Simulator auf <b>Erlauben</b> klicken. Fertig, die Lampe zeigt dasselbe.</div></li>
+<li><div>ESP per USB-C anstecken, auf der <a href="flash/">Flash-Seite</a> Firmware aufspielen und WLAN eintragen. Wird das Board nicht gefunden, beende kurz Agent Light, es belegt sonst den Anschluss.</div></li>
+<li><div>Steckt die Lampe am PC, verbindet sie sich von selbst. Im WLAN klickst du im Simulator auf <b>Erlauben</b>. Fertig, die Lampe zeigt dasselbe.</div></li>
 </ol>
 <table>
 <tr><td>Nur ausprobieren: Simulator und Notebooks (Übungen mit Code zum Ausführen)</td><td>0 €</td></tr>
