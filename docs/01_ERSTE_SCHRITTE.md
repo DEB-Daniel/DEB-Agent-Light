@@ -98,7 +98,7 @@ git push
 
 Beim ersten `git push` öffnet sich ein Fenster zum Anmelden bei GitHub. Danach merkt sich dein PC das.
 
-Auf GitHub unter **Actions → Fortschritt** siehst du dann, wie viele Prüfungen grün sind. Was Commit und Push genau sind: [So arbeiten wir](03_SO_ARBEITEN_WIR.md).
+Auf GitHub unter **Actions → Fortschritt** siehst du dann, wie viele Prüfungen grün sind. Ohne GitHub geht es auch: `uv run python werkzeug/fortschritt.py notebooks/1-einfach` (oder deine Stufe). Was Commit und Push genau sind: [So arbeiten wir](03_SO_ARBEITEN_WIR.md).
 
 ## Dein KI-Tool verbinden (optional)
 
