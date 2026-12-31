@@ -1,6 +1,6 @@
 # Hardware: das echte Licht bauen
 
-Alle Notebooks funktionieren ohne Hardware. Wenn du das Licht wirklich auf dem Tisch haben willst, kommt hier der Weg in sechs Schritten. Rechne mit einem Abend, plus Lieferzeit.
+Alle Notebooks funktionieren ohne Hardware. Wenn du das Licht wirklich auf dem Tisch haben willst, kommt hier der Weg in sieben Schritten. Rechne mit einem Abend, plus Lieferzeit.
 
 ## 1. Teile aussuchen
 
@@ -15,6 +15,12 @@ Der Bausatz ist modular: **ein Board** plus **ein Licht**, optional ein gedruckt
 | Extras | NFC-Sticker NTAG215 (Ø 25 mm), 4 Gummifüße Ø 10 mm | |
 
 Die Einkaufsliste mit Shop-Links steht in [Was du brauchst](00_VORAUSSETZUNGEN.md#einkaufsliste-mit-links).
+
+**Unser Tipp für den Anfang:** ESP32 30-Pin mit Grove-Ring. Diese Kombination leuchtet bei uns mit genau dieser Software. Für ESP32-C3 und D1 mini baut die Firmware, auf echter Hardware haben wir sie dort noch nicht getestet. Vor dem Kauf gut zu wissen:
+
+- **Bambu Lab Controller Core:** Die Stifte stehen enger als üblich (2,0 statt 2,54 mm). Normale Dupont-Buchsen passen dort nicht nebeneinander, du brauchst Kabel für das 2,0-mm-Raster. Welcher Stift welcher GPIO ist, steht in den Unterlagen von Bambu Lab.
+- **SuperMini:** Die Firmware passt, eine Kassette dafür gibt es noch nicht. Unsere C3-Kassette ist für das Bambu-Board.
+- **D1 mini:** Löte die Stiftleisten so ein, dass die langen Stifte auf der Seite mit dem silbernen WLAN-Modul herausschauen. Andersherum passt das Board nicht in die Kassette.
 
 > Warum gerade diese Teile? Der Ring braucht keinen Lötkolben und regelt den Strom in jeder LED selbst. Das ESP32-Board hat WLAN und USB-C. Wie viel Strom das alles zieht und ob USB reicht, rechnest du in [Notebook 2](../notebooks/1-einfach/02_strom_und_led.ipynb) selbst aus.
 
@@ -40,7 +46,7 @@ Achte auf **DIN** (Daten rein), nicht DOUT. So sieht es fertig aus:
 
 ![Schaltplan LED-Ring](img/schaltplan-streifen.svg)
 
-**LED-Band:** genauso wie der Ring: 5 V, GND und DIN an den Daten-Pin. Die Pfeile auf dem Band zeigen, wo die Daten hinfließen, angeschlossen wird am Anfang.
+**LED-Band:** im Prinzip wie der Ring. Richte dich nach der Beschriftung auf dem Band, nicht nach der Reihenfolge: 5 V an 5 V, GND an GND, DIN an den Daten-Pin. Die Pfeile zeigen, wo die Daten hinfließen, angeschlossen wird also am Anfang, dort, wo die Pfeile wegzeigen. Hat dein Stück keine Kabel, musst du sie anlöten.
 
 <img src="img/licht_tausch.webp" width="720" alt="Der LED-Ring kommt aus dem Sockel, der Träger mit dem LED-Band rastet an derselben Stelle ein und leuchtet lila.">
 
@@ -51,7 +57,7 @@ Im Gehäuse sitzt das Band auf dem [Band-Träger](../gehaeuse/). Er rastet im So
 | Band | außen | innen | `led_anzahl` |
 |---|---|---|---|
 | 60 LEDs pro Meter | 10 | 10 | `auto` oder `10` |
-| dicht bestückt, LED an LED (unser Band) | etwa 24 | etwa 23 | zählen, z. B. `24` |
+| dicht bestückt, LED an LED (unser Band) | 24 | etwa 22 | zählen, z. B. `24` |
 
 Die Regel dahinter: Zähl die LEDs am längeren Band und trag diese Zahl ein. Das kürzere Band zeigt dann einfach die ersten LEDs. Setz das innere Band kopfüber ein, dann läuft das Licht in dieselbe Richtung. Die Firmware weiß nichts vom zweiten Band, darum musst du die Strombremse halbieren: `strom_ma = 350` beim ESP32 DevKit, `strom_ma = 175` bei ESP32-C3, D1 mini und immer an USB 2.0 oder einem Hub.
 
@@ -115,6 +121,21 @@ Das Licht zeigt nur an. Was es zeigt, entscheidet die **Bridge**, ein kleines Pr
 3. Im Simulator (http://127.0.0.1:8787) erscheint „Neue Lampe … möchte sich verbinden“. Auf **Erlauben** klicken, fertig. Ab dann erkennen sich beide wieder.
 
 Was das Licht dir ohne Verbindung sagt: **blinkt weiß** = kein WLAN, **atmet weiß** = WLAN ok, aber keine Bridge gefunden.
+
+## 7. Ins Gehäuse einbauen
+
+Erst wenn auf dem Tisch alles leuchtet, kommt es ins Gehäuse. Du brauchst kein Werkzeug und keine Schrauben. Zieh vorher das USB-Kabel ab.
+
+<img src="img/explosion.webp" width="720" alt="Die Lampe in Einzelteilen, von oben: Diffusor, LED-Ring, Sockel, Kassette mit dem Mikrocontroller, Boden.">
+
+1. **Board in die Kassette:** Stifte nach oben, die Seite ohne USB-Buchse zuerst. Schieb es flach hinein, bis es vorne einrastet.
+2. **Kassette in den Boden:** Leg sie mit der USB-Buchse zur offenen Stelle im Rand auf und schieb sie nach hinten bis zum Klick.
+3. **Ring in den Sockel:** von oben einlegen, LEDs nach oben. Er passt nur in einer Richtung, denn die weiße Buchse muss durch die Öffnung.
+4. **Kabel verbinden:** das Grove-Kabel von unten in die Buchse am Ring, die anderen Enden wie in [Schritt 3](#3-verkabeln) auf die Stifte.
+5. **Sockel auf den Boden:** Leg das Kabel locker hinein, damit es nirgends klemmt. Der Boden geht nur in einer Stellung hinein. Dann drehen, bis es klickt.
+6. **Diffusor aufschrauben:** knapp eine halbe Umdrehung, bis er leicht einrastet. „DEB“ steht dann richtig herum, wenn du von vorne auf „AGENT LIGHT“ schaust. Der USB-Anschluss ist hinten.
+
+Beim LED-Band kommt in Schritt 3 der Band-Träger statt des Rings in den Sockel, bis beide Haken einrasten. Willst du ein Teil tauschen, geht alles genauso wieder auseinander. Wie die Teile ineinandergreifen, zeigt der 20-Sekunden-Film „So ist die Lampe gebaut“ auf der [Projektseite](https://deb-daniel.github.io/DEB-Agent-Light/).
 
 Hakt es? [Probleme und Lösungen](04_PROBLEME.md)
 
