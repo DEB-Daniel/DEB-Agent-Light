@@ -21,6 +21,18 @@ Den Code dafür gibt es schon fertig. Hier baust du die wichtigsten Teile **selb
 
 Du kannst jederzeit die Stufe wechseln: Die Ordner `1-einfach`, `2-normal` und `3-schwer` enthalten dieselben Notebooks.
 
+**Wörter, die gleich oft vorkommen**
+
+| Wort | Bedeutung |
+|---|---|
+| **Agent** | eine KI, die selbstständig an deinem Code arbeitet, zum Beispiel Claude Code |
+| **Terminal** | das Fenster, in das du Textbefehle tippst |
+| **Repo** | ein Projektordner auf GitHub, mit allen früheren Ständen |
+| **Build** | der Computer baut und testet den Code. „Rot“ heißt fehlgeschlagen, „grün“ heißt alles in Ordnung |
+| **CI** | GitHub macht den Build automatisch bei jeder Änderung |
+| **Pull Request** | der Vorschlag, deine Änderung ins Projekt zu übernehmen |
+| **Bridge** | unser Programm auf deinem PC. Es entscheidet, was die Lampe zeigt |
+
 # %% code
 import platform
 import sys
@@ -34,7 +46,7 @@ pruefe("Bridge gefunden", (REPO / "bridge" / "agent_light").is_dir(), "Öffne da
 # %% md
 ## Python in 5 Minuten
 
-Noch nie programmiert? Diese Zelle zeigt alles, was du für die Notebooks brauchst. Lies sie, führ sie aus und ändere ruhig ein paar Zahlen.
+Noch nie programmiert? Diese Zelle zeigt das Wichtigste, was du für die Notebooks brauchst. Du musst nichts davon auswendig können, schau einfach wieder hier nach. Lies sie, führ sie aus und ändere ruhig ein paar Zahlen.
 
 # %% code
 # Alles hinter # ist ein Kommentar, Python ignoriert es.
@@ -69,6 +81,15 @@ else:
 
 print(f"Rechnen im Text: {anzahl} LEDs mal 3 Farben = {anzahl * 3} Kanäle")
 
+# Ein paar Kurzformen, die dir später begegnen:
+print(anzahl == 20)              # == vergleicht (True oder False), ein einzelnes = weist zu
+summe = 0
+summe += 5                       # dasselbe wie summe = summe + 5
+print("viele" if anzahl > 10 else "wenige")   # if und else in einer Zeile
+print([2 * zahl for zahl in leds])            # neue Liste aus einer alten: [2, 4, 6]
+plus_eins = lambda x: x + 1                   # Mini-Funktion in einer Zeile
+print(plus_eins(4))
+
 # %% md
 **Einrücken ist wichtig.** Was zu einer Funktion oder einem `if` gehört, steht 4 Leerzeichen weiter rechts.
 
@@ -88,7 +109,7 @@ pruefe("Hälfte von 10", halb(10) == 5)
 pruefe("Hälfte von 1", halb(1) == 0.5, f"Du hast {halb(1)}. Nimm / statt //, sonst schneidet Python die Nachkommastellen ab.")
 
 # %% md
-Grüne Haken? Dann kannst du alles, was du brauchst. Ein rotes ✗ ist kein Drama: Es sagt dir, was noch nicht passt. Lies den Text, ändere deinen Code, führ beide Zellen nochmal aus.
+Grüne Haken? Dann kann es losgehen. Ein rotes ✗ ist kein Drama: Es sagt dir, was noch nicht passt. Lies den Text, ändere deinen Code, führ beide Zellen nochmal aus.
 
 ## Der Bausatz ist modular
 

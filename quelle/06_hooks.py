@@ -24,6 +24,10 @@ nachricht = {
 print(json.dumps(nachricht, indent=2, ensure_ascii=False))
 
 # %% md
+Was du da siehst, ist **JSON**: Text in einer festen Form aus Namen und Werten, fast wie ein Dictionary in Python. So können sich Programme in verschiedenen Sprachen verstehen.
+
+Verschickt wird es mit einer **HTTP-Anfrage**, derselben Technik, mit der dein Browser eine Webseite holt. Mit `GET` fragt man etwas ab, mit `POST` schickt man Daten mit. Zurück kommt eine Zahl, der Statuscode: 200 heißt „angekommen“. Die Adresse `127.0.0.1` ist immer dein eigener PC, die Nachricht geht also nicht ins Internet.
+
 Drei Felder brauchen wir:
 
 | Feld | Bedeutung |

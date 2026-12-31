@@ -62,6 +62,7 @@ kurz = filtern(log)
 print(kurz[:1500], "\n")
 pruefe("Deutlich kürzer", len(kurz.splitlines()) < 20, f"Noch {len(kurz.splitlines())} Zeilen.")
 pruefe("Ursache noch drin", "assert 4 == 3" in kurz)
+pruefe("Groß und klein egal", "Error: Process completed" in kurz, "Vergleich mit zeile.lower(), nicht mit zeile.")
 print(f"Von {len(log)} auf {len(kurz)} Zeichen: {100 - 100 * len(kurz) / len(log):.1f} % gespart")
 
 # %% md
@@ -71,13 +72,13 @@ Die Bridge macht dasselbe etwas schlauer: Sie behält auch ein paar Zeilen **um*
 
 ## Aufgabe 2: Regeln vor der KI
 
-Beim Test auf einem Laptop kam heraus: Ein kleines lokales Modell (`qwen2.5:7b`, hier nehmen wir das noch kleinere `qwen2.5:3b`) erkennt Testfehler gut, sagt aber fast **nie** „Paket fehlt“ (Kategorie `dependency`). Dabei ist das leicht zu erkennen: Fast immer steht im Log `No module named` oder `ModuleNotFoundError`.
+Beim Test auf einem Laptop kam heraus: Ein kleines lokales Modell (`qwen2.5:7b`, hier nehmen wir das noch kleinere `qwen2.5:3b`) erkennt Testfehler gut, sagt aber fast **nie** „Paket fehlt“ (Kategorie `dependency`). Dabei ist das leicht zu erkennen: Oft verraten es feste Wendungen. Bei Python steht `No module named` im Log, npm, pip und Go schreiben etwas anderes.
 
-Schreib einen **regulären Ausdruck**, der fehlende Pakete erkennt. Er soll möglichst viele `dependency`-Fälle finden, aber **keinen** anderen.
+Schreib einen **regulären Ausdruck**, der fehlende Pakete erkennt. Er soll mindestens 3 der 4 `dependency`-Fälle finden, aber **keinen** anderen.
 
 Vorsicht, in regulären Ausdrücken haben manche Zeichen eine Sonderbedeutung: `.` heißt „irgendein Zeichen“, `|` heißt „oder“. Drei Punkte `...` passen also auf **jeden** Text mit drei Zeichen, und deine Regel würde alles finden.
 
-TIPP: Mehrere Varianten verbindest du mit `|`, zum Beispiel `r"No module named|ModuleNotFoundError"`. Schau dir die Logs der dependency-Fälle an (unten ausgegeben), was haben npm und pip für Meldungen?
+TIPP: Mehrere Varianten verbindest du mit `|`, zum Beispiel `r"No module named|ModuleNotFoundError"`. Schau dir die Logs der dependency-Fälle an (unten ausgegeben): Welche Meldungen schreiben npm, pip und Go?
 
 # %% code
 for f in faelle:

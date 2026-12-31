@@ -1,7 +1,7 @@
 # %% md
 # 3 · Die Datenleitung: Wie sagt der ESP 20 LEDs, was sie tun sollen?
 
-Der Ring hat nur **drei Leitungen**: Plus, Minus und **eine** Datenleitung. Trotzdem kann jede der 20 LEDs eine eigene Farbe haben. Der Trick: Der Mikrocontroller schickt einen langen Strom aus Bits. Die erste LED nimmt sich die ersten 24 Bits und reicht den Rest weiter, die zweite nimmt sich die nächsten 24 und so weiter. Das ist ein **serielles Bussystem**.
+Der Ring braucht nur **drei Leitungen**: Plus, Minus und **eine** Datenleitung (die vierte, weiße Ader im Grove-Kabel bleibt frei). Trotzdem kann jede der 20 LEDs eine eigene Farbe haben. Der Trick: Der Mikrocontroller schickt einen langen Strom aus Bits. Die erste LED nimmt sich die ersten 24 Bits und reicht den Rest weiter, die zweite nimmt sich die nächsten 24 und so weiter. Das ist ein **serielles Bussystem**.
 
 Es gibt keinen Takt auf einer zweiten Leitung. Ob ein Bit 0 oder 1 ist, steckt allein in der **Länge des Impulses**. Darum kommt es hier auf Bruchteile von Mikrosekunden an.
 
@@ -43,7 +43,7 @@ Jedes Byte geht mit dem **höchsten Bit zuerst** raus (MSB first). 139 ist binä
 
 Schreib `bits(byte)`, das eine Liste aus 8 Einsen und Nullen liefert, höchstes Bit zuerst.
 
-TIPP: `(byte >> 7) & 1` ist das höchste Bit, `(byte >> 0) & 1` das niedrigste. Rückwärts zählen geht mit `range(7, -1, -1)`: 7, 6, 5 … 0 (die -1 in der Mitte ist das Ende, das nicht mehr mitzählt). Oder: `format(byte, "08b")` gibt den Text `"10001011"`.
+TIPP: `(byte >> 7) & 1` ist das höchste Bit, `(byte >> 0) & 1` das niedrigste. Rückwärts zählen geht mit `range(7, -1, -1)`: 7, 6, 5 … 0 (die -1 in der Mitte ist das Ende, das nicht mehr mitzählt). Oder: `format(byte, "08b")` gibt den Text `"10001011"`, und `[int(z) for z in ...]` macht daraus Zahlen.
 
 # %% code
 def bits(byte):
@@ -52,7 +52,7 @@ def bits(byte):
     #3? ...   # TODO
 
 # %% code
-pruefe("139 = 10001011", bits(139) == [1, 0, 0, 0, 1, 0, 1, 1], f"Du hast {bits(139)}. Verkehrt herum? Dann zählst du von 0 hoch statt von 7 runter.")
+pruefe("139 = 10001011", bits(139) == [1, 0, 0, 0, 1, 0, 1, 1], f"Du hast {bits(139)}. Verkehrt herum? Dann zählst du von 0 hoch statt von 7 runter. Stehen Anführungszeichen drumherum? Dann fehlt int(...).")
 pruefe("0 = acht Nullen", bits(0) == [0] * 8)
 pruefe("255 = acht Einsen", bits(255) == [1] * 8)
 alle = [b for byte in grb_bytes("#8B2BE2") for b in bits(byte)]
@@ -94,9 +94,9 @@ signal([s for b in erstes_byte for s in impuls(b)], f"Grün-Byte von Lila: {''.j
 
 Nach dem letzten Bit muss die Leitung eine Weile tief bleiben (**Reset**). Erst dann übernehmen alle LEDs ihre neue Farbe gleichzeitig. Beim WS2813 im Grove-Ring sind das laut Datenblatt **mehr als 280 µs**.
 
-Schreib `bild_us(anzahl_leds)`: Wie lange dauert ein komplettes Bild (alle Bits plus 280 µs Reset)? Wie viele Bilder pro Sekunde wären damit höchstens möglich?
+Schreib `bild_us(anzahl_leds)`: Wie viele Mikrosekunden dauert ein komplettes Bild (alle Bits plus 280 µs Reset)? Gib nur diese eine Zahl zurück. Wie viele Bilder pro Sekunde damit höchstens möglich sind, rechnet die Prüfzelle aus.
 
-TIPP: Anzahl · 24 Bit · 1,25 µs + 280. Bilder pro Sekunde: 1.000.000 µs geteilt durch die Bilddauer.
+TIPP: Anzahl · 24 Bit · 1,25 µs + 280.
 
 # %% code
 RESET_US = 280
@@ -116,7 +116,7 @@ print("Die Firmware schickt etwa 50 Bilder pro Sekunde. Es bleibt also viel Luft
 # %% md
 ## Frage: Warum nicht einfach mit `delay()` die Bits wackeln?
 
-Ein `delay` auf Mikrosekunden-Genauigkeit klingt einfach. Was passiert, wenn genau während eines Bits das WLAN dazwischenfunkt (eine Unterbrechung, Interrupt)?
+`delay()` ist in der Mikrocontroller-Sprache der Befehl für „warte kurz“. Pin an, kurz warten, Pin aus: Das klingt einfach. Was passiert, wenn genau während eines Bits das WLAN dazwischenfunkt (eine Unterbrechung, Interrupt)?
 
 ANTWORT: Dann wird ein Impuls länger als 0,15 µs Toleranz, die LED liest ein falsches Bit, und eine oder alle folgenden LEDs zeigen falsche Farben (Flackern). Deshalb erzeugt die Bibliothek das Signal beim ESP32 mit eigener Hardware (der RMT-Einheit), die unabhängig vom Rest exakt taktet. Beim ESP8266 sperrt sie Unterbrechungen, solange die Bits laufen, bei 20 LEDs etwa 0,6 ms pro Bild.
 

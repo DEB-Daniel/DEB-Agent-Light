@@ -35,6 +35,7 @@ def blink(p):
 # %% code
 pruefe("Anfang an", blink(0.1) == 1.0)
 pruefe("Ende gedimmt", blink(0.9) == 0.15, "Zweite Hälfte: 0.15, nicht 0.")
+pruefe("Wechsel genau in der Mitte", blink(0.45) == 1.0 and blink(0.55) == 0.15, "Umgeschaltet wird bei p = 0.5.")
 kurve(blink, "blink", "#FFFFFF")
 vorschau(blink, "#FFFFFF", 1000)
 
@@ -78,7 +79,7 @@ Entwirf eine eigene Animation `herzschlag`: **zwei kurze Schläge**, dann Pause.
 
 Regeln:
 - Werte zwischen 0,1 und 1,0 (nie ganz aus)
-- genau zwei helle Spitzen pro Periode
+- genau zwei helle Spitzen pro Periode, dicht hintereinander: Abstand höchstens 0,4. Sonst ist es keine Pause, sondern gleichmäßiges Blinken
 - eine Periode von mindestens 1000 ms. Warum so viel? WCAG zählt in *jedem* Fenster von einer Sekunde. Bei deutlich kürzerer Periode passen zwei Schläge plus die beiden der nächsten Periode in eine Sekunde, das wären vier. Mit 1000 ms bleiben es sicher höchstens drei.
 
 TIPP: Ein Schlag ist ein schmales Dreieck: `max(0, 1 - abs(p - mitte) / 0.06)`. Zwei davon mit `max()` kombinieren, bei `mitte` = 0,1 und 0,3. Die Prüfung zählt nur Spitzen, die heller als 0,8 sind.
@@ -101,8 +102,10 @@ periode_ms = 1200  # LÖSUNG
 werte = [herzschlag(i / 400) for i in range(401)]
 pruefe("Nie ganz aus", min(werte) >= 0.1 - 1e-9)
 pruefe("Nicht heller als 1", max(werte) <= 1.0 + 1e-9)
-spitzen = sum(1 for i in range(400) if werte[i] > 0.8 and werte[i] >= werte[i - 1 if i else 399] and werte[i] > werte[i + 1])
-pruefe("Zwei Schläge", spitzen == 2, f"Gefunden: {spitzen} Spitzen über 0.8.")
+spitzen = [i / 400 for i in range(400) if werte[i] > 0.8 and werte[i] >= werte[i - 1 if i else 399] and werte[i] > werte[i + 1]]
+pruefe("Zwei Schläge", len(spitzen) == 2, f"Gefunden: {len(spitzen)} Spitzen über 0.8.")
+abstand = spitzen[1] - spitzen[0]
+pruefe("Danach eine Pause", min(abstand, 1 - abstand) <= 0.4 + 1e-9, f"Die Schläge liegen {abstand:.2f} auseinander. Rück sie enger zusammen.")
 pruefe("Nicht zu schnell", periode_ms >= 1000, f"periode_ms ist {periode_ms}. Mindestens 1000, dann sind es sicher höchstens 3 Blitze in einer Sekunde.")
 kurve(herzschlag, "herzschlag", "#FF1E1E")
 vorschau(herzschlag, "#FF1E1E", periode_ms)

@@ -13,7 +13,7 @@ Deine Lampe kennt im Moment nur **einen** Agenten (Notebook 6). Linus arbeitet a
 
 1. die Lampe weiter lila blitzt, solange **irgendein** Fenster auf dich wartet, egal was die anderen melden,
 2. ein Test in `bridge/tests/` genau das prüft und in der CI grün ist,
-3. du eine eigene Idee umgesetzt hast, wie man mehrere Agenten auf einen Blick erkennt (Schritt 3),
+3. du eine eigene Idee umgesetzt hast, wie man mehrere Agenten auf einen Blick erkennt (Schritt 3, in Stufe 1 reicht die Anzeige im Notebook),
 4. `PROJEKT.md` erklärt, was du gebaut hast, mit einem kurzen Video oder GIF vom Simulator oder der echten Lampe,
 5. alles per Pull Request in deinem Fork gelandet ist.
 
@@ -119,42 +119,10 @@ Rot vor der Änderung, grün danach: So weißt du, dass der Test wirklich das pr
 
 ## Schritt 3: Dein Dreh
 
-Jetzt weiß die Bridge von mehreren Agenten, aber die Lampe zeigt immer noch nur den wichtigsten. Wie sieht Linus auf einen Blick, **wie viele** Agenten laufen und **welcher** ihn braucht? Ab hier arbeitest du frei. Eine Musterlösung gibt es nicht, aber eine Beispielaufgabe, mit der du starten kannst, und eine Zusatzaufgabe, falls du danach weiterbauen willst.
+Jetzt weiß die Bridge von mehreren Agenten, aber die Lampe zeigt immer noch nur den wichtigsten. Wie sieht Linus auf einen Blick, **wie viele** Agenten laufen und **welcher** ihn braucht? Ab hier arbeitest du frei, eine Musterlösung gibt es nicht.
 
-### Beispielaufgabe: Jeder Agent bekommt sein Stück vom Ring
+Schritt 2 ist gemergt? Dann hol dir den neuen Stand und fang einen neuen Branch an: `git switch main`, `git pull`, `git switch -c mein-dreh`. Am Ende wieder committen, pushen und einen Pull Request in deinem Fork aufmachen.
 
-Teil den Ring in so viele Stücke, wie Agenten laufen. Bei zwei Agenten bekommt jeder eine Hälfte. Jedes Stück zeigt den Zustand seines Agenten: Wartet einer auf dich, blitzt sein Stück zweimal lila, die anderen laufen ruhig weiter.
-
-Fertig ist die Beispielaufgabe, wenn
-- ein Test prüft, dass bei zwei Agenten jeder seine eigene Hälfte bekommt,
-- der Simulator es zeigt (und deine Lampe, falls du sie gebaut hast),
-- drei Personen ohne Erklärung richtig sagen, welcher Agent gerade wartet.
-
-Damit machst du im Kleinen, was im Studium dran ist: Daten und Tests (Informatik, Produktentwicklung), LEDs ansteuern (Technische Informatik, IoT Anwendungen) und ein kurzer Test mit echten Menschen (NutzerInnenverhalten). Wie weit du gehst, entscheidest du: nur im Simulator, auf der echten Lampe oder mit einer eigenen Farbe pro Werkzeug.
-
-### Zusatzaufgabe: Die Lampe meldet sich auch mit Ton
-
-Licht siehst du nur, wenn du hinschaust. Mit einem kleinen Summer hörst du auch in der Küche, dass ein Agent dich braucht. Entwirf drei Töne, die man ohne Hinsehen unterscheiden kann: „Ich brauche dich“, „Fertig“ und „Fehler“.
-
-Zwei davon sind schon vorbereitet: Die Bridge schickt bei `agent_waiting` und `ci_failed` einen Ton mit. Hör sie dir im Simulator an (Knopf **Ton aus** anklicken). „Fertig“ ist noch stumm, und in der Firmware ist der Summer ausgeschaltet. Bauteil, Pin und Schalter stehen in [Hardware: Summer](../../docs/02_HARDWARE.md#extra-summer). Ohne Lampe geht die Aufgabe auch ganz im Simulator.
-
-Fertig ist die Zusatzaufgabe, wenn
-- ein Test prüft, dass „Fertig“ einen eigenen Ton mitschickt,
-- drei Personen mit geschlossenen Augen richtig sagen, welcher Ton was bedeutet,
-- man den Ton abschalten kann, denn nachts oder in der Bibliothek stört er.
-
-Zum Knobeln: Der Ton kommt nur, wenn sich das angezeigte Licht ändert. Was hörst du, wenn schon ein Agent wartet und ein zweiter dazukommt?
-
-[12] Wo was passiert: Welcher Zustand welchen Ton hat, steht in `bridge/agent_light/states.py` (letzter Wert, `sound`). Dieselbe Tabelle steckt als Kopie in `simulator/index.html`, ein Test passt auf, dass beide gleich bleiben. Wie ein Ton klingt, steht in der Funktion `beep`, einmal im Simulator und einmal in `firmware/src/main.cpp`.
-
-### Oder deine eigene Aufgabe
-
-Du hast eine bessere Idee? Dann nimm die. Zum Beispiel die Zahl der laufenden Agenten anzeigen oder ein weiteres Werkzeug mit Hooks anbinden (Codex und Antigravity sind schon eingebaut, zum Abschauen). Es muss nur zur Frage oben passen, und du schreibst in `PROJEKT.md`, woran man sieht, dass es funktioniert.
-
-Denk dabei an Notebook 1 und 5: Ein Signal ist nur gut, wenn man es sofort versteht und sich nicht daran gewöhnt. Teste deine Idee an einer anderen Person: Versteht sie ohne Erklärung, was die Lampe zeigt?
-
-[12] Wo was passiert: Die Bridge baut die Bilder in `bridge/agent_light/engine.py` (Funktion `frame`, die Liste aller Quellen liefert `snapshot`), der Simulator zeichnet sie in `simulator/index.html` (JavaScript), die Lampe in `firmware/src/main.cpp` und `firmware/src/anim.h` (C++).
-[1]
 [1] **Dein Weg in Stufe 1, ganz in Python:** Die Bridge soll in jedem Bild mitschicken, wie viele Agenten laufen, und eine Zelle hier zeigt sie dir live an. Das reicht für Schritt 3.
 [1]
 [1] 1. Öffne `bridge/agent_light/engine.py` und such die Funktion `frame`. Sie endet mit `return {` … `}`. Füg direkt **vor** der Zeile, in der nur die schließende `}` steht, diese Zeile ein (gleich weit eingerückt wie `"reason":`):
@@ -176,6 +144,7 @@ Denk dabei an Notebook 1 und 5: Ein Signal ist nur gut, wenn man es sofort verst
 [1]
 [1] 3. Beende die Bridge, falls sie noch läuft (Fenster schließen oder `Strg` + `C`), und starte sie neu (`start.bat` bzw. `sh start.sh`), sonst läuft noch der alte Code. Öffne dann zwei Claude-Fenster, oder klingel wie in Notebook 6 mit zwei `session`-Namen, die sich schon in den ersten 8 Zeichen unterscheiden: `klingeln("UserPromptSubmit", "aaaa1111")` und `klingeln("PermissionRequest", "bbbb2222")`. Führ dann die Zelle unten aus. Sie zeigt jeden Agenten als eigenen Punkt.
 [1] 4. Notier in `PROJEKT.md`, wie die Lampe das zeigen könnte (zum Beispiel „einmal Blitzen pro Agent“). Bauen musst du das in Stufe 1 nicht.
+[23] Weiter unten stehen eine Beispielaufgabe, mit der du starten kannst, und eine Zusatzaufgabe zum Weiterbauen. Die Zelle hier zeigt dir live, welche Agenten die Bridge gerade kennt. Das hilft beim Testen, egal was du baust.
 
 # %% code
 import urllib.error
@@ -206,6 +175,49 @@ except urllib.error.HTTPError as fehler:
     print(f"Die Bridge antwortet mit {fehler.code}. Bei 401 passt das Token nicht: Steht AGENT_LIGHT_TOKEN in .env?")
 except (ConnectionError, TimeoutError, urllib.error.URLError):
     print("Bridge läuft nicht. Starte sie mit start.bat bzw. sh start.sh und führ die Zelle nochmal aus.")
+
+# %% md
+[1] ## Wenn du mehr willst
+[1]
+[1] Ab hier ist alles freiwillig.
+[1]
+### Beispielaufgabe: Jeder Agent bekommt sein Stück vom Ring
+
+Teil den Ring in so viele Stücke, wie Agenten laufen. Bei zwei Agenten bekommt jeder eine Hälfte. Jedes Stück zeigt den Zustand seines Agenten: Wartet einer auf dich, blitzt sein Stück zweimal lila, die anderen laufen ruhig weiter.
+
+Fertig ist die Beispielaufgabe, wenn
+- ein Test prüft, dass bei zwei Agenten jeder seine eigene Hälfte bekommt,
+- der Simulator es zeigt (und deine Lampe, falls du sie gebaut hast),
+- drei Personen ohne Erklärung richtig sagen, welcher Agent gerade wartet.
+
+Damit machst du im Kleinen, was im Studium dran ist: Daten und Tests (Informatik, Produktentwicklung), LEDs ansteuern (Technische Informatik, IoT Anwendungen) und ein kurzer Test mit echten Menschen (NutzerInnenverhalten). Wie weit du gehst, entscheidest du: nur im Simulator, auf der echten Lampe oder mit einer eigenen Farbe pro Werkzeug.
+
+# %% md
+### Zusatzaufgabe: Die Lampe meldet sich auch mit Ton
+
+Licht siehst du nur, wenn du hinschaust. Mit einem kleinen Summer hörst du auch in der Küche, dass ein Agent dich braucht. Entwirf drei Töne, die man ohne Hinsehen unterscheiden kann: „Ich brauche dich“, „Fertig“ und „Fehler“.
+
+Zwei davon sind schon vorbereitet: Die Bridge schickt bei `agent_waiting` und `ci_failed` einen Ton mit. Hör sie dir im Simulator an (Knopf **Ton aus** anklicken). „Fertig“ ist noch stumm, und in der Firmware ist der Summer ausgeschaltet. Bauteil, Pin und Schalter stehen in [Hardware: Summer](../../docs/02_HARDWARE.md#extra-summer). Ohne Lampe geht die Aufgabe auch ganz im Simulator.
+
+Fertig ist die Zusatzaufgabe, wenn
+- ein Test prüft, dass „Fertig“ einen eigenen Ton mitschickt,
+- drei Personen mit geschlossenen Augen richtig sagen, welcher Ton was bedeutet,
+- man den Ton abschalten kann, denn nachts oder in der Bibliothek stört er.
+
+Zum Knobeln: Der Ton kommt nur, wenn sich das angezeigte Licht ändert. Was hörst du, wenn schon ein Agent wartet und ein zweiter dazukommt?
+
+[12] Wo was passiert: Welcher Zustand welchen Ton hat, steht in `bridge/agent_light/states.py` (letzter Wert, `sound`). Dieselbe Tabelle steckt als Kopie in `simulator/index.html`, ein Test passt auf, dass beide gleich bleiben. Wie ein Ton klingt, steht in der Funktion `beep`, einmal im Simulator und einmal in `firmware/src/main.cpp`. Einen neuen Tonnamen trägst du auch in `protocol/schema.json` bei `sound` ein.
+
+# %% md
+### Oder deine eigene Aufgabe
+
+Du hast eine bessere Idee? Dann nimm die. Zum Beispiel die Zahl der laufenden Agenten anzeigen oder ein weiteres Werkzeug mit Hooks anbinden (Codex und Antigravity sind schon eingebaut, zum Abschauen). Es muss nur zur Frage oben passen, und du schreibst in `PROJEKT.md`, woran man sieht, dass es funktioniert.
+
+Denk dabei an Notebook 1 und 5: Ein Signal ist nur gut, wenn man es sofort versteht und sich nicht daran gewöhnt. Teste deine Idee an einer anderen Person: Versteht sie ohne Erklärung, was die Lampe zeigt?
+
+[12] Wo was passiert: Die Bridge baut die Bilder in `bridge/agent_light/engine.py` (Funktion `frame`, die Liste aller Quellen liefert `snapshot`), der Simulator zeichnet sie in `simulator/index.html` (JavaScript), die Lampe in `firmware/src/main.cpp` und `firmware/src/anim.h` (C++).
+
+**Stolperfalle:** Hängt die Lampe am USB-Kabel, schickt die Funktion `message` in `bridge/agent_light/sinks_serial.py` nur ausgewählte Felder weiter. Ein neues Feld musst du auch dort eintragen, sonst sieht es nur der Simulator.
 
 # %% md
 ## Frage: Was ist deine Idee, und woran misst du, ob sie funktioniert?
