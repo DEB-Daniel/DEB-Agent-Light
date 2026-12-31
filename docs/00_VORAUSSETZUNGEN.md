@@ -16,7 +16,7 @@ Legende: **Muss** = ohne geht es nicht · **Empfohlen** = macht es deutlich leic
 | [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) (ChatGPT) oder [Antigravity](https://antigravity.google) (Gemini) | damit ein echter Agent das Licht steuert | Optional | Claude und ChatGPT: Abo · Antigravity: kostenlos |
 | [Ollama](https://ollama.com) | lokale KI für Notebook 7 und die Fehleranalyse | Optional | 0 €, 2 bis 5 GB Download |
 
-Betriebssystem: egal, Windows 10/11, macOS oder Linux. Python musst du nicht selbst installieren, das macht uv.
+Betriebssystem: egal, Windows 10/11, macOS oder Linux. Start, KI-Tools, Notebooks und Firmware-Build prüft GitHub automatisch auf allen drei. Die echte Lampe am USB-Kabel haben wir bisher nur unter Windows ausprobiert. Python musst du nicht selbst installieren, das macht uv.
 
 ## Hardware und Material
 
