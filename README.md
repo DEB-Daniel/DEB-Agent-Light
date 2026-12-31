@@ -13,7 +13,7 @@ Lila blitzen heißt „Claude wartet auf dich“, Rot blinken heißt „Build ka
 
 Gemacht von Studierenden des Studiengangs **[Digital Engineering (DEB)](https://www.hs-esslingen.de/wirtschaft-und-technik/studienangebot/bachelorstudiengaenge/digital-engineering-b-eng)** an der Hochschule Esslingen, Campus Göppingen. Die Aufgaben sind so aufgebaut wie bei uns im Studium: Theorie kurz erklärt, dann selbst rechnen und programmieren, am Ende ein offenes Projekt.
 
-**[Simulator im Browser](https://deb-daniel.github.io/DEB-Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Musterlösungen](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen)**
+**[Simulator im Browser](https://deb-daniel.github.io/DEB-Agent-Light/simulator/)** · **[Erste Schritte](docs/01_ERSTE_SCHRITTE.md)** · **[Notebooks](notebooks/)** · **[Hardware](docs/02_HARDWARE.md)** · **[Alle Anleitungen](docs/README.md)** · **[Musterlösungen](https://github.com/DEB-Daniel/DEB-Agent-Light/tree/loesungen/loesungen)**
 
 ## Das brauchst du
 
@@ -21,7 +21,7 @@ Zum Anfangen reicht dein PC: Notebooks und Simulator laufen ohne Hardware. Für 
 
 | | Was | Gut zu wissen |
 |---|---|---|
-| **Hardware** | Ein Board (ESP32 30-Pin empfohlen, ESP32-C3 oder ESP8266 gehen auch), ein Licht (Grove-LED-Ring mit 20 LEDs, LED-Band oder eine einzelne RGB-LED), USB-C-Kabel, das Daten überträgt | ca. 15 bis 30 €. Löten musst du nur beim ESP8266 |
+| **Hardware** | Ein Board (ESP32 30-Pin empfohlen, ESP32-C3 oder ESP8266 gehen auch), ein Licht (Grove-LED-Ring mit 20 LEDs, LED-Band oder eine einzelne RGB-LED), USB-C-Kabel, das Daten überträgt | ca. 15 bis 30 €. Ohne Löten: ESP32 mit Grove-Ring. Löten musst du beim ESP8266 und meist beim LED-Band |
 | **Software** | PC mit Windows, Linux oder macOS, [uv](https://docs.astral.sh/uv/getting-started/installation/), Chrome oder Edge zum Flashen im Browser | Optional: ein KI-Agent wie [Claude Code](https://claude.com/claude-code), [Codex](https://developers.openai.com/codex/cli) oder [Antigravity](https://antigravity.google) ([so verbindest du ihn](docs/05_KI_VERBINDEN.md)) und [Ollama](https://ollama.com) für die lokale KI |
 | **3D-Drucker** | Für das Gehäuse aus Sockel, Boden, Kassette und Diffusor, Druckdateien (3MF) und CAD (STEP) im Ordner [`gehaeuse/`](gehaeuse/) | Optional, ca. 2 € Filament. Ohne Gehäuse leuchtet der Ring genauso |
 
@@ -102,9 +102,11 @@ Das Repo ist aufgebaut wie unsere Projekte im Studium: **uv** für Python, **Tes
 | [`gehaeuse/`](gehaeuse/) | Gehäuse zum Drucken (3MF) und Weiterbauen (STEP) |
 | [`simulator/`](simulator/index.html) | Das Licht im Browser, ersetzt die Hardware |
 | [`examples/`](examples/) | Beispiel für die Hook-Einstellungen von Claude Code |
-| [`docs/`](docs/) | Anleitungen |
+| [`protocol/`](protocol/) | Welche Nachrichten Bridge und Lampe austauschen (JSON-Schema) |
+| [`docs/`](docs/README.md) | Alle Anleitungen, mit Übersicht |
 | [`werkzeug/`](werkzeug/) | Fortschritt prüfen |
 | [`PROJEKT.md`](PROJEKT.md) | Deine offene Aufgabe, von dir ausgefüllt |
+| `start`, `stop`, `verbinden` | Bridge und Simulator starten oder beenden, KI-Tool verbinden. Windows: `.bat` doppelklicken, macOS und Linux: `sh start.sh`, `sh verbinden.sh`, beenden mit `Strg` + `C` |
 
 ## Und dann?
 
