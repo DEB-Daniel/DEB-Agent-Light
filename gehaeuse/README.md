@@ -14,12 +14,12 @@ Sockel, Diffusor, Boden und **eine** Kassette, passend zu deinem Board.
 | **Diffusor** | [3MF](druck/02_Diffusor.3mf) | [STEP](step/02_Diffusor.step) | PLA weiß | 1,5 bis 2 h | macht das Licht weich |
 | **Boden** | [3MF](druck/03_Boden.3mf) | [STEP](step/03_Boden.step) | PLA schwarz, Schrift weiß | 1 h 15 min | Bajonett, hält die Kassette |
 | **Kassette ESP32** (30-Pin) | [3MF](druck/04_Kassette_ESP32.3mf) | [STEP](step/04_Kassette_ESP32.step) | PLA schwarz, Schrift weiß | 40 min | das Board klickt hinein und lässt sich tauschen |
-| Kassette ESP32-C3 (Bambu Lab Controller Core) | [3MF](druck/05_Kassette_ESP32-C3.3mf) | [STEP](step/05_Kassette_ESP32-C3.step) | wie oben | 40 min | wie oben |
+| Kassette ESP32-C3 (nur Bambu Lab Controller Core, nicht SuperMini) | [3MF](druck/05_Kassette_ESP32-C3.3mf) | [STEP](step/05_Kassette_ESP32-C3.step) | wie oben | 40 min | wie oben |
 | Kassette ESP8266 (D1 mini) | [3MF](druck/06_Kassette_ESP8266.3mf) | [STEP](step/06_Kassette_ESP8266.step) | wie oben | 40 min | wie oben |
 
 Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir dein Slicer.
 
-> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Die Klicks und das Gewinde dieser Fassung sind am Rechner geprüft, der komplette Testdruck läuft noch. In der Kassette für den ESP32 sitzt das Board seit dem 29.12.2026 seitlich enger, auch das ist noch nicht probegedruckt.
+> Druck Sockel, Diffusor und Boden aus demselben Stand (28./29.12.2026), sie sind aufeinander abgestimmt. Diese Fassung ist gedruckt: Die Teile passen zusammen, und der Boden klickt sauber ein. Nur die Kassette für den ESP32 haben wir danach noch einmal geändert (29.12.2026, das Board sitzt seitlich enger), diese Änderung ist noch nicht probegedruckt.
 
 **Nur, wenn du willst:**
 
@@ -41,4 +41,4 @@ Zusammen sind das ungefähr 6 bis 7 Stunden Druckzeit. Die genaue Zeit zeigt dir
 
 Öffne die STEP-Datei zum Beispiel in Fusion (für Privatleute und Studierende kostenlos), FreeCAD oder Onshape. Ideen: eine Kassette für dein eigenes Board, ein Platz für den [Summer](../docs/02_HARDWARE.md#extra-summer) oder eine andere Schrift auf dem Sockel.
 
-Wie du alles verkabelst und zusammenbaust: [Hardware-Anleitung](../docs/02_HARDWARE.md).
+Wie du alles verkabelst: [Hardware-Anleitung](../docs/02_HARDWARE.md). Wie du es zusammenbaust: [Schritt 7](../docs/02_HARDWARE.md#7-ins-gehäuse-einbauen).
