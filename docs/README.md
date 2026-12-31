@@ -14,3 +14,18 @@ Du musst nicht alles lesen. Zum Anfangen reichen die [Ersten Schritte](01_ERSTE_
 | **Zum Nachschlagen** | [Farbplan](FARBPLAN.md) | Was jede Farbe bedeutet und warum |
 | | [Extras](06_EXTRAS.md) | Fehleranalyse mit lokaler KI, Helligkeit, Nachtmodus |
 | | [Cloud-Sitzungen](CLOUD.md) | Nur für Claude auf claude.ai/code |
+
+## Was liegt in welchem Ordner?
+
+| Ordner | Inhalt |
+|---|---|
+| [`notebooks/`](../notebooks/) | Der Lernpfad in drei Stufen |
+| [`bridge/`](../bridge/) | Python-Programm auf deinem PC: Hooks, Zustände, Simulator-Server, Tests |
+| [`firmware/`](../firmware/) | Code für den ESP (PlatformIO) |
+| [`gehaeuse/`](../gehaeuse/) | Gehäuse zum Drucken (3MF) und Weiterbauen (STEP) |
+| [`simulator/`](../simulator/index.html) | Das Licht im Browser, ersetzt die Hardware |
+| [`examples/`](../examples/) | Beispiel für die Hook-Einstellungen von Claude Code |
+| [`protocol/`](../protocol/) | Welche Nachrichten Bridge und Lampe austauschen (JSON-Schema) |
+| [`werkzeug/`](../werkzeug/) | Fortschritt prüfen |
+| [`PROJEKT.md`](../PROJEKT.md) | Deine offene Aufgabe, von dir ausgefüllt |
+| `start`, `stop`, `verbinden` | Bridge und Simulator starten oder beenden, KI-Tool verbinden. Windows: `.bat` doppelklicken, macOS und Linux: `sh start.sh`, `sh verbinden.sh`, beenden mit `Strg` + `C` |
