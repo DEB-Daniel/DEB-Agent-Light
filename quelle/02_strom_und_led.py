@@ -125,6 +125,8 @@ def licht_mA(farbe_rgb, helligkeit, anzahl):
 pruefe("Volles Weiß, 20 LEDs = 960 mA", abs(licht_mA((255, 255, 255), 1.0, 20) - 960) < 0.5)
 pruefe("Halbe Helligkeit = halber Strom", abs(licht_mA((255, 255, 255), 0.5, 20) - 480) < 0.5,
        "Hast du die Helligkeit mit eingerechnet?")
+pruefe("Nur Rot, 20 LEDs = 320 mA", abs(licht_mA((255, 0, 0), 1.0, 20) - 320) < 0.5,
+       "Rechne jeden Kanal einzeln und zähl dann zusammen.")
 pruefe("Aus = 0 mA", licht_mA((0, 0, 0), 1.0, 20) == 0)
 
 

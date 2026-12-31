@@ -19,7 +19,7 @@ Ein PWM-Signal hat eine **Frequenz** f (wie oft pro Sekunde es sich wiederholt) 
 
 Schreib `pwm(t, d, f)`: 1, wenn der Pin zum Zeitpunkt t (in Sekunden) an ist, sonst 0.
 
-TIPP: Die Position innerhalb der Periode ist `(t * f) % 1`, eine Zahl von 0 bis unter 1. Ist sie kleiner als d, ist der Pin an.
+TIPP: Die Position innerhalb der Periode ist `(t * f) % 1`, eine Zahl von 0 bis unter 1. Ist sie kleiner als d, ist der Pin an. In einer Zeile geht das mit `1 if phase < d else 0`.
 
 # %% code
 def pwm(t, d, f):
@@ -64,7 +64,8 @@ def kleinste_stufe(bit):
 # %% code
 pruefe("8 Bit = 256 Stufen", stufen(8) == 256)
 pruefe("10 Bit = 1024 Stufen", stufen(10) == 1024)
-pruefe("Kleinste 8-Bit-Stufe ≈ 0,39 %", abs(kleinste_stufe(8) - 1 / 255) < 1e-12)
+pruefe("Kleinste 8-Bit-Stufe ≈ 0,39 %", abs(kleinste_stufe(8) - 1 / 255) < 1e-12,
+       "Eins geteilt durch (Stufen - 1), als Anteil (0.0039), nicht in Prozent.")
 
 # %% md
 ## Aufgabe 3: Das Auge ist nicht linear

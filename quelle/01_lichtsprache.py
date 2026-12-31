@@ -57,6 +57,8 @@ pruefe("Gleiche Prio: der neuere gewinnt", wichtigster([("ci_passed", 1), ("agen
        "Bei gleicher Priorität entscheidet seit.")
 pruefe("… egal, was zuerst in der Liste steht", wichtigster([("agent_done", 2), ("ci_passed", 1)]) == "agent_done",
        "Vergleich seit, nicht die Reihenfolge in der Liste.")
+pruefe("Alt, aber wichtiger", wichtigster([("agent_working", 100), ("ci_failed", 0)]) == "ci_failed",
+       "Erst die Priorität. seit zählt nur bei Gleichstand.")
 
 # %% md
 ## Frage: Warum gewinnt „Agent wartet“ sogar gegen einen roten Build?
@@ -123,6 +125,7 @@ naechster = min(abstaende, key=abstaende.get)
 pruefe("Kein Lila", abstaende.get("agent_waiting", 999) >= 120, "Lila ist für den Agenten reserviert.")
 pruefe("Deutlich anders", abstaende[naechster] >= 120,
        f"Zu nah an {naechster} ({LOOKS[naechster].color}), Abstand {abstaende[naechster]:.0f}.")
+pruefe("Leuchtet überhaupt", max(hex_zu_rgb(c)) >= 150, "Schwarz und sehr dunkle Farben kann eine LED nicht zeigen.")
 pruefe("Kein Blinken", mein_zustand["anim"] in ("solid", "breathe", "flash_then_dim"))
 pruefe("Priorität passt", 0 < mein_zustand["priority"] < 60)
 farbe(c, f"pr_reviewed · nächste Farbe: {naechster} (Abstand {abstaende[naechster]:.0f})")
@@ -130,6 +133,6 @@ farbe(c, f"pr_reviewed · nächste Farbe: {naechster} (Abstand {abstaende[naechs
 # %% md
 ## Geschafft
 
-Deine Regel aus Aufgabe 1 entscheidet auch in der echten Bridge. Willst du `pr_reviewed` wirklich einbauen: in `bridge/agent_light/states.py` eintragen, dieselben Werte in die Tabelle `looks` in `simulator/index.html`, die LED-Farbe in `firmware/src/led_colors.h`, die Bildschirmfarbe in `docs/brand/tokens.css`, den Zustand in die Liste `STATES` in `docs/farbplan/build.py` und eine Zeile in `docs/FARBPLAN.md`. Vergisst du eine Stelle, sagt es dir `uv run pytest`. Dann einen eigenen Test schreiben und einen Pull Request aufmachen. So läuft Softwareentwicklung im Team, und so lernt man es in **Produktentwicklung 1** (3. Semester: GitHub, Pull Requests, Testautomatisierung).
+Deine Regel aus Aufgabe 1 entscheidet auch in der echten Bridge. Willst du `pr_reviewed` wirklich einbauen: in `bridge/agent_light/states.py` eintragen, in `simulator/index.html` dieselben Werte in die Tabelle `looks`, dazu Name, Erklärung und Muster in `NAMES`, `HELP` und `PATTERN`, die LED-Farbe in `firmware/src/led_colors.h`, die Bildschirmfarbe in `docs/brand/tokens.css`, den Zustand in die Liste `STATES` in `docs/farbplan/build.py` und eine Zeile in `docs/FARBPLAN.md`. Danach baut `uv run python docs/farbplan/build.py` die Bilder neu. Fast jede vergessene Stelle meldet dir `uv run pytest`, nur `STATES` und die drei Texte im Simulator musst du selbst prüfen. Dann einen eigenen Test schreiben und einen Pull Request aufmachen. So läuft Softwareentwicklung im Team, und so lernt man es in **Produktentwicklung 1** (3. Semester: GitHub, Pull Requests, Testautomatisierung).
 
 **Weiter:** [2 · Strom und LED](02_strom_und_led.ipynb)
